@@ -1,0 +1,602 @@
+{
+  "schema_version": 1,
+  "evaluation_set": "data/evaluation_sets/evaluation_set.csv",
+  "metadata_sources": [
+    "https://api.crossref.org/works/{doi}",
+    "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/",
+    "https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+  ],
+  "sources": [
+    {
+      "doi": "10.1021/jm9503613",
+      "evaluation_ids": [
+        "EGFR-001",
+        "EGFR-002",
+        "EGFR-006",
+        "EGFR-012",
+        "EGFR-015",
+        "EGFR-016"
+      ],
+      "title": "Tyrosine Kinase Inhibitors. 8. An Unusually Steep Structure−Activity Relationship for Analogues of 4-(3-Bromoanilino)-6,7-dimethoxyquinazoline (PD 153035), a Potent Inhibitor of the Epidermal Growth Factor Receptor",
+      "first_author": "Bridges",
+      "publication_year": 1996,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "39",
+      "pages_or_article_number": "267-276",
+      "pmid": "8568816",
+      "pmcid": "",
+      "publisher_ids": [
+        "jm9503613"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm9503613",
+        "https://pubmed.ncbi.nlm.nih.gov/8568816/"
+      ],
+      "bibliographic_citation": "Bridges et al., J. Med. Chem. 1996, 39, 267-276."
+    },
+    {
+      "doi": "10.1002/cmdc.201900428",
+      "evaluation_ids": [
+        "EGFR-003"
+      ],
+      "title": "Targeting an EGFR Water Network with 4‐Anilinoquin(az)oline Inhibitors for Chordoma",
+      "first_author": "Asquith",
+      "publication_year": 2019,
+      "journal": "ChemMedChem",
+      "volume": "14",
+      "pages_or_article_number": "1693-1700",
+      "pmid": "31424613",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1002/cmdc.201900428",
+        "https://pubmed.ncbi.nlm.nih.gov/31424613/"
+      ],
+      "bibliographic_citation": "Asquith et al., ChemMedChem 2019, 14, 1693-1700."
+    },
+    {
+      "doi": "10.1016/s0960-894x(02)00598-x",
+      "evaluation_ids": [
+        "EGFR-004"
+      ],
+      "title": "Syntheses and EGFR and HER-2 kinase inhibitory activities of 4-anilinoquinoline-3-carbonitriles: analogues of three important 4-anilinoquinazolines currently undergoing clinical evaluation as therapeutic antitumor agents",
+      "first_author": "Wissner",
+      "publication_year": 2002,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "12",
+      "pages_or_article_number": "2893-2897",
+      "pmid": "12270171",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960894X0200598X"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/s0960-894x(02)00598-x",
+        "https://pubmed.ncbi.nlm.nih.gov/12270171/"
+      ],
+      "bibliographic_citation": "Wissner et al., Bioorg. Med. Chem. Lett. 2002, 12, 2893-2897."
+    },
+    {
+      "doi": "10.1021/jm960118j",
+      "evaluation_ids": [
+        "EGFR-005",
+        "EGFR-013",
+        "EGFR-018"
+      ],
+      "title": "4-(Phenylamino)pyrrolopyrimidines: Potent and Selective, ATP Site Directed Inhibitors of the EGF-Receptor Protein Tyrosine Kinase",
+      "first_author": "Traxler",
+      "publication_year": 1996,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "39",
+      "pages_or_article_number": "2285-2292",
+      "pmid": "8691423",
+      "pmcid": "",
+      "publisher_ids": [
+        "jm960118j"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm960118j",
+        "https://pubmed.ncbi.nlm.nih.gov/8691423/"
+      ],
+      "bibliographic_citation": "Traxler et al., J. Med. Chem. 1996, 39, 2285-2292."
+    },
+    {
+      "doi": "10.1021/jm950692f",
+      "evaluation_ids": [
+        "EGFR-007",
+        "EGFR-011",
+        "EGFR-017"
+      ],
+      "title": "Tyrosine Kinase Inhibitors. 9. Synthesis and Evaluation of Fused Tricyclic Quinazoline Analogues as ATP Site Inhibitors of the Tyrosine Kinase Activity of the Epidermal Growth Factor Receptor",
+      "first_author": "Rewcastle",
+      "publication_year": 1996,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "39",
+      "pages_or_article_number": "918-928",
+      "pmid": "8632415",
+      "pmcid": "",
+      "publisher_ids": [
+        "jm950692f"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm950692f",
+        "https://pubmed.ncbi.nlm.nih.gov/8632415/"
+      ],
+      "bibliographic_citation": "Rewcastle et al., J. Med. Chem. 1996, 39, 918-928."
+    },
+    {
+      "doi": "10.1021/jm901877j",
+      "evaluation_ids": [
+        "EGFR-008",
+        "EGFR-009",
+        "EGFR-010"
+      ],
+      "title": "Synthesis and Biological Evaluation of 4-Anilinoquinolines as Potent Inhibitors of Epidermal Growth Factor Receptor",
+      "first_author": "Pawar",
+      "publication_year": 2010,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "53",
+      "pages_or_article_number": "2892-2901",
+      "pmid": "20222733",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm901877j",
+        "https://pubmed.ncbi.nlm.nih.gov/20222733/"
+      ],
+      "bibliographic_citation": "Pawar et al., J. Med. Chem. 2010, 53, 2892-2901."
+    },
+    {
+      "doi": "10.1016/s0960-894x(01)00344-4",
+      "evaluation_ids": [
+        "EGFR-014",
+        "EGFR-019",
+        "EGFR-020"
+      ],
+      "title": "Studies leading to the identification of ZD1839 (IRESSA): an orally active, selective epidermal growth factor receptor tyrosine kinase inhibitor targeted to the treatment of cancer",
+      "first_author": "Barker",
+      "publication_year": 2001,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "11",
+      "pages_or_article_number": "1911-1914",
+      "pmid": "11459659",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960894X01003444"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/s0960-894x(01)00344-4",
+        "https://pubmed.ncbi.nlm.nih.gov/11459659/",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0960894X01003444"
+      ],
+      "bibliographic_citation": "Barker et al., Bioorg. Med. Chem. Lett. 2001, 11, 1911-1914."
+    },
+    {
+      "doi": "10.1021/acs.jmedchem.6b01156",
+      "evaluation_ids": [
+        "PERM-001",
+        "PERM-011"
+      ],
+      "title": "Discovery of [5-Amino-1-(2-methyl-3H-benzimidazol-5-yl)pyrazol-4-yl]-(1H-indol-2-yl)methanone (CH5183284/Debio 1347), An Orally Available and Selective Fibroblast Growth Factor Receptor (FGFR) Inhibitor",
+      "first_author": "Ebiike",
+      "publication_year": 2016,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "59",
+      "pages_or_article_number": "10586-10600",
+      "pmid": "27933954",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/acs.jmedchem.6b01156",
+        "https://pubmed.ncbi.nlm.nih.gov/27933954/"
+      ],
+      "bibliographic_citation": "Ebiike et al., J. Med. Chem. 2016, 59, 10586-10600."
+    },
+    {
+      "doi": "10.1021/acsmedchemlett.9b00035",
+      "evaluation_ids": [
+        "PERM-002"
+      ],
+      "title": "Identification of Imidazo[1,2-b]pyridazine Derivatives as Potent, Selective, and Orally Active Tyk2 JH2 Inhibitors",
+      "first_author": "Liu",
+      "publication_year": 2019,
+      "journal": "ACS Medicinal Chemistry Letters",
+      "volume": "10",
+      "pages_or_article_number": "383-388",
+      "pmid": "30891145",
+      "pmcid": "PMC6421589",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/acsmedchemlett.9b00035",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC6421589/",
+        "https://pubmed.ncbi.nlm.nih.gov/30891145/"
+      ],
+      "bibliographic_citation": "Liu et al., ACS Med. Chem. Lett. 2019, 10, 383-388."
+    },
+    {
+      "doi": "10.1016/j.bmcl.2022.128891",
+      "evaluation_ids": [
+        "PERM-003",
+        "PERM-012",
+        "PERM-013"
+      ],
+      "title": "Potent and selective TYK2-JH1 inhibitors highly efficacious in rodent model of psoriasis",
+      "first_author": "Leit",
+      "publication_year": 2022,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "73",
+      "pages_or_article_number": "128891",
+      "pmid": "35842205",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960-894X(22)00367-5",
+        "S0960894X22003675"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmcl.2022.128891",
+        "https://pubmed.ncbi.nlm.nih.gov/35842205/"
+      ],
+      "bibliographic_citation": "Leit et al., Bioorg. Med. Chem. Lett. 2022, 73, 128891."
+    },
+    {
+      "doi": "10.1016/j.ijpharm.2008.09.023",
+      "evaluation_ids": [
+        "PERM-004",
+        "PERM-017"
+      ],
+      "title": "Studies of intestinal permeability of 36 flavonoids using Caco-2 cell monolayer model",
+      "first_author": "Tian",
+      "publication_year": 2009,
+      "journal": "International Journal of Pharmaceutics",
+      "volume": "367",
+      "pages_or_article_number": "58-64",
+      "pmid": "18848870",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0378-5173(08)00655-8",
+        "S0378517308006558"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.ijpharm.2008.09.023",
+        "https://pubmed.ncbi.nlm.nih.gov/18848870/"
+      ],
+      "bibliographic_citation": "Tian et al., Int. J. Pharm. 2009, 367, 58-64."
+    },
+    {
+      "doi": "10.1021/jm000409z",
+      "evaluation_ids": [
+        "PERM-005",
+        "PERM-018",
+        "PERM-020"
+      ],
+      "title": "Discovery of 1-[3-(Aminomethyl)phenyl]-N-[3-fluoro-2‘-(methylsulfonyl)- [1,1‘-biphenyl]-4-yl]-3-(trifluoromethyl)-1H-pyrazole-5-carboxamide (DPC423), a Highly Potent, Selective, and Orally Bioavailable Inhibitor of Blood Coagulation Factor Xa",
+      "first_author": "Pinto",
+      "publication_year": 2001,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "44",
+      "pages_or_article_number": "566-578",
+      "pmid": "11170646",
+      "pmcid": "",
+      "publisher_ids": [
+        "jm000409z"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm000409z",
+        "https://pubmed.ncbi.nlm.nih.gov/11170646/"
+      ],
+      "bibliographic_citation": "Pinto et al., J. Med. Chem. 2001, 44, 566-578."
+    },
+    {
+      "doi": "10.1016/j.bmcl.2011.01.074",
+      "evaluation_ids": [
+        "PERM-006",
+        "PERM-019"
+      ],
+      "title": "hNK2 receptor antagonists. The use of intramolecular hydrogen bonding to increase solubility and membrane permeability",
+      "first_author": "Ettorre",
+      "publication_year": 2011,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "21",
+      "pages_or_article_number": "1807-1809",
+      "pmid": "21320781",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960-894X(11)00097-7",
+        "S0960894X11000977"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmcl.2011.01.074",
+        "https://pubmed.ncbi.nlm.nih.gov/21320781/",
+        "https://www.sciencedirect.com/science/article/abs/pii/S0960894X11000977"
+      ],
+      "bibliographic_citation": "Ettorre et al., Bioorg. Med. Chem. Lett. 2011, 21, 1807-1809."
+    },
+    {
+      "doi": "10.1021/acs.jmedchem.3c02308",
+      "evaluation_ids": [
+        "PERM-007",
+        "PERM-014"
+      ],
+      "title": "Discovery of Conformationally Constrained ALK2 Inhibitors",
+      "first_author": "González-Álvarez",
+      "publication_year": 2024,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "67",
+      "pages_or_article_number": "4707-4725",
+      "pmid": "38498998",
+      "pmcid": "PMC10983009",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/acs.jmedchem.3c02308",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10983009/",
+        "https://pubmed.ncbi.nlm.nih.gov/38498998/"
+      ],
+      "bibliographic_citation": "González-Álvarez et al., J. Med. Chem. 2024, 67, 4707-4725."
+    },
+    {
+      "doi": "10.1016/j.bmcl.2016.08.030",
+      "evaluation_ids": [
+        "PERM-008",
+        "PERM-015"
+      ],
+      "title": "Modulating the strength of hydrogen bond acceptors to achieve low Caco2 efflux for oral bioavailability of PARP inhibitors blocking centrosome clustering",
+      "first_author": "Gu",
+      "publication_year": 2016,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "26",
+      "pages_or_article_number": "4775-4780",
+      "pmid": "27578247",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960-894X(16)30851-4",
+        "S0960894X16308514"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmcl.2016.08.030",
+        "https://pubmed.ncbi.nlm.nih.gov/27578247/"
+      ],
+      "bibliographic_citation": "Gu et al., Bioorg. Med. Chem. Lett. 2016, 26, 4775-4780."
+    },
+    {
+      "doi": "10.1021/jm3009025",
+      "evaluation_ids": [
+        "PERM-009"
+      ],
+      "title": "Design and Synthesis of β-Site Amyloid Precursor Protein Cleaving Enzyme (BACE1) Inhibitors with in Vivo Brain Reduction of β-Amyloid Peptides",
+      "first_author": "Swahn",
+      "publication_year": 2012,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "55",
+      "pages_or_article_number": "9346-9361",
+      "pmid": "22924815",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm3009025",
+        "https://pubmed.ncbi.nlm.nih.gov/22924815/"
+      ],
+      "bibliographic_citation": "Swahn et al., J. Med. Chem. 2012, 55, 9346-9361."
+    },
+    {
+      "doi": "10.1016/j.bmc.2003.10.016",
+      "evaluation_ids": [
+        "PERM-010",
+        "PERM-016"
+      ],
+      "title": "Dihydropyridine neuropeptide Y Y1 receptor antagonists 2. bioisosteric urea replacements.",
+      "first_author": "Poindexter",
+      "publication_year": 2004,
+      "journal": "Bioorganic & Medicinal Chemistry",
+      "volume": "12",
+      "pages_or_article_number": "507-521",
+      "pmid": "14723969",
+      "pmcid": "",
+      "publisher_ids": [
+        "S096808960300703X"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmc.2003.10.016",
+        "https://pubmed.ncbi.nlm.nih.gov/14723969/"
+      ],
+      "bibliographic_citation": "Poindexter et al., Bioorg. Med. Chem. 2004, 12, 507-521."
+    },
+    {
+      "doi": "10.1021/acs.jmedchem.5b01367",
+      "evaluation_ids": [
+        "STAB-001",
+        "STAB-002"
+      ],
+      "title": "Discovery and Structure-Guided Optimization of Diarylmethanesulfonamide Disrupters of Glucokinase–Glucokinase Regulatory Protein (GK–GKRP) Binding: Strategic Use of a N → S (nN → σ*S–X) Interaction for Conformational Constraint",
+      "first_author": "Pennington",
+      "publication_year": 2015,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "58",
+      "pages_or_article_number": "9663-9679",
+      "pmid": "26551034",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/acs.jmedchem.5b01367",
+        "https://pubmed.ncbi.nlm.nih.gov/26551034/"
+      ],
+      "bibliographic_citation": "Pennington et al., J. Med. Chem. 2015, 58, 9663-9679"
+    },
+    {
+      "doi": "10.1021/jm3010724",
+      "evaluation_ids": [
+        "STAB-003",
+        "STAB-011",
+        "STAB-012",
+        "STAB-013",
+        "STAB-017",
+        "STAB-020"
+      ],
+      "title": "Discovery of 3-Cyclopropylmethyl-7-(4-phenylpiperidin-1-yl)-8-trifluoromethyl[1,2,4]triazolo[4,3-a]pyridine (JNJ-42153605): A Positive Allosteric Modulator of the Metabotropic Glutamate 2 Receptor",
+      "first_author": "Cid",
+      "publication_year": 2012,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "55",
+      "pages_or_article_number": "8770-8789",
+      "pmid": "23072213",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm3010724",
+        "https://pubmed.ncbi.nlm.nih.gov/23072213/"
+      ],
+      "bibliographic_citation": "Cid et al., J. Med. Chem. 2012, 55, 8770-8789"
+    },
+    {
+      "doi": "10.1021/jm9005302",
+      "evaluation_ids": [
+        "STAB-004",
+        "STAB-018"
+      ],
+      "title": "Structure-Based Optimization of Arylamides as Inhibitors of Soluble Epoxide Hydrolase",
+      "first_author": "Eldrup",
+      "publication_year": 2009,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "52",
+      "pages_or_article_number": "5880-5895",
+      "pmid": "19746975",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm9005302",
+        "https://pubmed.ncbi.nlm.nih.gov/19746975/"
+      ],
+      "bibliographic_citation": "Eldrup et al., J. Med. Chem. 2009, 52, 5880-5895"
+    },
+    {
+      "doi": "10.1016/j.bmcl.2008.09.048",
+      "evaluation_ids": [
+        "STAB-005"
+      ],
+      "title": "2,6-Diaryl-4-acylaminopyrimidines as potent and selective adenosine A(2A) antagonists with improved solubility and metabolic stability.",
+      "first_author": "Moorjani",
+      "publication_year": 2008,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "18",
+      "pages_or_article_number": "5402-5405",
+      "pmid": "18835161",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960-894X(08)01107-4",
+        "S0960894X08011074"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmcl.2008.09.048",
+        "https://pubmed.ncbi.nlm.nih.gov/18835161/"
+      ],
+      "bibliographic_citation": "Moorjani et al., Bioorg. Med. Chem. Lett. 2008, 18, 5402-5405"
+    },
+    {
+      "doi": "10.1021/acsmedchemlett.2c00055",
+      "evaluation_ids": [
+        "STAB-006"
+      ],
+      "title": "Fluoroalkylation of Dextromethorphan Improves CNS Exposure and Metabolic Stability",
+      "first_author": "Sorrentino",
+      "publication_year": 2022,
+      "journal": "ACS Medicinal Chemistry Letters",
+      "volume": "13",
+      "pages_or_article_number": "707-713",
+      "pmid": "35450379",
+      "pmcid": "PMC9014517",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/acsmedchemlett.2c00055",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9014517/",
+        "https://pubmed.ncbi.nlm.nih.gov/35450379/"
+      ],
+      "bibliographic_citation": "Sorrentino and Altman, ACS Med. Chem. Lett. 2022, 13, 707-713"
+    },
+    {
+      "doi": "10.1021/jm4008642",
+      "evaluation_ids": [
+        "STAB-007",
+        "STAB-016"
+      ],
+      "title": "Evaluating the Differences in Cycloalkyl Ether Metabolism Using the Design Parameter “Lipophilic Metabolism Efficiency” (LipMetE) and a Matched Molecular Pairs Analysis",
+      "first_author": "Stepan",
+      "publication_year": 2013,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "56",
+      "pages_or_article_number": "6985-6990",
+      "pmid": "23886251",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm4008642",
+        "https://pubmed.ncbi.nlm.nih.gov/23886251/"
+      ],
+      "bibliographic_citation": "Stepan et al., J. Med. Chem. 2013, 56, 6985-6990"
+    },
+    {
+      "doi": "10.1021/jm200893p",
+      "evaluation_ids": [
+        "STAB-008",
+        "STAB-014"
+      ],
+      "title": "Metabolism-Directed Design of Oxetane-Containing Arylsulfonamide Derivatives as γ-Secretase Inhibitors",
+      "first_author": "Stepan",
+      "publication_year": 2011,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "54",
+      "pages_or_article_number": "7772-7783",
+      "pmid": "21995460",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm200893p",
+        "https://pubmed.ncbi.nlm.nih.gov/21995460/"
+      ],
+      "bibliographic_citation": "Stepan et al., J. Med. Chem. 2011, 54, 7772-7783"
+    },
+    {
+      "doi": "10.1021/jm070190p",
+      "evaluation_ids": [
+        "STAB-009",
+        "STAB-015",
+        "STAB-019"
+      ],
+      "title": "Novel Vanilloid Receptor-1 Antagonists: 2. Structure−Activity Relationships of 4-Oxopyrimidines Leading to the Selection of a Clinical Candidate",
+      "first_author": "Doherty",
+      "publication_year": 2007,
+      "journal": "Journal of Medicinal Chemistry",
+      "volume": "50",
+      "pages_or_article_number": "3515-3527",
+      "pmid": "17585750",
+      "pmcid": "",
+      "publisher_ids": [],
+      "canonical_urls": [
+        "https://doi.org/10.1021/jm070190p",
+        "https://pubmed.ncbi.nlm.nih.gov/17585750/"
+      ],
+      "bibliographic_citation": "Doherty et al., J. Med. Chem. 2007, 50, 3515-3527"
+    },
+    {
+      "doi": "10.1016/j.bmcl.2014.08.008",
+      "evaluation_ids": [
+        "STAB-010"
+      ],
+      "title": "Structure based design of novel 6,5 heterobicyclic mitogen-activated protein kinase kinase (MEK) inhibitors leading to the discovery of imidazo[1,5-a] pyrazine G-479",
+      "first_author": "Robarge",
+      "publication_year": 2014,
+      "journal": "Bioorganic & Medicinal Chemistry Letters",
+      "volume": "24",
+      "pages_or_article_number": "4714-4723",
+      "pmid": "25193232",
+      "pmcid": "",
+      "publisher_ids": [
+        "S0960-894X(14)00839-7",
+        "S0960894X14008397"
+      ],
+      "canonical_urls": [
+        "https://doi.org/10.1016/j.bmcl.2014.08.008",
+        "https://pubmed.ncbi.nlm.nih.gov/25193232/"
+      ],
+      "bibliographic_citation": "Robarge et al., Bioorg. Med. Chem. Lett. 2014, 24, 4714-4723"
+    }
+  ]
+}

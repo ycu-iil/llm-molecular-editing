@@ -1,0 +1,37 @@
+schema_version: 2
+experiment:
+  id: general
+  description: Fresh gpt6 general component on the fixed evaluation set.
+  repeats: 1
+  max_candidates: 10
+  prompt_conditions:
+  - strategy-guided
+provider:
+  name: openai
+  model: gpt-6-luna
+  api_key_env: OPENAI_API_KEY
+  parameters:
+    max_output_tokens: null
+    reasoning_effort: null
+    temperature: null
+    top_p: null
+evaluation_set: data/evaluation_sets/evaluation_set.csv
+prompt_config: configs/prompts/editor_prompt.json
+output_root: runs/gpt6
+properties:
+  EGFR:
+    evaluation_prefix: EGFR
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: EGFR wild-type inhibitory activity / binding affinity
+  TK:
+    evaluation_prefix: EGFR
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: EGFR wild-type inhibitory activity / binding affinity
+  STAB:
+    evaluation_prefix: STAB
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: HLM metabolic stability
+  PERM:
+    evaluation_prefix: PERM
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: Caco-2 A-to-B apparent permeability

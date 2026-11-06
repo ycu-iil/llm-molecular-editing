@@ -1,0 +1,3575 @@
+{
+  "target_property": "EGFR_wild_type_inhibitory_activity",
+  "library_name": "EGFR_wild_type_inhibitory_activity_strategy_library",
+  "description": "LLM-ready molecular transformation strategy library for improving biochemical wild-type EGFR inhibitory activity of small molecules in hit-to-lead and lead optimization.",
+  "strategies": [
+    {
+      "strategy_id": "EGFR_WT_INHIB_001",
+      "strategy_name": "Preserve Met793 hinge geometry during ATP-site core redesign",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "hinge_pharmacophore_redesign",
+      "required_motif": [
+        "ATP-site heteroaryl hinge-binding core"
+      ],
+      "edit_instruction": "Redesign the core so a binding-competent neutral donor or acceptor remains aligned with the Met793 backbone while the established pocket vectors are retained.",
+      "property_liability_or_mechanism": [
+        "Met793_hinge_recognition",
+        "core_orientation"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "a wild-type EGFR pose defines the hinge-facing edge and the principal exit vectors"
+      ],
+      "preserve_constraints": [
+        "preserve the Met793-facing vector",
+        "preserve hydrophobic-pocket and solvent-front attachment identities"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss",
+        "tautomer_shift"
+      ],
+      "risk_level": "medium",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "4-anilinoquinazoline hinge pharmacophore",
+          "to": "vector-matched aza-heteroaryl hinge pharmacophore"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_002",
+      "strategy_name": "Optimize the wild-type Thr790-adjacent hydrophobic vector",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "gatekeeper_pocket_vector_optimization",
+      "required_motif": [
+        "ATP-site substituent directed beside wild-type Thr790"
+      ],
+      "edit_instruction": "Change size, shape, or regiochemistry only along the structurally supported Thr790-adjacent hydrophobic vector.",
+      "property_liability_or_mechanism": [
+        "gatekeeper_adjacent_occupancy",
+        "hydrophobic_shape_complementarity"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the selected substituent projects into a defined wild-type EGFR hydrophobic region"
+      ],
+      "preserve_constraints": [
+        "preserve the Met793 hinge anchor",
+        "preserve the pocket-facing attachment atom"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "selectivity_loss",
+        "solubility_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "pocket-facing aniline H",
+          "to": "pocket-facing aniline halogen"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_003",
+      "strategy_name": "Tune validated quinazoline C6 and C7 peripheral exit vectors",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "peripheral_exit_vector_optimization",
+      "required_motif": [
+        "quinazoline-family core with an experimentally used C6 or C7 exit vector"
+      ],
+      "edit_instruction": "Install, replace, resize, or relocate one peripheral substituent only at the scaffold-specific C6 or C7 vector supported by wild-type EGFR chemistry or structure.",
+      "property_liability_or_mechanism": [
+        "peripheral_pocket_occupancy",
+        "solvent_front_geometry"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the exact quinazoline position and direction are experimentally anchored"
+      ],
+      "preserve_constraints": [
+        "preserve hinge nitrogens",
+        "preserve the aniline-equivalent vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "permeability_loss",
+        "synthetic_complexity_increase"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "7-H-4-anilinoquinazoline",
+          "to": "7-methoxy-4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_004",
+      "strategy_name": "Exploit a supported inactive-state wild-type EGFR back pocket",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "inactive_state_back_pocket_extension",
+      "required_motif": [
+        "ATP-site inhibitor with an aryl vector toward the alpha-C-adjacent back pocket"
+      ],
+      "edit_instruction": "Extend or contract the established back-pocket vector only when the core can support an inactive wild-type EGFR conformation.",
+      "property_liability_or_mechanism": [
+        "inactive_conformation_stabilization",
+        "back_pocket_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "an experimental wild-type inactive-state structure supports the same core orientation"
+      ],
+      "preserve_constraints": [
+        "preserve hinge contacts",
+        "preserve the back-pocket attachment vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "solubility_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "aniline para-alkoxy substituent",
+          "to": "aniline para-benzyloxy substituent"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_005",
+      "strategy_name": "Preserve productive direct and water-mediated polar networks",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "polar_interaction_network_design",
+      "required_motif": [
+        "ATP-site polar atom near a structurally resolved wild-type EGFR interaction network"
+      ],
+      "edit_instruction": "Retain, install, relocate, or delete one polar atom only when the resulting geometry preserves a productive direct or water-mediated network and avoids buried unsatisfied polarity.",
+      "property_liability_or_mechanism": [
+        "direct_hydrogen_bonding",
+        "water_mediated_recognition"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "a wild-type or demonstrably transferable EGFR structure identifies the participating site"
+      ],
+      "preserve_constraints": [
+        "preserve the principal hinge anchor",
+        "preserve neighboring hydrophobic packing"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "desolvation_penalty",
+        "tautomer_shift",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "water-facing heteroaryl C-H",
+          "to": "water-facing heteroaryl N"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_006",
+      "strategy_name": "Preorganize the EGFR-bound conformation",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "conformational_preorganization",
+      "required_motif": [
+        "flexible linker or stereochemistry-sensitive side chain in a supported EGFR pose"
+      ],
+      "edit_instruction": "Use one cyclization, bond, length, or stereochemical edit that lowers strain in the supported bound geometry without changing the pharmacophore endpoints.",
+      "property_liability_or_mechanism": [
+        "ligand_strain",
+        "conformational_entropy"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the productive bound conformation and both linker endpoints are defined"
+      ],
+      "preserve_constraints": [
+        "preserve attachment identities",
+        "preserve relative exit vectors and required stereochemistry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "synthetic_complexity_increase",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "flexible acyclic linker",
+          "to": "cyclic linker with matched endpoints"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_007",
+      "strategy_name": "Scaffold-hop while preserving hinge and exit-vector geometry",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "whole_core_scaffold_hopping",
+      "required_motif": [
+        "ATP-site pharmacophore with mapped hinge and substituent vectors"
+      ],
+      "edit_instruction": "Replace the core only with a named scaffold that reproduces the hinge atom geometry and the principal pocket and solvent exit vectors.",
+      "property_liability_or_mechanism": [
+        "core_topology_optimization",
+        "binding_mode_preservation"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the replacement can be aligned to a supported wild-type EGFR pharmacophore"
+      ],
+      "preserve_constraints": [
+        "preserve hinge atom geometry",
+        "preserve substituent attachment identities and relative vectors"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss",
+        "novelty_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "quinazoline hinge core",
+          "to": "vector-matched imidazo[1,2-a]quinoxaline hinge core"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_008",
+      "strategy_name": "Co-optimize reversible recognition and wild-type Cys797 covalency",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "Cys797_covalent_design",
+      "required_motif": [
+        "ATP-site inhibitor with a validated wild-type Cys797-facing exit vector"
+      ],
+      "edit_instruction": "Tune warhead class and spacer geometry only after retaining a competent reversible complex and a productive Cys797 attack trajectory.",
+      "property_liability_or_mechanism": [
+        "Cys797_covalent_engagement",
+        "reversible_encounter_complex_quality"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "wild-type Cys797 engagement or a wild-type structure supports the trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve Met793 and pocket contacts",
+        "preserve the Cys797-facing attachment vector"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "off_target_covalency",
+        "selectivity_loss",
+        "reactive_metabolite_risk"
+      ],
+      "risk_level": "high",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "Cys797-facing saturated amide",
+          "to": "geometry-matched E-acrylamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_009",
+      "strategy_name": "Tune solvent-front tails at validated EGFR exit vectors",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "solvent_front_tail_optimization",
+      "required_motif": [
+        "solvent-exposed tail attached at a validated EGFR exit vector"
+      ],
+      "edit_instruction": "Change one tail feature while holding the buried core, attachment atom, and exit direction fixed.",
+      "property_liability_or_mechanism": [
+        "solvent_front_conformational_fit",
+        "peripheral_solvation"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the edited atoms remain solvent exposed in a supported EGFR pose"
+      ],
+      "preserve_constraints": [
+        "preserve the core attachment atom",
+        "preserve the buried ATP-site pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "permeability_loss",
+        "hERG_risk"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "linear solvent-front tail",
+          "to": "singly branched solvent-front tail"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_010",
+      "strategy_name": "Insert quinazoline N3 into a 4-anilinoquinoline core",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "ring_CH_to_N_insertion",
+      "required_motif": [
+        "4-anilinoquinoline retaining N1 and C3-H"
+      ],
+      "edit_instruction": "Replace C3-H with N to form 4-anilinoquinazoline while retaining N1 and the C4 anilino vector.",
+      "property_liability_or_mechanism": [
+        "ATP_site_polar_network_completion",
+        "Met793_hinge_anchor_preservation"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the supported pose retains the N1-to-Met793 geometry and permits N3-associated polarity"
+      ],
+      "preserve_constraints": [
+        "preserve ring fusion",
+        "preserve C4 attachment and pocket vectors"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "desolvation_penalty",
+        "basicity_shift"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "4-anilinoquinoline",
+          "to": "4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_011",
+      "strategy_name": "Relocate a hinge-core nitrogen toward Met793",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "ring_N_relocation",
+      "required_motif": [
+        "aza-hinge core with a ring N at a nonproductive position"
+      ],
+      "edit_instruction": "Move the ring N to the neighboring nonequivalent position that aligns with the Met793 backbone while retaining the external attachments.",
+      "property_liability_or_mechanism": [
+        "misaligned_hinge_acceptor"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the aza-regioisomer preserves the intended ATP-site orientation"
+      ],
+      "preserve_constraints": [
+        "preserve ring size",
+        "preserve external attachment identities and vectors"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "tautomer_shift"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "aza core with N one position from the hinge vector",
+          "to": "aza regioisomer with N aligned to Met793"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_012",
+      "strategy_name": "Install a C2 amino donor on a pyrimidine hinge core",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "exocyclic_donor_installation",
+      "required_motif": [
+        "pyrimidine hinge core bearing C2-H"
+      ],
+      "edit_instruction": "Replace C2-H with C2-NH2 when the donor can complement the existing ring acceptor at the Met793 hinge.",
+      "property_liability_or_mechanism": [
+        "single_contact_hinge_recognition"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the C2-NH2 vector faces the Met793 carbonyl without steric conflict"
+      ],
+      "preserve_constraints": [
+        "preserve the ring acceptor",
+        "preserve pocket and solvent exit vectors"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss",
+        "tautomer_shift"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "2-H pyrimidine hinge binder",
+          "to": "2-aminopyrimidine hinge binder"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_013",
+      "strategy_name": "Replace a 4-anilinoquinazoline core with pyrrolo[3,2-d]pyrimidine",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "whole_core_replacement",
+      "required_motif": [
+        "4-anilinoquinazoline-like ATP-site core with mapped hinge and exit vectors"
+      ],
+      "edit_instruction": "Replace the core with pyrrolo[3,2-d]pyrimidine while mapping the Met793-facing acceptor and both major substituent vectors onto the new scaffold.",
+      "property_liability_or_mechanism": [
+        "core_scaffold_optimization"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the new scaffold reproduces the supported wild-type hinge and pocket geometry"
+      ],
+      "preserve_constraints": [
+        "preserve attachment identities",
+        "preserve relative hinge-to-pocket and hinge-to-solvent vectors"
+      ],
+      "expected_directional_changes": [
+        "satisfy_Met793_hinge_geometry",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "novelty_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "4-anilinoquinazoline core",
+          "to": "pyrrolo[3,2-d]pyrimidine core with matched vectors"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_014",
+      "strategy_name": "Replace a 4-anilinoquinazoline core with a 4,6-disubstituted pyrimidine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "whole_core_replacement",
+      "required_motif": [
+        "4-anilinoquinazoline pharmacophore with two defined exit vectors"
+      ],
+      "edit_instruction": "Replace the fused core with a 4,6-disubstituted pyrimidine arranged to reproduce the hinge acceptor and both substituent vectors.",
+      "property_liability_or_mechanism": [
+        "vector_preserving_scaffold_hop"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the pyrimidine substitution pattern can reproduce the wild-type EGFR pharmacophore"
+      ],
+      "preserve_constraints": [
+        "preserve substituent attachment identities",
+        "preserve the Met793-facing acceptor"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "4-anilinoquinazoline",
+          "to": "4,6-disubstituted pyrimidine"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_015",
+      "strategy_name": "Fuse thiophene onto a pyrimidine hinge core",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "core_ring_fusion",
+      "required_motif": [
+        "disubstituted pyrimidine hinge core with fixed substituent vectors"
+      ],
+      "edit_instruction": "Fuse a thiophene ring to form thieno[2,3-d]pyrimidine while retaining the hinge-facing nitrogens and substituent attachment identities.",
+      "property_liability_or_mechanism": [
+        "core_preorganization",
+        "hydrophobic_surface_expansion"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the fused topology preserves the intended wild-type hinge geometry"
+      ],
+      "preserve_constraints": [
+        "preserve both substituent vectors",
+        "preserve hinge acceptor placement"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "lipophilicity_increase",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "4,6-disubstituted pyrimidine",
+          "to": "vector-matched thieno[2,3-d]pyrimidine"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_016",
+      "strategy_name": "Remove a nonproductive 3-pyridyl nitrogen from the anilino vector",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "ring_N_to_CH_replacement",
+      "required_motif": [
+        "4-(3-pyridylamino)quinazoline with no supported interaction at the pyridyl N"
+      ],
+      "edit_instruction": "Replace the pyridyl N with CH to give the corresponding 3-phenylamino substituent without moving the attachment atom.",
+      "property_liability_or_mechanism": [
+        "buried_unsatisfied_polarity",
+        "hydrophobic_pocket_recognition"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the ring N is not required for a direct or water-mediated EGFR interaction"
+      ],
+      "preserve_constraints": [
+        "preserve aryl attachment position",
+        "preserve quinazoline hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "metabolic_instability"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "4-(3-pyridylamino)quinazoline",
+          "to": "4-(3-phenylamino)quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_017",
+      "strategy_name": "Replace quinazoline with imidazo[1,2-a]quinoxaline",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "whole_core_replacement",
+      "required_motif": [
+        "quinazoline-like ATP-site pharmacophore with mapped hinge and exit vectors"
+      ],
+      "edit_instruction": "Replace the quinazoline core with imidazo[1,2-a]quinoxaline while aligning the hinge acceptor and principal substituent vectors.",
+      "property_liability_or_mechanism": [
+        "core_topology_change"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the imidazoquinoxaline can reproduce the supported wild-type EGFR hinge geometry"
+      ],
+      "preserve_constraints": [
+        "preserve hinge acceptor",
+        "preserve principal attachment vectors"
+      ],
+      "expected_directional_changes": [
+        "preserve_inhibitor_mode",
+        "satisfy_Met793_hinge_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "solubility_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "quinazoline hinge core",
+          "to": "imidazo[1,2-a]quinoxaline hinge core"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_018",
+      "strategy_name": "Partially saturate a quinoline-like EGFR core",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "partial_core_saturation",
+      "required_motif": [
+        "aromatic quinoline-like EGFR-binding core with mapped substituent attachments"
+      ],
+      "edit_instruction": "Partially saturate the carbocyclic portion to a hexahydroquinoline-like topology while retaining the hinge-recognition motif and attachment identities.",
+      "property_liability_or_mechanism": [
+        "excess_planarity",
+        "three_dimensional_fit"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the hinge-recognition edge remains intact after partial saturation"
+      ],
+      "preserve_constraints": [
+        "preserve hinge atoms",
+        "preserve substituent attachment identities"
+      ],
+      "expected_directional_changes": [
+        "preserve_inhibitor_mode",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "stereochemical_complexity",
+        "synthetic_complexity_increase"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "aromatic quinoline-like core",
+          "to": "hexahydroquinoline-like partially saturated core"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_019",
+      "strategy_name": "Insert a distal ring nitrogen at the Thr854 water vector",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "water_network_acceptor_installation",
+      "required_motif": [
+        "pyrrolo[3,2-d]pyrimidine-like core with a distal ring CH aligned to the Thr854-associated water network"
+      ],
+      "edit_instruction": "Replace the distal water-facing ring CH with N while retaining the separate Met793-anchoring N and all substituent vectors.",
+      "property_liability_or_mechanism": [
+        "missed_water_mediated_stabilization"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the wild-type structure places the new N at the observed water-mediated vector"
+      ],
+      "preserve_constraints": [
+        "preserve the Met793-facing acceptor",
+        "preserve core substitution geometry"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "distal-CH pyrrolo[3,2-d]pyrimidine",
+          "to": "distal-N pyrrolo[3,2-d]pyrimidine"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_020",
+      "strategy_name": "Relocate an aniline chlorine from C5 to C3",
+      "strategy_tier": "core",
+      "evidence_basis": "binding_proxy",
+      "primary_edit_type": "substituent_positional_relocation",
+      "required_motif": [
+        "2-fluoro-5-chloroaniline attached to a wild-type-binding ATP-site core"
+      ],
+      "edit_instruction": "Move chlorine from aniline C5 to C3 while retaining the 2-fluoro group, aryl attachment, core, and other substituents.",
+      "property_liability_or_mechanism": [
+        "hydrophobic_pocket_regiochemistry"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the aniline occupies the canonical wild-type hydrophobic-pocket vector"
+      ],
+      "preserve_constraints": [
+        "preserve the 2-fluoro substituent",
+        "preserve the aniline-to-core bond"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "selectivity_loss",
+        "solubility_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "2-fluoro-5-chloroaniline",
+          "to": "2-fluoro-3-chloroaniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_021",
+      "strategy_name": "Relocate a 3-chloro-4-fluoro pattern to 2-fluoro-3-chloro",
+      "strategy_tier": "core",
+      "evidence_basis": "binding_proxy",
+      "primary_edit_type": "halogen_pattern_relocation",
+      "required_motif": [
+        "3-chloro-4-fluorophenylamino pocket group"
+      ],
+      "edit_instruction": "Move the halogens to the 2-fluoro-3-chloro pattern while retaining the aryl-core attachment.",
+      "property_liability_or_mechanism": [
+        "wild_type_hydrophobic_pocket_shape"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the same aniline vector occupies the wild-type Thr790-adjacent region"
+      ],
+      "preserve_constraints": [
+        "preserve aryl attachment",
+        "preserve hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "series_specific_SAR",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "3-chloro-4-fluorophenylamino",
+          "to": "2-fluoro-3-chlorophenylamino"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_022",
+      "strategy_name": "Install a second chlorine on 2-fluoro-3-chloroaniline",
+      "strategy_tier": "core",
+      "evidence_basis": "binding_proxy",
+      "primary_edit_type": "chlorine_installation",
+      "required_motif": [
+        "2-fluoro-3-chloroaniline bearing C4-H"
+      ],
+      "edit_instruction": "Replace aniline C4-H with chlorine while retaining the 2-fluoro, 3-chloro, and attachment pattern.",
+      "property_liability_or_mechanism": [
+        "underfilled_hydrophobic_surface"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the C4 vector remains buried in the wild-type hydrophobic pocket"
+      ],
+      "preserve_constraints": [
+        "preserve the aniline attachment atom",
+        "preserve the hinge core"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "selectivity_loss",
+        "solubility_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "2-fluoro-3-chloroaniline",
+          "to": "2-fluoro-3,4-dichloroaniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_023",
+      "strategy_name": "Install chlorine at an aniline C3 pocket vector",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "chlorine_installation",
+      "required_motif": [
+        "4-anilino EGFR inhibitor with an unsubstituted pocket-facing C3 position"
+      ],
+      "edit_instruction": "Replace aniline C3-H with chlorine at the existing Thr790-adjacent vector.",
+      "property_liability_or_mechanism": [
+        "gatekeeper_adjacent_hydrophobic_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the C3 position points into the wild-type hydrophobic pocket rather than solvent"
+      ],
+      "preserve_constraints": [
+        "preserve aryl attachment",
+        "preserve hinge-core orientation"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "lipophilicity_increase",
+        "selectivity_loss"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "3-H aniline",
+          "to": "3-chloroaniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_024",
+      "strategy_name": "Replace an aniline C3 chlorine with bromine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "halogen_size_growth",
+      "required_motif": [
+        "4-anilino EGFR inhibitor bearing pocket-facing C3-Cl"
+      ],
+      "edit_instruction": "Replace C3-Cl with C3-Br without moving the aryl attachment or other substituents.",
+      "property_liability_or_mechanism": [
+        "hydrophobic_pocket_volume_matching"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "additional steric volume is tolerated at the C3 vector"
+      ],
+      "preserve_constraints": [
+        "preserve aryl regiochemistry",
+        "preserve the hinge core"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "lipophilicity_increase"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "3-chloroaniline",
+          "to": "3-bromoaniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_025",
+      "strategy_name": "Delete a crowded pocket-facing aniline chlorine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "dehalogenation",
+      "required_motif": [
+        "pocket-facing chloroaniline substituent at a structurally crowded wild-type EGFR site"
+      ],
+      "edit_instruction": "Replace the selected chlorine with hydrogen only when the wild-type pose shows steric overfill at that exact carbon.",
+      "property_liability_or_mechanism": [
+        "gatekeeper_adjacent_steric_clash"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the chlorine is crowded and does not provide a required hydrophobic contact"
+      ],
+      "preserve_constraints": [
+        "preserve aryl attachment and remaining regiochemistry",
+        "preserve hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "crowded pocket-facing chloroaniline",
+          "to": "hydrogen at the same aromatic carbon"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_026",
+      "strategy_name": "Replace a pocket-facing aniline chlorine with ethynyl",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "hydrophobe_class_replacement",
+      "required_motif": [
+        "chloroaniline substituent directed toward a narrow gatekeeper-adjacent channel"
+      ],
+      "edit_instruction": "Replace the selected chlorine with ethynyl at the same aromatic carbon.",
+      "property_liability_or_mechanism": [
+        "insufficient_axial_pocket_reach"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the wild-type pose shows channel depth beyond chlorine without an ethynyl clash"
+      ],
+      "preserve_constraints": [
+        "preserve aromatic attachment position",
+        "preserve hinge pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "metabolic_instability",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "pocket-facing aniline chlorine",
+          "to": "ethynyl at the same carbon"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_027",
+      "strategy_name": "Install ethynyl at a gatekeeper-facing aryl carbon",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "ethynyl_installation",
+      "required_motif": [
+        "aryl C-H directed toward the wild-type Thr790-adjacent channel"
+      ],
+      "edit_instruction": "Replace the mapped aryl H with ethynyl while retaining the aryl-core vector.",
+      "property_liability_or_mechanism": [
+        "underoccupied_gatekeeper_channel"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the narrow ethynyl trajectory fits the supported wild-type pocket"
+      ],
+      "preserve_constraints": [
+        "preserve aromatic attachment position",
+        "preserve hinge pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "gatekeeper-facing aryl H",
+          "to": "gatekeeper-facing aryl ethynyl"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_028",
+      "strategy_name": "Contract a gatekeeper-facing ethynyl group to methyl",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "hydrophobe_contraction",
+      "required_motif": [
+        "ethynyl substituent directed toward the wild-type Thr790-adjacent region"
+      ],
+      "edit_instruction": "Replace ethynyl with methyl at the same attachment when the alkyne overextends the available space.",
+      "property_liability_or_mechanism": [
+        "gatekeeper_pocket_overfill"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the wild-type pose indicates that ethynyl exceeds available pocket volume"
+      ],
+      "preserve_constraints": [
+        "preserve aromatic attachment position",
+        "preserve hinge core"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "gatekeeper-facing ethynyl",
+          "to": "methyl at the same attachment"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_029",
+      "strategy_name": "Branch a pocket-facing ethyl group to isopropyl",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "hydrophobe_branching",
+      "required_motif": [
+        "small ethyl substituent directed into the wild-type Thr790-adjacent pocket"
+      ],
+      "edit_instruction": "Replace ethyl with isopropyl at the same carbon only when the pocket has lateral free volume.",
+      "property_liability_or_mechanism": [
+        "local_hydrophobic_shape_complementarity"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the existing ethyl vector is buried and the branch avoids Thr790 clash"
+      ],
+      "preserve_constraints": [
+        "preserve attachment atom",
+        "preserve hinge pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "solubility_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "pocket-facing ethyl",
+          "to": "pocket-facing isopropyl"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_030",
+      "strategy_name": "Replace an N9 isopropyl hydrophobe with cyclopentyl",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "hydrophobe_replacement",
+      "required_motif": [
+        "purine-like ATP-site core bearing N9-isopropyl toward the Leu718-Val726-Leu844 clamp"
+      ],
+      "edit_instruction": "Replace N9-isopropyl with N9-cyclopentyl while retaining the hinge core and other vectors.",
+      "property_liability_or_mechanism": [
+        "underfilled_hydrophobic_clamp"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the N9 vector occupies the conserved hydrophobic clamp compatible with wild-type EGFR"
+      ],
+      "preserve_constraints": [
+        "preserve N9 attachment",
+        "preserve hinge and other substituent vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "selectivity_loss",
+        "solubility_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "N9-isopropyl purine-like binder",
+          "to": "N9-cyclopentyl analogue"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_031",
+      "strategy_name": "Install a 3-fluorobenzyloxy inactive-pocket extension",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "benzyloxy_installation",
+      "required_motif": [
+        "aniline-like ring with a free para position on the lapatinib back-pocket vector"
+      ],
+      "edit_instruction": "Replace para-H with 3-fluorobenzyloxy along the supported inactive-state back-pocket direction.",
+      "property_liability_or_mechanism": [
+        "inactive_state_back_pocket_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the core can bind the lapatinib-like inactive wild-type conformation"
+      ],
+      "preserve_constraints": [
+        "preserve hinge anchor",
+        "preserve aniline attachment geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "molecular_weight_increase",
+        "solubility_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "para-H aniline",
+          "to": "para-(3-fluorobenzyloxy) aniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_032",
+      "strategy_name": "Grow a para alkoxy group to benzyloxy in the inactive back pocket",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "back_pocket_substituent_growth",
+      "required_motif": [
+        "aniline para-alkoxy substituent directed toward the inactive-state back pocket"
+      ],
+      "edit_instruction": "Replace the short para alkoxy group with benzyloxy at the same aromatic carbon.",
+      "property_liability_or_mechanism": [
+        "unused_inactive_state_back_pocket_volume"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the inhibitor supports an inactive wild-type EGFR pose with longitudinal free volume"
+      ],
+      "preserve_constraints": [
+        "preserve aniline attachment",
+        "preserve the para exit vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "metabolic_instability",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "para-methoxy aniline",
+          "to": "para-benzyloxy aniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_033",
+      "strategy_name": "Contract a crowded back-pocket benzyloxy group to alkoxy",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "back_pocket_substituent_contraction",
+      "required_motif": [
+        "aniline benzyloxy substituent directed into the wild-type inactive back pocket"
+      ],
+      "edit_instruction": "Replace benzyloxy with a shorter alkoxy group at the same aromatic carbon when the distal phenyl is crowded.",
+      "property_liability_or_mechanism": [
+        "back_pocket_overfill",
+        "conformational_penalty"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the structure indicates excess reach or steric crowding"
+      ],
+      "preserve_constraints": [
+        "preserve attachment atom",
+        "preserve the aniline vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "para-benzyloxy aniline",
+          "to": "para-ethoxy aniline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_034",
+      "strategy_name": "Install ortho hydroxyl on a 6-salicyl quinazoline substituent",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "hydrogen_bond_donor_installation",
+      "required_motif": [
+        "6-salicyl-4-anilinoquinazoline with ortho-H adjacent to the salicyl carbonyl"
+      ],
+      "edit_instruction": "Replace the salicyl ortho-H with OH while retaining the carbonyl and attachment geometry.",
+      "property_liability_or_mechanism": [
+        "salicyl_preorganization",
+        "local_polar_stabilization"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the salicyl carbonyl and ortho position retain the examined 6-position geometry"
+      ],
+      "preserve_constraints": [
+        "preserve quinazoline hinge motif",
+        "preserve salicyl attachment and carbonyl"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "metabolic_instability",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "ortho-H salicyl carbonyl substituent",
+          "to": "ortho-OH salicyl carbonyl substituent"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_035",
+      "strategy_name": "Install para trifluoromethyl on the 6-salicyl aryl ring",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "trifluoromethyl_installation",
+      "required_motif": [
+        "6-salicyl-4-anilinoquinazoline with para-H on the salicyl ring"
+      ],
+      "edit_instruction": "Replace the salicyl para-H with CF3 while retaining the carbonyl, quinazoline attachment, and aniline motif.",
+      "property_liability_or_mechanism": [
+        "peripheral_hydrophobic_electronic_optimization"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the para vector corresponds to the potency-favored position in the examined human EGFR enzyme series"
+      ],
+      "preserve_constraints": [
+        "preserve salicyl attachment",
+        "preserve hinge and aniline pharmacophores"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "metabolic_instability"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "para-H 6-salicyl quinazoline",
+          "to": "para-CF3 6-salicyl quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_036",
+      "strategy_name": "Replace salicyl aryl bromine with chlorine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "halogen_replacement",
+      "required_motif": [
+        "bromo-substituted aryl position in a 6-salicyl-4-anilinoquinazoline series"
+      ],
+      "edit_instruction": "Replace Br with Cl at the identical aryl carbon without changing the substitution pattern.",
+      "property_liability_or_mechanism": [
+        "halogen_size_optimization"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the matched local series supports chlorine at that exact vector"
+      ],
+      "preserve_constraints": [
+        "preserve aryl regiochemistry",
+        "preserve quinazoline and salicyl attachments"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "selectivity_loss",
+        "novelty_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "aryl-Br 6-salicyl quinazoline",
+          "to": "aryl-Cl 6-salicyl quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_037",
+      "strategy_name": "Relocate salicyl trifluoromethyl from meta to para",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "substituent_positional_relocation",
+      "required_motif": [
+        "meta-CF3 6-salicyl-4-anilinoquinazoline"
+      ],
+      "edit_instruction": "Move CF3 from the salicyl meta position to the para position while holding all other attachments fixed.",
+      "property_liability_or_mechanism": [
+        "peripheral_substituent_regiochemistry"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the salicyl ring retains the examined 6-position attachment geometry"
+      ],
+      "preserve_constraints": [
+        "preserve all non-CF3 substituents",
+        "preserve hinge pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "meta-CF3 6-salicyl quinazoline",
+          "to": "para-CF3 6-salicyl quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_038",
+      "strategy_name": "Install methoxy at quinazoline C7",
+      "strategy_tier": "core",
+      "evidence_basis": "binding_proxy",
+      "primary_edit_type": "C7_methoxy_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C7-H"
+      ],
+      "edit_instruction": "Replace C7-H with C7-OMe while retaining any validated C6 substituent and the C4 aniline.",
+      "property_liability_or_mechanism": [
+        "productive_peripheral_recognition"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the scaffold uses the examined wild-type-compatible C7 orientation"
+      ],
+      "preserve_constraints": [
+        "preserve C6 identity when present",
+        "preserve hinge nitrogens and C4 aniline"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "metabolic_instability",
+        "series_specific_SAR"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C7-H 4-anilinoquinazoline",
+          "to": "C7-methoxy 4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_039",
+      "strategy_name": "Install a matched C6 alkoxy group beside a C7 alkoxy group",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "C6_alkoxy_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C7 alkoxy and C6-H"
+      ],
+      "edit_instruction": "Install a matched short alkoxy group at C6 while retaining the C7 alkoxy group.",
+      "property_liability_or_mechanism": [
+        "adjacent_peripheral_vector_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "both C6 and C7 directions are supported for the same quinazoline pose"
+      ],
+      "preserve_constraints": [
+        "preserve C7 substituent",
+        "preserve hinge and C4 aniline vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "6-H-7-methoxy quinazoline",
+          "to": "6,7-dimethoxy quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_040",
+      "strategy_name": "Extend a C6 alkoxy group to a secondary-aminoalkoxy tail",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "side_chain_extension",
+      "required_motif": [
+        "4-anilinoquinazoline with a short C6 alkoxy substituent"
+      ],
+      "edit_instruction": "Extend the existing C6 O-linked chain to a secondary-aminoalkoxy tail while preserving the C6 oxygen attachment.",
+      "property_liability_or_mechanism": [
+        "solvent_side_exit_vector_use",
+        "additional_polar_contact"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the C6 vector is solvent accessible and the terminal amine remains outside the buried core"
+      ],
+      "preserve_constraints": [
+        "preserve C6-O attachment",
+        "preserve quinazoline hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "basicity_increase",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "C6-ethoxy quinazoline",
+          "to": "C6-secondary-aminoalkoxy quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_041",
+      "strategy_name": "Convert a quinazoline C6 amino group to an arylurea",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "arylurea_extension",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-NH2"
+      ],
+      "edit_instruction": "Convert C6-NH2 to C6-NHCONHAr while leaving the hinge core and C4 aniline unchanged.",
+      "property_liability_or_mechanism": [
+        "front_pocket_extension",
+        "additional_donor_acceptor_interactions"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the C6 vector can extend into the region sampled by 6-arylureido inhibitors"
+      ],
+      "preserve_constraints": [
+        "preserve the C6-N attachment",
+        "preserve the 4-anilinoquinazoline pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "molecular_weight_increase",
+        "solubility_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "6-amino-4-anilinoquinazoline",
+          "to": "6-arylureido-4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_042",
+      "strategy_name": "Install phenyl at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "C6_aryl_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with phenyl through a direct C-C attachment while keeping the hinge and C4 vectors fixed.",
+      "property_liability_or_mechanism": [
+        "peripheral_hydrophobic_pocket_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "C6 is the validated exit position and the phenyl does not clash with the wild-type pose"
+      ],
+      "preserve_constraints": [
+        "preserve C4 aniline",
+        "preserve quinazoline N1 and N3 geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "lipophilicity_increase",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "6-H-4-anilinoquinazoline",
+          "to": "6-phenyl-4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_043",
+      "strategy_name": "Install thienyl at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "C6_heteroaryl_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with thienyl through the same C-C exit vector.",
+      "property_liability_or_mechanism": [
+        "peripheral_aromatic_occupancy"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "C6 tolerates aromatic extension and sulfur remains compatible with the local pocket"
+      ],
+      "preserve_constraints": [
+        "preserve C4 aniline",
+        "preserve hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "lipophilicity_increase",
+        "metabolic_instability"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "6-H-4-anilinoquinazoline",
+          "to": "6-thienyl-4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_044",
+      "strategy_name": "Install pyridyl at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "C6_heteroaryl_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with pyridyl through the same C-C exit vector.",
+      "property_liability_or_mechanism": [
+        "peripheral_aromatic_occupancy",
+        "polarity_redistribution"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "C6 tolerates aromatic extension and the pyridyl N is not buried unsatisfied"
+      ],
+      "preserve_constraints": [
+        "preserve C4 aniline",
+        "preserve hinge geometry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "desolvation_penalty",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "6-H-4-anilinoquinazoline",
+          "to": "6-pyridyl-4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_045",
+      "strategy_name": "Install benzamide at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "C6_benzamide_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with a directly attached C6-benzamide substituent while retaining the hinge and aniline vectors.",
+      "property_liability_or_mechanism": [
+        "unoccupied_C6_peripheral_region"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "C6 is a supported wild-type EGFR peripheral exit vector"
+      ],
+      "preserve_constraints": [
+        "preserve quinazoline hinge geometry",
+        "preserve C6 attachment identity"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "permeability_loss",
+        "synthetic_complexity_increase"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "quinazoline C6-H",
+          "to": "quinazoline C6-benzamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_046",
+      "strategy_name": "Install 2-methoxyethoxy at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "C6_alkoxy_installation",
+      "required_motif": [
+        "quinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with C6-O-CH2-CH2-OCH3.",
+      "property_liability_or_mechanism": [
+        "unused_C6_solvent_front_vector"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "wild-type EGFR geometry places C6 toward a tolerated peripheral region"
+      ],
+      "preserve_constraints": [
+        "preserve hinge and aniline vectors",
+        "preserve C6 attachment position"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "metabolic_instability"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "quinazoline C6-H",
+          "to": "quinazoline C6-(2-methoxyethoxy)"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_047",
+      "strategy_name": "Install 2-methoxyethoxy at quinazoline C7",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "C7_alkoxy_installation",
+      "required_motif": [
+        "quinazoline bearing C7-H"
+      ],
+      "edit_instruction": "Replace C7-H with C7-O-CH2-CH2-OCH3.",
+      "property_liability_or_mechanism": [
+        "unused_C7_solvent_front_vector"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "wild-type EGFR geometry places C7 toward the solvent front"
+      ],
+      "preserve_constraints": [
+        "preserve hinge and aniline vectors",
+        "preserve C7 attachment position"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "metabolic_instability"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "quinazoline C7-H",
+          "to": "quinazoline C7-(2-methoxyethoxy)"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_048",
+      "strategy_name": "Annulate quinazoline C6 and C7 oxygen substituents into a dioxino ring",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "peripheral_ring_annulation",
+      "required_motif": [
+        "4-anilinoquinazoline with adjacent C6 and C7 O-linked substituents"
+      ],
+      "edit_instruction": "Bridge the C6 and C7 oxygen substituents with a short alkylene unit to form a fused dioxino or alkylenedioxy ring.",
+      "property_liability_or_mechanism": [
+        "peripheral_preorganization",
+        "reduced_local_flexibility"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "both oxygen attachment positions match the validated dioxygenated edge"
+      ],
+      "preserve_constraints": [
+        "preserve C6 and C7 oxygen attachments",
+        "preserve hinge and C4 aniline vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "synthetic_complexity_increase",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "6,7-dialkoxy-4-anilinoquinazoline",
+          "to": "6,7-dioxino-fused 4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_049",
+      "strategy_name": "Annulate morpholin-3-one across the quinazoline C6 and C7 edge",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "core_annulation",
+      "required_motif": [
+        "4-anilinoquinazoline with an unannulated C6-C7 peripheral edge"
+      ],
+      "edit_instruction": "Fuse a morpholin-3-one ring across C6 and C7 while retaining the hinge nitrogens and C4 aniline attachment.",
+      "property_liability_or_mechanism": [
+        "peripheral_topology_change",
+        "core_preorganization"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the fused ring does not occlude the Met793 hinge vector or aniline trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve quinazoline hinge atoms",
+        "preserve C4 aniline attachment"
+      ],
+      "expected_directional_changes": [
+        "preserve_inhibitor_mode",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "synthetic_complexity_increase",
+        "potency_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "6,7-unannulated 4-anilinoquinazoline",
+          "to": "6,7-morpholin-3-one-fused 4-anilinoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_050",
+      "strategy_name": "Extend a quinazoline C7 alkoxy tail by one ethylene unit",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "side_chain_homologation",
+      "required_motif": [
+        "quinazoline C7 alkoxy tail with a fixed core oxygen attachment"
+      ],
+      "edit_instruction": "Insert one -CH2CH2- unit distal to the C7 core oxygen.",
+      "property_liability_or_mechanism": [
+        "insufficient_solvent_front_reach"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the C7 vector is solvent facing and has longitudinal free volume"
+      ],
+      "preserve_constraints": [
+        "preserve C7 core-O attachment",
+        "preserve terminal functionality"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "entropy_penalty",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C7-O-CH2CH2-NR2",
+          "to": "C7-O-CH2CH2-CH2CH2-NR2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_051",
+      "strategy_name": "Shorten a quinazoline C7 alkoxy tail by one ethylene unit",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "side_chain_dehomologation",
+      "required_motif": [
+        "quinazoline C7 alkoxy tail containing a removable -CH2CH2- unit"
+      ],
+      "edit_instruction": "Delete one -CH2CH2- unit distal to the C7 core oxygen.",
+      "property_liability_or_mechanism": [
+        "excess_solvent_front_reach",
+        "tail_back_folding"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the supported pose indicates excess reach or back-folding"
+      ],
+      "preserve_constraints": [
+        "preserve C7 core-O attachment",
+        "preserve terminal functionality"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "solubility_change"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C7-O-CH2CH2-CH2CH2-NR2",
+          "to": "C7-O-CH2CH2-NR2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_052",
+      "strategy_name": "Replace a solvent-front morpholine with piperazine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "heterocycle_replacement",
+      "required_motif": [
+        "solvent-exposed morpholine tail at a validated EGFR exit vector"
+      ],
+      "edit_instruction": "Replace morpholine with piperazine at the same attachment atom.",
+      "property_liability_or_mechanism": [
+        "solvent_front_basicity",
+        "tail_conformation"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the heterocycle remains solvent exposed and no core contact is lost"
+      ],
+      "preserve_constraints": [
+        "preserve tail attachment atom",
+        "preserve linker length"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "hERG_risk",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-attached morpholine",
+          "to": "core-attached piperazine"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_053",
+      "strategy_name": "Install a tertiary amine on a neutral solvent-front tail",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "basic_amine_installation",
+      "required_motif": [
+        "neutral solvent-exposed tail at a validated EGFR exit vector"
+      ],
+      "edit_instruction": "Replace the terminal neutral group with a tertiary aminoalkyl group while retaining the exit vector and approximate length.",
+      "property_liability_or_mechanism": [
+        "solvent_front_electrostatics",
+        "tail_solvation"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the terminal group is fully solvent exposed"
+      ],
+      "preserve_constraints": [
+        "preserve core attachment",
+        "preserve buried pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "hERG_risk",
+        "lysosomal_trapping",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Ar-O-(CH2)3-CH3",
+          "to": "Ar-O-(CH2)3-N(CH3)2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_054",
+      "strategy_name": "Remove a tertiary amine from a solvent-front tail",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "basic_amine_removal",
+      "required_motif": [
+        "solvent-exposed tertiary aminoalkyl tail"
+      ],
+      "edit_instruction": "Replace the terminal tertiary amine with a neutral carbon group while preserving chain length and the exit vector.",
+      "property_liability_or_mechanism": [
+        "excess_ionization",
+        "unfavorable_solvent_front_electrostatics"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the basic center is not required for a specific EGFR interaction"
+      ],
+      "preserve_constraints": [
+        "preserve core attachment",
+        "preserve approximate chain length"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Ar-(CH2)3-N(CH3)2",
+          "to": "Ar-(CH2)3-CH(CH3)2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_055",
+      "strategy_name": "Replace a tertiary aminoalkyl terminus with morpholine",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "basic_amine_replacement",
+      "required_motif": [
+        "solvent-exposed tertiary aminoalkyl tail"
+      ],
+      "edit_instruction": "Replace the terminal dialkylamine with morpholine at the same tail vector.",
+      "property_liability_or_mechanism": [
+        "basicity_tuning",
+        "tail_preorganization"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the terminus is solvent exposed and ring insertion does not clash"
+      ],
+      "preserve_constraints": [
+        "preserve core attachment",
+        "preserve exit vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "permeability_loss",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "terminal N,N-dimethylamino tail",
+          "to": "terminal morpholine tail"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_056",
+      "strategy_name": "Install terminal morpholine on a quinazoline C6 propoxy tail",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "terminal_heterocycle_installation",
+      "required_motif": [
+        "4-anilinoquinazoline with a C6 propoxy chain ending in H"
+      ],
+      "edit_instruction": "Attach morpholine through its ring nitrogen to the terminal carbon of the existing C6 propoxy chain.",
+      "property_liability_or_mechanism": [
+        "solvent_front_occupancy",
+        "solvent_facing_basicity"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the C6 propoxy vector follows the gefitinib-like solvent-exposed trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve C6-O attachment",
+        "preserve the three-carbon linker and hinge core"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "basicity_increase",
+        "hERG_risk"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "C6-OCH2CH2CH3 quinazoline",
+          "to": "C6-OCH2CH2CH2-morpholin-4-yl quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_057",
+      "strategy_name": "Install amino at quinazoline C6",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "C6_amino_installation",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-H"
+      ],
+      "edit_instruction": "Replace C6-H with C6-NH2 while retaining C7 substitution and the C4 aniline vector.",
+      "property_liability_or_mechanism": [
+        "polar_attachment_handle_at_C6"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "the wild-type pose directs C6 toward the solvent-front Cys797 region"
+      ],
+      "preserve_constraints": [
+        "preserve quinazoline hinge geometry",
+        "preserve C6 regiochemistry"
+      ],
+      "expected_directional_changes": [
+        "preserve_inhibitor_mode",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "4-anilino-6-H-quinazoline",
+          "to": "4-anilino-6-aminoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_058",
+      "strategy_name": "Replace quinazoline C6 alkoxy with amino",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "C6_substituent_class_replacement",
+      "required_motif": [
+        "4-anilinoquinazoline bearing C6-OR"
+      ],
+      "edit_instruction": "Replace C6-OR with C6-NH2 at the same ring carbon.",
+      "property_liability_or_mechanism": [
+        "C6_polarity_and_linker_optimization"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "C6 is a validated solvent-front vector and the ether oxygen is nonessential"
+      ],
+      "preserve_constraints": [
+        "preserve C6 attachment position",
+        "preserve hinge atoms and C4 aniline"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "permeability_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "4-anilino-6-alkoxyquinazoline",
+          "to": "4-anilino-6-aminoquinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_059",
+      "strategy_name": "Relocate a quinazoline alkoxy group from C6 to C7",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "substituent_relocation",
+      "required_motif": [
+        "quinazoline bearing C6 alkoxy and C7-H"
+      ],
+      "edit_instruction": "Move the unchanged alkoxy group from C6 to C7.",
+      "property_liability_or_mechanism": [
+        "peripheral_exit_vector_geometry"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "a wild-type structure indicates that C7 better accommodates the same alkoxy group"
+      ],
+      "preserve_constraints": [
+        "preserve alkoxy identity",
+        "preserve hinge core and aniline attachment"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "6-alkoxy-7-H quinazoline",
+          "to": "6-H-7-alkoxy quinazoline"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_060",
+      "strategy_name": "Relocate a quinazoline solvent tail from C6 to C7",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "exit_vector_relocation",
+      "required_motif": [
+        "quinazoline bearing a solvent-facing tail at C6 and C7-H"
+      ],
+      "edit_instruction": "Move the identical tail attachment from C6 to C7 while retaining tail constitution and attachment atom.",
+      "property_liability_or_mechanism": [
+        "exit_vector_strain",
+        "solvent_front_accommodation"
+      ],
+      "allowed_modification_scope": [
+        "non-core_substituent"
+      ],
+      "applicable_when": [
+        "structural comparison identifies C7 as the lower-strain solvent exit"
+      ],
+      "preserve_constraints": [
+        "preserve tail constitution",
+        "preserve hinge geometry and aniline vector"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "synthetic_complexity_increase"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C6-attached quinazoline solvent tail",
+          "to": "identical tail attached at C7"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_061",
+      "strategy_name": "Branch a linear solvent-front tail",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "solvent_tail_branching",
+      "required_motif": [
+        "linear solvent-front side chain at a validated EGFR exit vector"
+      ],
+      "edit_instruction": "Replace one nonessential CH2 with CH(CH3) while retaining both tail endpoints.",
+      "property_liability_or_mechanism": [
+        "tail_flexibility",
+        "conformational_bias"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the branch remains solvent exposed and does not redirect the tail toward the kinase core"
+      ],
+      "preserve_constraints": [
+        "preserve core attachment",
+        "preserve terminal group and created stereochemistry"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_change",
+        "permeability_change",
+        "potency_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-CH2-CH2-CH2-NR2",
+          "to": "core-CH2-CH(CH3)-CH2-NR2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_062",
+      "strategy_name": "Extend a quinazoline C6 alkoxy tail by one ethylene unit",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "side_chain_homologation",
+      "required_motif": [
+        "quinazoline C6 alkoxy tail with a fixed core oxygen attachment"
+      ],
+      "edit_instruction": "Insert one -CH2CH2- unit distal to the C6 core oxygen.",
+      "property_liability_or_mechanism": [
+        "insufficient_C6_solvent_front_reach"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the C6 vector is solvent facing and has longitudinal free volume"
+      ],
+      "preserve_constraints": [
+        "preserve C6 core-O attachment",
+        "preserve terminal group"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "entropy_penalty",
+        "permeability_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C6-O-CH2CH2-NR2",
+          "to": "C6-O-CH2CH2-CH2CH2-NR2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_063",
+      "strategy_name": "Shorten a quinazoline C6 alkoxy tail by one ethylene unit",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "side_chain_dehomologation",
+      "required_motif": [
+        "quinazoline C6 alkoxy tail containing a removable -CH2CH2- unit"
+      ],
+      "edit_instruction": "Delete one -CH2CH2- unit distal to the C6 core oxygen.",
+      "property_liability_or_mechanism": [
+        "excess_C6_tail_length",
+        "tail_back_folding"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the wild-type pose indicates excess C6-tail reach"
+      ],
+      "preserve_constraints": [
+        "preserve C6 core-O attachment",
+        "preserve terminal group"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "solubility_change"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "C6-O-CH2CH2-CH2CH2-NR2",
+          "to": "C6-O-CH2CH2-NR2"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_064",
+      "strategy_name": "Delete a nonessential water-bridging ring nitrogen",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "water_network_acceptor_deletion",
+      "required_motif": [
+        "water-facing ring N outside the principal Met793 hinge anchor"
+      ],
+      "edit_instruction": "Replace the selected water-facing ring N with CH while preserving the primary hinge acceptor.",
+      "property_liability_or_mechanism": [
+        "unfavorable_hydration",
+        "desolvation_cost"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the N does not make a required direct interaction and removal of the water bridge is structurally plausible"
+      ],
+      "preserve_constraints": [
+        "preserve primary hinge geometry",
+        "preserve ring attachments"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "solubility_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "secondary water-facing aza N",
+          "to": "C-H at the same ring position"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_065",
+      "strategy_name": "Relocate a water-bridging ring nitrogen to an adjacent aza position",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "water_network_acceptor_relocation",
+      "required_motif": [
+        "aza-hinge ring containing a nitrogen in a supported water bridge"
+      ],
+      "edit_instruction": "Move the water-facing N to the adjacent nonequivalent ring position while preserving the direct hinge-contacting atom.",
+      "property_liability_or_mechanism": [
+        "suboptimal_water_network_geometry"
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "the adjacent aza position retains compatible water geometry"
+      ],
+      "preserve_constraints": [
+        "preserve Met793 hinge geometry",
+        "preserve ring attachment vectors"
+      ],
+      "expected_directional_changes": [
+        "increase_wild_type_binding_affinity",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "tautomer_shift"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "water-bridging aza core with N at position A",
+          "to": "aza regioisomer with N at adjacent position B"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_066",
+      "strategy_name": "Cyclize a flexible noncovalent linker",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "linker_cyclization",
+      "required_motif": [
+        "flexible acyclic noncovalent linker with ring-closable endpoints"
+      ],
+      "edit_instruction": "Replace the acyclic spacer with a small ring preserving both attachment identities.",
+      "property_liability_or_mechanism": [
+        "conformational_entropy",
+        "bound_state_preorganization"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "a low-energy ring conformer reproduces the supported wild-type EGFR vectors"
+      ],
+      "preserve_constraints": [
+        "preserve linker endpoints",
+        "preserve relative exit vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "synthetic_complexity_increase",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "acyclic aminoalkyl spacer",
+          "to": "pyrrolidine spacer with matched attachments"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_067",
+      "strategy_name": "Shorten a noncovalent linker by one atom",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "linker_shortening",
+      "required_motif": [
+        "flexible noncovalent linker with excess reach"
+      ],
+      "edit_instruction": "Delete one methylene-equivalent while retaining both linker attachment atoms.",
+      "property_liability_or_mechanism": [
+        "excess_linker_length",
+        "conformational_entropy"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the supported pose shows overshoot or linker buckling"
+      ],
+      "preserve_constraints": [
+        "preserve endpoint identities",
+        "preserve core orientation"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "steric_clash"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-(CH2)3-tail",
+          "to": "core-(CH2)2-tail"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_068",
+      "strategy_name": "Lengthen a noncovalent linker by one atom",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "linker_lengthening",
+      "required_motif": [
+        "short noncovalent linker that under-reaches a supported EGFR region"
+      ],
+      "edit_instruction": "Insert one methylene-equivalent while retaining both linker endpoints.",
+      "property_liability_or_mechanism": [
+        "insufficient_linker_reach"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the supported pose shows a distance deficit"
+      ],
+      "preserve_constraints": [
+        "preserve endpoint identities",
+        "preserve exit vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "entropy_penalty",
+        "potency_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-(CH2)2-tail",
+          "to": "core-(CH2)3-tail"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_069",
+      "strategy_name": "Replace a nonessential linker ether oxygen with methylene",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "linker_atom_replacement",
+      "required_motif": [
+        "noncovalent linker containing an ether oxygen lacking a required EGFR contact"
+      ],
+      "edit_instruction": "Replace the selected linker O with CH2 at fixed endpoints.",
+      "property_liability_or_mechanism": [
+        "unnecessary_linker_polarity",
+        "torsional_geometry"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the oxygen is not part of a required direct or water-mediated interaction"
+      ],
+      "preserve_constraints": [
+        "preserve linker endpoints",
+        "preserve total topology"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "metabolic_instability"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-CH2-O-CH2-tail",
+          "to": "core-CH2-CH2-CH2-tail"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_070",
+      "strategy_name": "Replace a rotatable linker bond with an E-alkene",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "linker_bond_order_editing",
+      "required_motif": [
+        "linker single bond whose extended geometry matches the EGFR-bound pose"
+      ],
+      "edit_instruction": "Replace the selected rotatable C-C single bond with an E-alkene at the same endpoints.",
+      "property_liability_or_mechanism": [
+        "torsional_entropy",
+        "bound_state_preorganization"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the required bound torsion is compatible with E-alkene geometry"
+      ],
+      "preserve_constraints": [
+        "preserve linker endpoints",
+        "preserve substitution pattern"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "synthetic_complexity_increase"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-CH2-CH2-tail",
+          "to": "core-CH=CH-tail with E geometry"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_071",
+      "strategy_name": "Invert a Cys797-warhead pyrrolidine spacer from R to S",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "stereochemical_inversion",
+      "required_motif": [
+        "R-configured pyrrolidine spacer linking an ATP-site core to a Cys797 electrophile"
+      ],
+      "edit_instruction": "Invert only the pyrrolidine stereocenter from R to S without changing connectivity.",
+      "property_liability_or_mechanism": [
+        "bound_conformation_preorganization",
+        "Cys797_attack_geometry"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the stereocenter controls the electrophile trajectory toward wild-type Cys797"
+      ],
+      "preserve_constraints": [
+        "preserve all bonds and attachment atoms",
+        "preserve warhead identity"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "increase_wild_type_binding_affinity"
+      ],
+      "tradeoff_watchlist": [
+        "series_specific_SAR",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "R-pyrrolidine-linked acrylamide",
+          "to": "S-pyrrolidine-linked acrylamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_072",
+      "strategy_name": "Install an S stereocenter in a geometry-controlling side chain",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "stereocenter_installation",
+      "required_motif": [
+        "achiral side-chain carbon controlling an EGFR-facing substituent vector"
+      ],
+      "edit_instruction": "Replace the selected prochiral CH2 with S-CH(CH3) while retaining both side-chain endpoints.",
+      "property_liability_or_mechanism": [
+        "insufficient_conformational_bias"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the S configuration is compatible with the supported bound geometry"
+      ],
+      "preserve_constraints": [
+        "preserve endpoints",
+        "preserve pharmacophore vectors"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "synthetic_complexity_increase",
+        "potency_loss"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "achiral CH2 spacer center",
+          "to": "S-CH(CH3) spacer center"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_073",
+      "strategy_name": "Contract a Cys797-warhead piperidine spacer to S-pyrrolidine",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "cyclic_spacer_ring_contraction",
+      "required_motif": [
+        "Cys797-directed electrophile attached through a piperidine spacer with mapped endpoints"
+      ],
+      "edit_instruction": "Replace piperidine with the S-configured pyrrolidine that preserves the corresponding core-side and warhead-side attachments.",
+      "property_liability_or_mechanism": [
+        "Cys797_reach_and_trajectory",
+        "spacer_preorganization"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the S-pyrrolidine geometry aligns the electrophile toward wild-type Cys797"
+      ],
+      "preserve_constraints": [
+        "preserve both attachment identities",
+        "preserve electrophile orientation"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "stereochemistry_sensitivity",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "piperidine-linked acrylamide",
+          "to": "S-pyrrolidine-linked acrylamide with matched attachments"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_074",
+      "strategy_name": "Install an E-acrylamide at a validated Cys797-facing amide vector",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "electrophile_installation",
+      "required_motif": [
+        "Cys797-directed saturated amide on a wild-type-compatible ATP-site inhibitor"
+      ],
+      "edit_instruction": "Introduce the E-alpha,beta-unsaturation while retaining the amide attachment, linker, and core pose.",
+      "property_liability_or_mechanism": [
+        "missing_productive_Cys797_capture"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the beta carbon follows a productive wild-type Cys797 approach trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve reversible ATP-site contacts",
+        "preserve amide attachment and linker geometry"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "decrease_wild_type_EGFR_IC50"
+      ],
+      "tradeoff_watchlist": [
+        "off_target_covalency",
+        "selectivity_loss",
+        "reactive_metabolite_risk"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Cys797-facing saturated amide",
+          "to": "geometry-matched E-acrylamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_075",
+      "strategy_name": "Deactivate a Cys797 acrylamide to a saturated amide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "warhead_deletion_by_saturation",
+      "required_motif": [
+        "Cys797-directed acrylamide on a scaffold with substantial reversible wild-type EGFR recognition"
+      ],
+      "edit_instruction": "Hydrogenate the acrylamide C=C bond to the corresponding saturated amide without moving the attachment point.",
+      "property_liability_or_mechanism": [
+        "covalent_warhead_strain",
+        "unproductive_electrophile_geometry"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the reversible pharmacophore is competent but the electrophile impairs the productive pose"
+      ],
+      "preserve_constraints": [
+        "preserve core pose",
+        "preserve amide attachment and linker length"
+      ],
+      "expected_directional_changes": [
+        "decrease_wild_type_EGFR_IC50",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "loss_of_residence_time"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Cys797-directed E-acrylamide",
+          "to": "corresponding saturated amide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_076",
+      "strategy_name": "Replace a Cys797-directed acrylamide with propiolamide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "warhead_class_replacement",
+      "required_motif": [
+        "Cys797-directed acrylamide at a validated wild-type EGFR vector"
+      ],
+      "edit_instruction": "Replace the C=C unit with C-triple-C to give the corresponding propiolamide without changing the attachment.",
+      "property_liability_or_mechanism": [
+        "insufficient_covalent_capture"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "Cys797 is reachable and higher electrophile reactivity is deliberately being tested"
+      ],
+      "preserve_constraints": [
+        "preserve amide attachment",
+        "preserve core pose and trajectory"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement"
+      ],
+      "tradeoff_watchlist": [
+        "off_target_covalency",
+        "glutathione_reactivity",
+        "SAR_masking_by_reactivity"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Cys797-directed acrylamide",
+          "to": "corresponding propiolamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_077",
+      "strategy_name": "Replace a Cys797-directed propiolamide with E-acrylamide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "warhead_class_replacement",
+      "required_motif": [
+        "Cys797-directed propiolamide at a validated wild-type EGFR vector"
+      ],
+      "edit_instruction": "Replace the C-triple-C unit with an E-alpha,beta-unsaturated C=C unit while preserving the amide attachment.",
+      "property_liability_or_mechanism": [
+        "excess_intrinsic_electrophile_reactivity"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the bound geometry is favorable enough for the less-reactive acrylamide"
+      ],
+      "preserve_constraints": [
+        "preserve amide attachment",
+        "preserve core pose and trajectory"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Cys797-directed propiolamide",
+          "to": "corresponding E-acrylamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_078",
+      "strategy_name": "Replace a Cys797-directed acrylamide with vinylpyridine",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "warhead_class_replacement",
+      "required_motif": [
+        "wild-type-compatible Cys797-facing vector bearing acrylamide"
+      ],
+      "edit_instruction": "Replace the acrylamide with a vinylpyridine electrophile only after re-establishing the Cys797 trajectory for the new geometry.",
+      "property_liability_or_mechanism": [
+        "alternative_Cys797_covalent_chemistry"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the ATP-site pose provides a Cys797-facing exit vector compatible with vinylpyridine thiol addition"
+      ],
+      "preserve_constraints": [
+        "preserve hinge and hydrophobic-pocket interactions",
+        "preserve Cys797-facing trajectory"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "selectivity_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "Cys797-facing acrylamide",
+          "to": "Cys797-facing vinylpyridine"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_079",
+      "strategy_name": "Alpha-fluorinate a Cys797-directed acrylamide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "warhead_alpha_fluorination",
+      "required_motif": [
+        "Cys797-directed acrylamide bearing alpha-H"
+      ],
+      "edit_instruction": "Replace the acrylamide alpha-H with fluorine while keeping the beta carbon and amide attachment unchanged.",
+      "property_liability_or_mechanism": [
+        "Michael_acceptor_reactivity_tuning"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the fluorinated alkene preserves the productive Cys797 approach geometry"
+      ],
+      "preserve_constraints": [
+        "preserve alkene topology",
+        "preserve warhead attachment vector"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement"
+      ],
+      "tradeoff_watchlist": [
+        "off_target_covalency",
+        "chemical_stability"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "CH2=CH-C(O)N-linker",
+          "to": "CH2=C(F)-C(O)N-linker"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_080",
+      "strategy_name": "Beta-fluorinate a Cys797-directed acrylamide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "medicinal_chemistry_heuristic",
+      "primary_edit_type": "warhead_beta_fluorination",
+      "required_motif": [
+        "Cys797-directed acrylamide bearing beta-H"
+      ],
+      "edit_instruction": "Replace one acrylamide beta-H with fluorine while retaining the amide attachment and alkene topology.",
+      "property_liability_or_mechanism": [
+        "Michael_acceptor_reactivity_tuning"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the substituted beta carbon can still approach Cys797 without steric misalignment"
+      ],
+      "preserve_constraints": [
+        "preserve alkene geometry",
+        "preserve warhead attachment vector"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "CH2=CH-C(O)N-linker",
+          "to": "FCH=CH-C(O)N-linker"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_081",
+      "strategy_name": "Replace a Cys797-directed acrylamide with 3-aminopropanamide",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "warhead_class_replacement",
+      "required_motif": [
+        "Cys797-directed acrylamide vector on a 4-anilinoquinazoline-like scaffold"
+      ],
+      "edit_instruction": "Replace the acrylamide with the matched 3-aminopropanamide cysteine-trap motif at the same core position.",
+      "property_liability_or_mechanism": [
+        "alternative_irreversible_Cys797_chemistry"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the scaffold and attachment geometry are compatible with the reported 3-aminopropanamide EGFR mechanism"
+      ],
+      "preserve_constraints": [
+        "preserve ATP-site hinge anchor",
+        "preserve warhead attachment point"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement"
+      ],
+      "tradeoff_watchlist": [
+        "mechanism_uncertainty",
+        "off_target_reactivity"
+      ],
+      "risk_level": "high",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "Cys797-directed acrylamide",
+          "to": "Cys797-directed 3-aminopropanamide"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_082",
+      "strategy_name": "Replace a Cys797-directed acrylamide with acrylate",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "warhead_heteroatom_replacement",
+      "required_motif": [
+        "Cys797-directed E-acrylamide at a validated attachment vector"
+      ],
+      "edit_instruction": "Replace the amide-N linkage with the corresponding ester-O linkage while retaining the E-Michael acceptor.",
+      "property_liability_or_mechanism": [
+        "electrophile_electronics",
+        "local_trajectory"
+      ],
+      "allowed_modification_scope": [
+        "side_chain_only"
+      ],
+      "applicable_when": [
+        "the Cys797 vector tolerates an ester linkage"
+      ],
+      "preserve_constraints": [
+        "preserve core attachment",
+        "preserve alkene geometry and Cys797 vector"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "hydrolytic_instability",
+        "off_target_covalency",
+        "potency_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "Cys797-directed E-acrylamide",
+          "to": "corresponding E-acrylate"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_083",
+      "strategy_name": "Shorten a Cys797-directed warhead linker by one atom",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "covalent_linker_shortening",
+      "required_motif": [
+        "Cys797-directed electrophile connected through a flexible linker with excess reach"
+      ],
+      "edit_instruction": "Delete one methylene-equivalent while retaining both linker endpoints.",
+      "property_liability_or_mechanism": [
+        "electrophile_overshoot"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "a supported pose indicates excess warhead reach"
+      ],
+      "preserve_constraints": [
+        "preserve linker endpoints",
+        "preserve electrophile class and ATP-site pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-X-CH2-CH2-warhead",
+          "to": "core-X-CH2-warhead"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_084",
+      "strategy_name": "Lengthen a Cys797-directed warhead linker by one atom",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "covalent_linker_lengthening",
+      "required_motif": [
+        "Cys797-directed electrophile connected through a linker that under-reaches Cys797"
+      ],
+      "edit_instruction": "Insert one methylene-equivalent while retaining both linker endpoints.",
+      "property_liability_or_mechanism": [
+        "electrophile_under_reach"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "a supported pose shows that the electrophile falls short of Cys797"
+      ],
+      "preserve_constraints": [
+        "preserve linker endpoints",
+        "preserve electrophile class and ATP-site pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "entropy_penalty",
+        "potency_loss",
+        "off_target_covalency"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-X-CH2-warhead",
+          "to": "core-X-CH2-CH2-warhead"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_085",
+      "strategy_name": "Replace a Cys797-warhead linker ether oxygen with methylene",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "covalent_linker_atom_replacement",
+      "required_motif": [
+        "Cys797-directed electrophile linker containing a nonessential ether oxygen"
+      ],
+      "edit_instruction": "Replace the selected linker O with CH2 without changing the endpoints.",
+      "property_liability_or_mechanism": [
+        "linker_torsion",
+        "unnecessary_polarity"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "the ether oxygen does not make a required EGFR interaction"
+      ],
+      "preserve_constraints": [
+        "preserve endpoints",
+        "preserve electrophile class and hinge pharmacophore"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_inhibitor_mode"
+      ],
+      "tradeoff_watchlist": [
+        "solubility_loss",
+        "potency_loss"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-CH2-O-CH2-warhead",
+          "to": "core-CH2-CH2-CH2-warhead"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_086",
+      "strategy_name": "Branch a linear Cys797-directed warhead linker",
+      "strategy_tier": "special_case",
+      "evidence_basis": "mechanistic_hypothesis",
+      "primary_edit_type": "covalent_linker_branching",
+      "required_motif": [
+        "linear Cys797-directed electrophile linker with a substitutable carbon"
+      ],
+      "edit_instruction": "Replace one linker CH2 with CH(CH3) while retaining both endpoints.",
+      "property_liability_or_mechanism": [
+        "torsional_bias_toward_Cys797"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "a supported pose identifies a branch site that favors the productive trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve endpoints",
+        "preserve electrophile class and created stereochemistry"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "steric_clash",
+        "potency_loss",
+        "stereochemical_complexity"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "core-CH2-CH2-warhead",
+          "to": "core-CH2-CH(CH3)-warhead"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_087",
+      "strategy_name": "Cyclize a flexible Cys797-directed warhead linker",
+      "strategy_tier": "special_case",
+      "evidence_basis": "covalent_engagement_proxy",
+      "primary_edit_type": "covalent_linker_cyclization",
+      "required_motif": [
+        "flexible Cys797-directed linker compatible with a small-ring replacement"
+      ],
+      "edit_instruction": "Replace the acyclic spacer with a small cyclic spacer retaining the core-side and warhead-side attachment identities.",
+      "property_liability_or_mechanism": [
+        "electrophile_reach_and_orientation"
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "a low-energy ring conformer places the electrophile on the wild-type Cys797 trajectory"
+      ],
+      "preserve_constraints": [
+        "preserve attachment atoms",
+        "preserve electrophile class and required stereochemistry"
+      ],
+      "expected_directional_changes": [
+        "improve_Cys797_engagement",
+        "preserve_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "potency_loss",
+        "synthetic_complexity_increase",
+        "stereochemical_complexity"
+      ],
+      "risk_level": "high",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "acyclic aminoalkyl warhead spacer",
+          "to": "pyrrolidine-based warhead spacer with matched attachments"
+        }
+      ]
+    },
+    {
+      "strategy_id": "EGFR_WT_INHIB_088",
+      "strategy_name": "Propose a wild-type EGFR activity edit using model-internal knowledge",
+      "strategy_tier": "special_case",
+      "evidence_basis": "model_internal_knowledge",
+      "primary_edit_type": "model_selected_single_transformation",
+      "required_motif": [
+        "any_valid_small_molecule"
+      ],
+      "edit_instruction": "Inspect the input molecule and use internal medicinal-chemistry knowledge to propose one chemically valid source-to-target transformation that may improve biochemical wild-type EGFR inhibitory activity. The proposal may use structure-based, ligand-based, physicochemical, empirical, or general medicinal-chemistry reasoning. Do not require a predefined structural motif, known activity-limiting feature, or established binding mode. When detailed mechanistic information is unavailable, choose a conservative local edit and state the wild-type-EGFR-activity-improvement hypothesis.",
+      "property_liability_or_mechanism": [
+        "model_generated_wild_type_EGFR_activity_improvement_hypothesis"
+      ],
+      "allowed_modification_scope": [
+        "any local region that can be modified while respecting explicitly supplied structural and pharmacophore constraints"
+      ],
+      "applicable_when": [
+        "always eligible as an open-ended additional proposal for the target-property optimization task"
+      ],
+      "preserve_constraints": [
+        "preserve essential hinge or pocket interactions, attachment identities, stereochemistry, and scaffold integrity unless the proposed transformation explicitly requires otherwise"
+      ],
+      "expected_directional_changes": [
+        "hypothesize_improved_wild_type_EGFR_biochemical_inhibitory_activity"
+      ],
+      "tradeoff_watchlist": [
+        "kinase_selectivity_loss",
+        "solubility_loss",
+        "permeability_loss",
+        "excessive_lipophilicity",
+        "unintended_covalent_reactivity",
+        "unsupported_model_assumption"
+      ],
+      "risk_level": "high",
+      "edit_size": "small",
+      "example_edits": []
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "strategy_id": "MOL_EDIT_004",
+  "strategy_name": "6-Hydroxylation of the nicotinamide pyridine ring",
+  "strategy_tier": "special_case",
+  "primary_edit_type": "pyridyl_ring_hydroxylation",
+  "required_motif": [
+    "3-pyridyl carboxamide motif O=C(N*)c1cccnc1 with an unsubstituted aromatic carbon at the 6-position"
+  ],
+  "edit_instruction": "Add a hydroxy substituent to the 6-position of the nicotinamide pyridine ring, i.e. the aromatic carbon directly adjacent to the pyridine nitrogen on the side opposite the carboxamide-bearing carbon, converting O=C(N*)c1cccnc1 to O=C(N*)c1ccc(O)nc1 without changing any other connectivity.",
+  "allowed_modification_scope": [
+    "The single hydrogen-bearing aromatic carbon at the 6-position of the nicotinamide pyridine ring",
+    "Replacement of that ring C-H with C-OH only"
+  ],
+  "applicable_when": [
+    "The molecule contains the parent 3-pyridyl carboxamide connectivity O=C(N*)c1cccnc1",
+    "The pyridine 6-position is an unsubstituted aromatic carbon bearing hydrogen"
+  ],
+  "preserve_constraints": [
+    "Preserve the pyridine nitrogen position and all other pyridine-ring atoms and bonds",
+    "Preserve the carboxamide attachment position and amide orientation",
+    "Preserve the N-linked propyl chain",
+    "Preserve both para-fluorophenyl groups and their attachment to the same benzylic carbon",
+    "Introduce no additional substituent, linker, ring, or stereochemical change"
+  ],
+  "example_edits": [
+    {
+      "from": "O=C(N*)c1cccnc1",
+      "to": "O=C(N*)c1ccc(O)nc1"
+    }
+  ]
+}

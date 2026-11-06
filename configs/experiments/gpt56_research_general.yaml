@@ -1,0 +1,71 @@
+schema_version: 2
+experiment:
+  id: research_general
+  description: Fresh source-excluded research-guided general component.
+  repeats: 1
+  max_candidates: 10
+  prompt_conditions:
+  - research-guided
+provider:
+  name: openai
+  model: gpt-5.6-luna
+  api_key_env: OPENAI_API_KEY
+  parameters:
+    max_output_tokens: null
+    reasoning_effort: null
+    temperature: null
+    top_p: null
+    web_search:
+      max_tool_calls: 3
+      search_context_size: high
+      allowed_domains:
+      - pubmed.ncbi.nlm.nih.gov
+      - pmc.ncbi.nlm.nih.gov
+      - pubs.acs.org
+      - pubs.rsc.org
+      - onlinelibrary.wiley.com
+      - sciencedirect.com
+      - cell.com
+      - link.springer.com
+      - nature.com
+      - academic.oup.com
+      - journals.plos.org
+      - mdpi.com
+      - frontiersin.org
+      - science.org
+      - pnas.org
+      - tandfonline.com
+      - journals.sagepub.com
+      - cambridge.org
+      - degruyter.com
+      - thieme-connect.com
+      - biomedcentral.com
+      - springeropen.com
+      - karger.com
+      - eurekaselect.com
+      - annualreviews.org
+      - aacrjournals.org
+      - aspetjournals.org
+      - journals.asm.org
+      - bmj.com
+evaluation_set: data/evaluation_sets/evaluation_set.csv
+research_source_registry: data/evaluation_sets/evaluation_source_identities.json
+prompt_config: configs/prompts/editor_prompt.json
+output_root: runs/gpt56
+properties:
+  EGFR:
+    evaluation_prefix: EGFR
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: EGFR wild-type inhibitory activity / binding affinity
+  TK:
+    evaluation_prefix: EGFR
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: EGFR wild-type inhibitory activity / binding affinity
+  STAB:
+    evaluation_prefix: STAB
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: HLM metabolic stability
+  PERM:
+    evaluation_prefix: PERM
+    strategy_library: data/strategy_libraries/General.json
+    prompt_target_property: Caco-2 A-to-B apparent permeability

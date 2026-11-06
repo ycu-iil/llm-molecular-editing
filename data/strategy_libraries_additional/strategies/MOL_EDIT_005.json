@@ -1,0 +1,32 @@
+{
+  "strategy_id": "MOL_EDIT_005",
+  "strategy_name": "Expand a fused aryl ether bridge by two methylenes",
+  "strategy_tier": "special_case",
+  "primary_edit_type": "aryl_ether_bridge_homologation",
+  "required_motif": [
+    "A fused heteroaryl–O–aryl bridge in which the oxygen directly connects a pyridyl ring carbon to a phenyl ring carbon, forming a five-membered oxygen-containing ring"
+  ],
+  "edit_instruction": "Replace the direct pyridyl-C–O–C-phenyl bridge with a pyridyl-C–CH2–O–CH2–C-phenyl bridge at the same two ring positions, thereby expanding the five-membered oxygen-containing fused ring to a seven-membered oxepine-type ring while retaining the existing pyridyl–phenyl ring-junction bond.",
+  "allowed_modification_scope": [
+    "The bridging oxygen and its two bonds to the pyridyl and phenyl carbons",
+    "Addition of one methylene group between the pyridyl carbon and oxygen",
+    "Addition of one methylene group between the oxygen and phenyl carbon"
+  ],
+  "applicable_when": [
+    "The parent contains the corresponding fused pyridyl–O–phenyl five-membered bridge with the same two bridgehead positions",
+    "The pyridyl and phenyl rings are directly joined at the adjacent ring-junction positions retained in the child"
+  ],
+  "preserve_constraints": [
+    "Preserve the 3,4,5-trimethoxyphenyl substituent and its attachment position on the pyridine-containing core",
+    "Preserve the N-methylpiperazin-1-yl substituent and its position on the fused phenyl ring",
+    "Preserve the pyridine nitrogen position and all other aromatic connectivity",
+    "Preserve the direct pyridyl–phenyl ring-junction bond",
+    "Introduce no other substituent, regiochemical, or stereochemical changes"
+  ],
+  "example_edits": [
+    {
+      "from": "pyridyl-C–O–C-phenyl five-membered bridge",
+      "to": "pyridyl-C–CH2–O–CH2–C-phenyl seven-membered bridge"
+    }
+  ]
+}

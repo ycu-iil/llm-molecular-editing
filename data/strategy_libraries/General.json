@@ -1,0 +1,1189 @@
+{
+  "target_property": "general_medicinal_chemistry_transformation",
+  "library_name": "general_medicinal_chemistry_transformation_strategy_library",
+  "description": "Compact literature-curated molecular transformation principles used in small-molecule medicinal chemistry during hit-to-lead and lead optimization.",
+  "strategies": [
+    {
+      "strategy_id": "GMCT_001",
+      "strategy_name": "Ring-size editing",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "ring_size",
+      "required_motif": [
+        "An existing nonmacrocyclic carbocycle or heterocycle whose member count can change while its principal attachment map remains interpretable."
+      ],
+      "edit_instruction": "Expand or contract the ring by a small number of atoms while retaining attachment identities, substitution order, and the intended pharmacophoric role of the cyclic element.",
+      "property_liability_or_mechanism": [
+        "Useful when ring strain, pocket occupancy, substituent spacing, or ring conformational preference is a plausible optimization variable; downstream activity and ADME effects are context-dependent."
+      ],
+      "allowed_modification_scope": [
+        "ring_system",
+        "scaffold_core",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "Adjacent ring sizes are chemically accessible and the original ring perimeter is not known to be indispensable.",
+        "Key substituents can be remapped without introducing an unrelated atom-identity or saturation edit."
+      ],
+      "preserve_constraints": [
+        "attachment identities",
+        "substituent ordering around the ring",
+        "essential pharmacophoric groups",
+        "stereochemistry outside the edited ring"
+      ],
+      "expected_directional_changes": [
+        "alter_ring_size",
+        "alter_ring_strain",
+        "alter_exit_vector_spacing",
+        "alter_molecular_shape",
+        "alter_conformational_ensemble"
+      ],
+      "tradeoff_watchlist": [
+        "loss of pocket complementarity",
+        "new stereochemical or conformational complexity",
+        "ring strain",
+        "synthetic accessibility"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "1,3-disubstituted cyclopentane",
+          "to": "corresponding 1,3-disubstituted cyclohexane with the same substituent identities"
+        }
+      ],
+      "enumeration_variants": [
+        "one-atom ring expansion",
+        "one-atom ring contraction",
+        "bounded adjacent-ring-size scan"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_002",
+      "strategy_name": "Local ring closure and opening",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "local_cyclicity",
+      "required_motif": [
+        "A nonmacrocyclic open segment with two connectable atoms, or a small/medium ring containing one nonessential ring-defining bond whose cleavage preserves the pharmacophore path."
+      ],
+      "edit_instruction": "Interconvert an open segment and its nonmacrocyclic cyclic counterpart by forming or cleaving one ring-defining bond while retaining endpoint identities, atom order, and key pharmacophoric groups.",
+      "property_liability_or_mechanism": [
+        "Useful for testing whether local flexibility, cyclic presentation, or conformational preorganization is important; the preferred direction is series-dependent."
+      ],
+      "allowed_modification_scope": [
+        "linker",
+        "side_chain",
+        "ring_system"
+      ],
+      "applicable_when": [
+        "A low-strain closure geometry or interpretable opening path exists.",
+        "The edit does not create a macrocycle or independently reorganize ring-junction topology."
+      ],
+      "preserve_constraints": [
+        "endpoint atom identities",
+        "pharmacophore connectivity",
+        "required formal charge",
+        "essential substituent vectors"
+      ],
+      "expected_directional_changes": [
+        "alter_local_cyclicity",
+        "alter_rotatable_bond_count",
+        "alter_conformational_ensemble",
+        "alter_molecular_shape"
+      ],
+      "tradeoff_watchlist": [
+        "ring strain",
+        "conformational overconstraint",
+        "loss of productive flexibility",
+        "increased synthetic complexity"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "flexible three-carbon segment connecting two retained substituent vectors",
+          "to": "cyclobutane-constrained analogue presenting the same two substituent vectors"
+        }
+      ],
+      "enumeration_variants": [
+        "five- to seven-membered local closure",
+        "reverse opening of one nonessential ring bond"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_003",
+      "strategy_name": "Ring-junction topology editing",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "ring_junction_topology",
+      "required_motif": [
+        "A ring-containing core with a bounded region from which one additional or removable ring relationship can be defined while key target-facing groups remain mappable."
+      ],
+      "edit_instruction": "Reconfigure the ring-junction topology through one bounded annulation or deannulation that changes the organization among monocyclic, fused, bridged, and spiro arrangements while preserving the intended pharmacophore map.",
+      "property_liability_or_mechanism": [
+        "Useful when three-dimensional shape, rigidity, junction stereochemistry, or exit-vector organization requires exploration."
+      ],
+      "allowed_modification_scope": [
+        "ring_system",
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "The project can tolerate a topology change larger than ordinary local cyclization.",
+        "Essential substituents can be mapped onto the new junction without redefining the whole pharmacophore."
+      ],
+      "preserve_constraints": [
+        "essential target-interacting groups",
+        "approximate pharmacophore-vector relationships",
+        "unmodified stereochemical requirements"
+      ],
+      "expected_directional_changes": [
+        "alter_ring_junction_topology",
+        "alter_molecular_shape",
+        "alter_rigidity",
+        "alter_three_dimensionality",
+        "alter_exit_vector_geometry"
+      ],
+      "tradeoff_watchlist": [
+        "large shape displacement",
+        "new junction stereochemistry",
+        "loss of conformational adaptability",
+        "synthetic complexity"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "monocyclic cyclohexyl core bearing two adjacent outward vectors",
+          "to": "fused bicyclic decalin-like core retaining analogous outward vectors"
+        }
+      ],
+      "enumeration_variants": [
+        "fused junction",
+        "bridged junction",
+        "spiro junction",
+        "bounded deannulation"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_004",
+      "strategy_name": "Ring saturation and aromaticity editing",
+      "strategy_tier": "core",
+      "evidence_basis": "matched_molecular_pair_statistical_evidence",
+      "primary_edit_type": "ring_saturation_state",
+      "required_motif": [
+        "An aromatic, partially saturated, or saturated ring whose member count and principal substitution pattern can be retained across a saturation-state change."
+      ],
+      "edit_instruction": "Change the ring saturation or aromaticity state while holding ring size, atom identities, and principal attachment positions as constant as chemically possible.",
+      "property_liability_or_mechanism": [
+        "Useful for testing requirements for aromatic electronics, planarity, Fsp3, and three-dimensional shape; heteroarene saturation can additionally change hydrogen bonding and ionization."
+      ],
+      "allowed_modification_scope": [
+        "ring_system",
+        "scaffold_core",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "The target interaction does not demonstrably require the original pi system or saturated-ring conformation.",
+        "Comparable analogues can be prepared without additional major substitutions."
+      ],
+      "preserve_constraints": [
+        "ring member count",
+        "ring atom identities when chemically possible",
+        "principal attachment positions",
+        "essential substituent identities"
+      ],
+      "expected_directional_changes": [
+        "alter_saturation_state",
+        "alter_aromaticity",
+        "alter_Fsp3",
+        "alter_planarity",
+        "alter_molecular_shape"
+      ],
+      "tradeoff_watchlist": [
+        "loss of aromatic interactions",
+        "new stereocenters",
+        "changed pKa for aza rings",
+        "changed conformational and metabolic behavior"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "1,4-disubstituted phenyl ring",
+          "to": "corresponding 1,4-disubstituted cyclohexyl ring"
+        }
+      ],
+      "enumeration_variants": [
+        "partial saturation",
+        "full saturation",
+        "reverse aromatization"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_005",
+      "strategy_name": "Ring-atom identity editing",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "ring_atom_identity",
+      "required_motif": [
+        "A carbocycle or heterocycle containing at least one ring position whose atom identity can change without altering ring size, connectivity, or external substitution topology."
+      ],
+      "edit_instruction": "Exchange one ring carbon or heteroatom for another chemically valid ring atom while retaining ring size, connectivity, substitution positions, and principal exit vectors.",
+      "property_liability_or_mechanism": [
+        "Useful for probing local electronics, hydrogen-bond acceptance, dipole, polarity, basicity, tautomerism, and heteroatom-specific interactions."
+      ],
+      "allowed_modification_scope": [
+        "ring_system",
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "The alternative valence and aromaticity pattern is chemically viable.",
+        "The external attachment topology and essential exocyclic pharmacophore can be preserved."
+      ],
+      "preserve_constraints": [
+        "ring size",
+        "ring connectivity",
+        "external substituent map",
+        "principal exit vectors",
+        "essential exocyclic groups"
+      ],
+      "expected_directional_changes": [
+        "alter_ring_atom_identity",
+        "alter_hydrogen_bond_pattern",
+        "alter_local_electronics",
+        "alter_local_polarity",
+        "alter_ionization_propensity"
+      ],
+      "tradeoff_watchlist": [
+        "unexpected pKa or tautomer shifts",
+        "loss or creation of target-facing hydrogen bonds",
+        "changed metal coordination",
+        "changed oxidative metabolism"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "phenyl ring",
+          "to": "pyridyl ring by CH-to-N substitution at one nonattachment position"
+        },
+        {
+          "from": "morpholine ring oxygen",
+          "to": "corresponding ring nitrogen at the same position with matched substitution topology"
+        }
+      ],
+      "enumeration_variants": [
+        "single aza scan",
+        "bounded multi-aza scan",
+        "N/O/S exchange within a valence-compatible heterocycle family"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_006",
+      "strategy_name": "Linker-length editing",
+      "strategy_tier": "core",
+      "evidence_basis": "matched_molecular_pair_statistical_evidence",
+      "primary_edit_type": "linker_length",
+      "required_motif": [
+        "Two retained molecular regions connected by a linker whose path length can change without redefining either endpoint region."
+      ],
+      "edit_instruction": "Lengthen or shorten the linker by a small number of atoms while preserving both endpoint identities, endpoint attachment atoms, and linker functional class as far as possible.",
+      "property_liability_or_mechanism": [
+        "Useful for scanning inter-pharmacophore distance, reach, and linker entropy; downstream activity and ADME effects are context-dependent."
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "Both endpoint fragments are worth retaining and their optimal separation remains uncertain.",
+        "A homologous series can isolate path-length effects."
+      ],
+      "preserve_constraints": [
+        "endpoint fragment identities",
+        "endpoint attachment atoms",
+        "essential terminal pharmacophores",
+        "linker composition when length is the intended variable"
+      ],
+      "expected_directional_changes": [
+        "modulate_linker_length",
+        "alter_pharmacophore_spacing",
+        "alter_rotatable_bond_count",
+        "alter_conformational_reach"
+      ],
+      "tradeoff_watchlist": [
+        "entropic cost from longer linkers",
+        "steric compression from shorter linkers",
+        "changed metabolic flexibility",
+        "loss of binding geometry"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "pharmacophore-A-CH2-CH2-pharmacophore-B",
+          "to": "pharmacophore-A-CH2-CH2-CH2-pharmacophore-B"
+        }
+      ],
+      "enumeration_variants": [
+        "one-atom homologation",
+        "one-atom shortening",
+        "bounded two-atom length scan"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_007",
+      "strategy_name": "Linker-composition editing",
+      "strategy_tier": "core",
+      "evidence_basis": "matched_molecular_pair_statistical_evidence",
+      "primary_edit_type": "linker_composition",
+      "required_motif": [
+        "Two retained fragments joined by a linker whose internal atom or compact functional-unit identity can change without changing the intended endpoints."
+      ],
+      "edit_instruction": "Replace one or more atoms or compact functional units within the linker while maintaining endpoint identities and approximately retaining linker span.",
+      "property_liability_or_mechanism": [
+        "Useful for altering local polarity, hydrogen bonding, electronics, chemical stability, and metabolic susceptibility without primarily changing endpoint spacing."
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "Alternative linker compositions can preserve required endpoint connectivity and approximate span.",
+        "The linker itself is not an indispensable recognition motif in its current chemical form."
+      ],
+      "preserve_constraints": [
+        "endpoint identities",
+        "endpoint attachment positions",
+        "approximate linker length",
+        "essential pharmacophores outside the linker"
+      ],
+      "expected_directional_changes": [
+        "alter_linker_composition",
+        "alter_local_polarity",
+        "alter_hydrogen_bond_pattern",
+        "alter_linker_electronics"
+      ],
+      "tradeoff_watchlist": [
+        "new ionization or tautomerism",
+        "hydrolysis or oxidation liabilities",
+        "changed torsional preferences",
+        "unexpected solvation changes"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "A-CH2-CH2-B",
+          "to": "A-CH2-O-B"
+        }
+      ],
+      "enumeration_variants": [
+        "carbon-to-oxygen replacement",
+        "carbon-to-nitrogen replacement",
+        "methylene/ether/thioether exchange at similar span"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_008",
+      "strategy_name": "Linker bond-geometry editing",
+      "strategy_tier": "core",
+      "evidence_basis": "matched_molecular_pair_statistical_evidence",
+      "primary_edit_type": "linker_bond_geometry",
+      "required_motif": [
+        "A linker containing a bond or short atom sequence whose bond order, hybridization, or geometric configuration can change while the connected fragments remain fixed."
+      ],
+      "edit_instruction": "Change the defined linker bond geometry through bond-order or hybridization editing while retaining endpoint fragment identities, attachment atoms, and linker atom count where feasible.",
+      "property_liability_or_mechanism": [
+        "Useful when relative vector direction, endpoint separation, or a defined E/Z geometry is the primary design question."
+      ],
+      "allowed_modification_scope": [
+        "linker"
+      ],
+      "applicable_when": [
+        "A chemically stable alternative geometry is accessible and can be compared without a separate linker-length or endpoint change."
+      ],
+      "preserve_constraints": [
+        "endpoint identities",
+        "endpoint attachment atoms",
+        "linker atom count where feasible",
+        "required alkene geometry when introduced"
+      ],
+      "expected_directional_changes": [
+        "alter_linker_geometry",
+        "alter_attachment_vectors",
+        "alter_interfragment_distance",
+        "alter_local_rotational_freedom"
+      ],
+      "tradeoff_watchlist": [
+        "overconstraint",
+        "E/Z or photoisomerization liabilities",
+        "changed reactivity",
+        "loss of adaptable binding"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "A-CH2-CH2-B",
+          "to": "A-CH=CH-B with defined alkene geometry"
+        },
+        {
+          "from": "A-CH2-CH2-B",
+          "to": "A-C≡C-B"
+        }
+      ],
+      "enumeration_variants": [
+        "alkane-to-alkene",
+        "alkene E/Z enumeration",
+        "alkane-to-alkyne at retained endpoints"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_009",
+      "strategy_name": "Fixed-site substituent steric-occupancy editing",
+      "strategy_tier": "core",
+      "evidence_basis": "matched_molecular_pair_statistical_evidence",
+      "primary_edit_type": "substituent_steric_occupancy",
+      "required_motif": [
+        "A defined noncore attachment site at which substituent presence, size, shape, or branching can vary without moving the attachment point or changing the core."
+      ],
+      "edit_instruction": "Vary local substituent occupancy and steric envelope at one fixed attachment site through a bounded series spanning unsubstituted, homologated, and branched states while keeping the scaffold and site constant.",
+      "property_liability_or_mechanism": [
+        "Useful for probing local pocket volume, steric clashes, hydrophobic contact, conformational bias, and shielding of metabolic soft spots; outcomes are series-specific."
+      ],
+      "allowed_modification_scope": [
+        "non_core_substituent",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "The site is not an invariant pharmacophoric atom and a focused local series can isolate occupancy effects."
+      ],
+      "preserve_constraints": [
+        "scaffold identity",
+        "attachment position",
+        "other substituent identities and positions",
+        "unrelated pharmacophoric groups"
+      ],
+      "expected_directional_changes": [
+        "alter_local_steric_occupancy",
+        "alter_substituent_volume",
+        "alter_substituent_shape",
+        "alter_branching",
+        "alter_heavy_atom_count"
+      ],
+      "tradeoff_watchlist": [
+        "steric clash",
+        "unproductive lipophilicity increase",
+        "new metabolic pathways",
+        "loss of ligand efficiency"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "aryl-H",
+          "to": "aryl-CH3 at the same position"
+        },
+        {
+          "from": "n-propyl substituent",
+          "to": "isopropyl substituent at the same attachment atom"
+        }
+      ],
+      "enumeration_variants": [
+        "substituent addition or deletion",
+        "short homologation series",
+        "linear-to-branched scan",
+        "small cycloalkyl steric probes"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_010",
+      "strategy_name": "Substituent-position and exit-vector editing",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "attachment_position",
+      "required_motif": [
+        "A retained core with at least two chemically valid attachment positions for the same substituent or atom-type edit."
+      ],
+      "edit_instruction": "Move the same substituent or atom-type edit among allowed positions on the retained core while keeping its identity, the core, and all unrelated groups fixed.",
+      "property_liability_or_mechanism": [
+        "Useful when exit-vector orientation, pocket trajectory, local steric relationship, or intramolecular distance is uncertain."
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core",
+        "ring_system",
+        "non_core_substituent"
+      ],
+      "applicable_when": [
+        "Positional isomers are chemically accessible and the retained substituent remains worth testing.",
+        "The primary question is location rather than substituent identity or size."
+      ],
+      "preserve_constraints": [
+        "substituent identity",
+        "core identity",
+        "other attachment positions",
+        "formal charge",
+        "stereochemistry unless directly coupled"
+      ],
+      "expected_directional_changes": [
+        "alter_attachment_position",
+        "alter_exit_vector_orientation",
+        "alter_intramolecular_distance_relationships",
+        "alter_local_electronic_environment"
+      ],
+      "tradeoff_watchlist": [
+        "loss of an essential vector",
+        "steric clash",
+        "regioisomer-specific electronics",
+        "route or regioselectivity burden"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "2-fluorophenyl analogue",
+          "to": "3-fluorophenyl analogue with all other groups unchanged"
+        }
+      ],
+      "enumeration_variants": [
+        "ortho/meta/para substituent walk",
+        "heteroaryl positional scan",
+        "halogen walk",
+        "ring-nitrogen positional scan"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_011",
+      "strategy_name": "Functional-group interconversion",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "functional_group_identity",
+      "required_motif": [
+        "A localized functional group whose chemical class or oxidation state can change while the surrounding skeletal connectivity remains substantially intact."
+      ],
+      "edit_instruction": "Interconvert the local functional group at the same structural position while preserving the surrounding skeleton and unrelated pharmacophoric elements, without presuming functional equivalence.",
+      "property_liability_or_mechanism": [
+        "Useful for probing reactivity, oxidation state, hydrogen bonding, polarity, ionization, chemical stability, and metabolic handling."
+      ],
+      "allowed_modification_scope": [
+        "side_chain",
+        "linker",
+        "non_core_substituent",
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "The local group is editable without requiring a scaffold redesign.",
+        "Changing chemical function is the intended experiment rather than preservation of the original role."
+      ],
+      "preserve_constraints": [
+        "attachment position",
+        "surrounding skeletal connectivity",
+        "unrelated pharmacophoric groups"
+      ],
+      "expected_directional_changes": [
+        "alter_functional_group_identity",
+        "alter_oxidation_state",
+        "alter_hydrogen_bond_pattern",
+        "alter_local_polarity",
+        "alter_local_electronics"
+      ],
+      "tradeoff_watchlist": [
+        "loss of a required interaction",
+        "new chemical reactivity",
+        "changed pKa",
+        "hydrolytic or oxidative instability"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "secondary alcohol on a retained carbon skeleton",
+          "to": "ketone at the same carbon skeleton"
+        },
+        {
+          "from": "methyl ester",
+          "to": "N-methyl amide at the same acyl attachment"
+        }
+      ],
+      "enumeration_variants": [
+        "alcohol/carbonyl oxidation-state series",
+        "ester/amide local series",
+        "nitrile/amide interconversion where connectivity is retained"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_012",
+      "strategy_name": "Local bioisosteric replacement",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "bioisosteric_motif_identity",
+      "required_motif": [
+        "A bounded atom, functional group, linker, heterocycle, or compact ring motif with an identifiable interaction, spacing, electronic, or shape role that can be approximated by a nonidentical surrogate."
+      ],
+      "edit_instruction": "Replace the bounded motif with a chemically distinct surrogate selected to preserve its essential functional role and attachment geometry while deliberately allowing secondary physicochemical features to change.",
+      "property_liability_or_mechanism": [
+        "Useful for seeking retained recognition while changing local electronics, polarity, ionization, shape, stability, metabolism, or intellectual-property space; success is context-dependent."
+      ],
+      "allowed_modification_scope": [
+        "ring_system",
+        "linker",
+        "side_chain",
+        "non_core_substituent"
+      ],
+      "applicable_when": [
+        "The role of the source motif is understood well enough to state what must be preserved.",
+        "A credible surrogate can reproduce the required interaction or vector relationship."
+      ],
+      "preserve_constraints": [
+        "essential pharmacophoric role",
+        "required attachment count",
+        "principal attachment vectors",
+        "critical charge state when indispensable"
+      ],
+      "expected_directional_changes": [
+        "alter_bioisosteric_motif_identity",
+        "preserve_approximate_functional_role",
+        "alter_local_electronics",
+        "alter_local_polarity",
+        "alter_molecular_shape"
+      ],
+      "tradeoff_watchlist": [
+        "false bioisosterism",
+        "changed tautomerism or pKa",
+        "geometric mismatch",
+        "unexpected solvation or lipophilicity change",
+        "synthetic complexity"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "carboxylic acid",
+          "to": "tetrazole at the corresponding attachment vector"
+        },
+        {
+          "from": "amide linkage",
+          "to": "appropriately substituted triazole surrogate preserving the two vectors"
+        },
+        {
+          "from": "para-disubstituted phenyl spacer",
+          "to": "vector-matched saturated bicyclic arene surrogate"
+        },
+        {
+          "from": "selected C-H site",
+          "to": "C-F at the same site"
+        }
+      ],
+      "enumeration_variants": [
+        "acid bioisostere series",
+        "amide bioisostere series",
+        "aromatic-ring surrogate series",
+        "heterocycle or functional-group isosteres",
+        "hydrogen-to-fluorine micro-bioisostere"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_013",
+      "strategy_name": "Hydrogen-bond donor/acceptor pattern editing",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "accessible_hydrogen_bond_pattern",
+      "required_motif": [
+        "A localized donor or acceptor whose accessible intermolecular hydrogen-bond behavior can change without making pKa tuning or intramolecular hydrogen bonding the primary design question."
+      ],
+      "edit_instruction": "Add, remove, mask, or attenuate a defined exposed hydrogen-bond donor or acceptor while retaining the surrounding scaffold and intended ionization class as far as practical.",
+      "property_liability_or_mechanism": [
+        "Useful for testing target hydrogen bonds, water networks, desolvation cost, exposed polarity, and permeability-sensitive polar contacts; downstream effects are not intrinsically directional."
+      ],
+      "allowed_modification_scope": [
+        "side_chain",
+        "linker",
+        "ring_system",
+        "non_core_substituent"
+      ],
+      "applicable_when": [
+        "A specific donor or acceptor is uncertain, nonproductive, or missing.",
+        "The edit can isolate accessible hydrogen bonding with tolerable collateral changes."
+      ],
+      "preserve_constraints": [
+        "scaffold connectivity",
+        "attachment position",
+        "formal ionization class where feasible",
+        "unrelated pharmacophoric interactions"
+      ],
+      "expected_directional_changes": [
+        "alter_hydrogen_bond_pattern",
+        "alter_HBD_count_or_strength",
+        "alter_HBA_count_or_strength",
+        "alter_exposed_polarity"
+      ],
+      "tradeoff_watchlist": [
+        "loss of target or water-network interaction",
+        "unintended pKa shift",
+        "changed tautomerism",
+        "coupled steric change"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "secondary amide -CONH-",
+          "to": "N-methyl amide -CON(CH3)- removing the amide donor while retaining the carbonyl acceptor"
+        }
+      ],
+      "enumeration_variants": [
+        "donor deletion or masking",
+        "acceptor deletion",
+        "donor or acceptor attenuation",
+        "bounded donor or acceptor introduction"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_014",
+      "strategy_name": "Ionization and pKa editing",
+      "strategy_tier": "core",
+      "evidence_basis": "mechanistic_rationale",
+      "primary_edit_type": "ionization_propensity",
+      "required_motif": [
+        "An ionizable center, latent ionizable center, or electronically coupled neighborhood whose acid/base equilibrium can be shifted by a bounded structural edit."
+      ],
+      "edit_instruction": "Modify the ionizable center or its local electronic environment to shift pKa or practical ionization while preserving the intended pharmacophore geometry and tracking microspecies explicitly.",
+      "property_liability_or_mechanism": [
+        "Useful when charge-state distribution is implicated in solubility, permeability, binding, distribution, clearance, hERG, or related liabilities; responses can oppose one another."
+      ],
+      "allowed_modification_scope": [
+        "side_chain",
+        "ring_system",
+        "linker",
+        "non_core_substituent"
+      ],
+      "applicable_when": [
+        "The relevant ionizable center and desired direction of pKa change are chemically interpretable.",
+        "The edit can remain local without destroying an indispensable ionic interaction."
+      ],
+      "preserve_constraints": [
+        "essential binding geometry",
+        "required formal charge when indispensable",
+        "unrelated pharmacophoric groups"
+      ],
+      "expected_directional_changes": [
+        "shift_pKa",
+        "alter_ionization_state_distribution",
+        "alter_charge_fraction_at_fixed_pH",
+        "alter_local_electronics"
+      ],
+      "tradeoff_watchlist": [
+        "solubility-permeability tradeoff",
+        "loss of ionic target interaction",
+        "changed off-target ion-channel binding",
+        "changed clearance"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "piperidine basic center",
+          "to": "morpholine analogue retaining the same two principal carbon attachment vectors"
+        }
+      ],
+      "enumeration_variants": [
+        "basicity increase or decrease",
+        "acidity shift",
+        "heteroatom substitution near an ionizable center",
+        "localized electronic substituent scan"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_015",
+      "strategy_name": "Intramolecular hydrogen-bond engineering",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "intramolecular_hydrogen_bond_propensity",
+      "required_motif": [
+        "A donor-acceptor pair whose relative geometry and local chemistry can be tuned to form, strengthen, weaken, or disrupt an intramolecular hydrogen bond."
+      ],
+      "edit_instruction": "Change the relative placement or donor/acceptor strength of one internal pair to modulate a defined intramolecular hydrogen bond while preserving the external target-facing pharmacophore.",
+      "property_liability_or_mechanism": [
+        "Useful for testing conformational preorganization and dynamic masking of exposed polarity; effects on pKa, solubility, permeability, and potency are strongly context-dependent."
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core",
+        "ring_system",
+        "linker",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "A low-strain internal donor-acceptor geometry is plausible in a relevant environment.",
+        "The internally paired groups are not both required to remain externally available for target binding."
+      ],
+      "preserve_constraints": [
+        "external target-facing pharmacophore",
+        "essential formal charge",
+        "required intermolecular hydrogen bonds",
+        "connectivity outside the IMHB-forming region"
+      ],
+      "expected_directional_changes": [
+        "alter_intramolecular_hydrogen_bond_propensity",
+        "alter_exposed_polarity",
+        "alter_conformer_population",
+        "alter_effective_solvent_hydrogen_bonding"
+      ],
+      "tradeoff_watchlist": [
+        "IMHB absent in the relevant solvent or protonation state",
+        "masking a required target interaction",
+        "reduced aqueous solvation",
+        "alternative conformers"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "para-hydroxybenzamide arrangement lacking a local OH...O=C closure",
+          "to": "ortho-hydroxybenzamide arrangement capable of an intramolecular OH...O=C hydrogen bond"
+        }
+      ],
+      "enumeration_variants": [
+        "create IMHB",
+        "disrupt IMHB",
+        "donor or acceptor strength tuning at fixed geometry",
+        "positional control analogue"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_016",
+      "strategy_name": "Configurational stereochemistry editing",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "stereochemical_configuration",
+      "required_motif": [
+        "One or more configurationally stable stereogenic elements whose molecular constitution can be held fixed or nearly fixed."
+      ],
+      "edit_instruction": "Invert or enumerate the configuration of the defined stereogenic element while retaining atom connectivity, attached-group identities, and all unrelated stereochemical states.",
+      "property_liability_or_mechanism": [
+        "Useful for testing three-dimensional target complementarity, selectivity, conformer populations, and stereochemistry-dependent physicochemical behavior."
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core",
+        "ring_system",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "Alternative stereochemical states are isolable or configurationally stable on the relevant timescale.",
+        "A controlled stereoisomer comparison can isolate configuration as the principal variable."
+      ],
+      "preserve_constraints": [
+        "constitutional connectivity",
+        "substituent identities",
+        "formal charge",
+        "unrelated stereogenic elements"
+      ],
+      "expected_directional_changes": [
+        "alter_stereochemical_configuration",
+        "alter_three_dimensional_presentation",
+        "alter_relative_substituent_orientation",
+        "alter_conformer_population"
+      ],
+      "tradeoff_watchlist": [
+        "stereochemical instability",
+        "synthetic or separation burden",
+        "different metabolism or off-target profiles",
+        "large activity cliffs"
+      ],
+      "risk_level": "medium",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "(R)-configured analogue at one tetrahedral stereocenter",
+          "to": "corresponding (S)-configured analogue with identical constitution"
+        },
+        {
+          "from": "cis-1,3-disubstituted ring",
+          "to": "trans-1,3-disubstituted ring with the same substituents"
+        }
+      ],
+      "enumeration_variants": [
+        "R/S inversion",
+        "cis/trans ring stereochemistry",
+        "stable axial or atropisomeric inversion",
+        "bounded multi-stereocenter enumeration"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_017",
+      "strategy_name": "Conformational-ensemble editing",
+      "strategy_tier": "core",
+      "evidence_basis": "structural_rationale",
+      "primary_edit_type": "conformational_ensemble",
+      "required_motif": [
+        "A molecule containing one identifiable flexible torsion, linker segment, or ring-conformational degree of freedom whose population can be deliberately narrowed, biased, or relaxed."
+      ],
+      "edit_instruction": "Introduce, remove, or reposition one local conformational constraint to shift the population of a defined degree of freedom while preserving pharmacophoric atoms and avoiding a simultaneous scaffold-topology or configurational-stereochemistry change.",
+      "property_liability_or_mechanism": [
+        "Useful when binding requires a selected geometry, unproductive flexibility is large, or conformation controls exposed polarity; greater rigidity is not intrinsically favorable."
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core",
+        "ring_system",
+        "linker",
+        "side_chain"
+      ],
+      "applicable_when": [
+        "A meaningful flexible degree of freedom and a plausible preferred or disfavored geometry have been identified.",
+        "A bounded edit can shift that ensemble without redefining the pharmacophore."
+      ],
+      "preserve_constraints": [
+        "essential pharmacophore identities",
+        "key attachment relationships",
+        "stereochemistry outside the edited region",
+        "scaffold topology unless it is only a local constraint implementation"
+      ],
+      "expected_directional_changes": [
+        "alter_conformational_ensemble",
+        "alter_effective_rotational_freedom",
+        "alter_rigidity",
+        "alter_molecular_shape"
+      ],
+      "tradeoff_watchlist": [
+        "preorganization into the wrong geometry",
+        "loss of adaptive binding",
+        "new stereochemical or synthetic complexity",
+        "changed crystal packing or solubility"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "flexible A-CH2-CH2-CH2-B linker",
+          "to": "small-ring-constrained analogue preserving A and B endpoints"
+        },
+        {
+          "from": "freely rotating biaryl system",
+          "to": "ortho-substituted biaryl analogue with a deliberately biased torsional ensemble"
+        }
+      ],
+      "enumeration_variants": [
+        "local ring constraint",
+        "linker rigidification or reverse flexibilization",
+        "torsional biasing",
+        "controlled conformational relaxation"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_018",
+      "strategy_name": "Scaffold hopping and core-topology replacement",
+      "strategy_tier": "exploratory",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "scaffold_core_topology",
+      "required_motif": [
+        "A defined central scaffold carrying a pharmacophore whose essential interaction features and principal vectors can be abstracted independently of the original core."
+      ],
+      "edit_instruction": "Replace the central scaffold with a chemically or topologically distinct framework that approximately reproduces the essential pharmacophore geometry and principal attachment vectors.",
+      "property_liability_or_mechanism": [
+        "Useful when local edits cannot remove core-specific liabilities, or when new chemotypes, shapes, or intellectual-property space are required while attempting to retain recognition."
+      ],
+      "allowed_modification_scope": [
+        "scaffold_core",
+        "whole_molecule_when_pharmacophore_allows"
+      ],
+      "applicable_when": [
+        "Essential interaction features are known well enough to remap onto another core.",
+        "A large edit is justified by limitations of the incumbent scaffold or the need for chemotype diversity."
+      ],
+      "preserve_constraints": [
+        "essential pharmacophoric features",
+        "approximate three-dimensional feature geometry",
+        "required substituent vectors",
+        "indispensable charge or metal-binding motif"
+      ],
+      "expected_directional_changes": [
+        "alter_scaffold_identity",
+        "alter_core_topology",
+        "alter_molecular_shape",
+        "alter_exit_vector_geometry",
+        "preserve_pharmacophore_geometry_approximately"
+      ],
+      "tradeoff_watchlist": [
+        "loss of binding mode",
+        "new selectivity profile",
+        "large ADME shift",
+        "substantial synthetic redevelopment"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "flat bicyclic core presenting three defined pharmacophore vectors",
+          "to": "topologically distinct heterobicyclic core chosen to reproduce those three vectors"
+        }
+      ],
+      "enumeration_variants": [
+        "topology-based core hop",
+        "shape/pharmacophore-matched core hop",
+        "heterocycle scaffold hop"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_019",
+      "strategy_name": "Molecular simplification",
+      "strategy_tier": "core",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "structural_simplification",
+      "required_motif": [
+        "A lead containing atoms, rings, substituents, or stereochemical complexity that may not be required for the minimum functional pharmacophore."
+      ],
+      "edit_instruction": "Remove or collapse one nonessential structural element at a time to reduce molecular complexity while retaining the smallest experimentally defensible pharmacophore and its key spatial relationships.",
+      "property_liability_or_mechanism": [
+        "Useful when molecular size, lipophilic burden, synthetic complexity, or poorly justified structural features have accumulated; biological and ADME consequences remain case-specific."
+      ],
+      "allowed_modification_scope": [
+        "whole_molecule_when_pharmacophore_allows",
+        "scaffold_core",
+        "ring_system",
+        "side_chain",
+        "non_core_substituent"
+      ],
+      "applicable_when": [
+        "SAR, structural evidence, or explicit uncertainty suggests that a defined element may be nonessential.",
+        "A simpler analogue can retain validated interaction features."
+      ],
+      "preserve_constraints": [
+        "validated pharmacophoric groups",
+        "essential attachment vectors",
+        "required stereochemistry",
+        "known target-binding interactions"
+      ],
+      "expected_directional_changes": [
+        "reduce_molecular_complexity",
+        "reduce_heavy_atom_or_ring_count",
+        "reduce_stereochemical_or_substituent_complexity",
+        "reduce_synthetic_complexity"
+      ],
+      "tradeoff_watchlist": [
+        "loss of potency or selectivity",
+        "loss of conformational organization",
+        "exposure of metabolic sites",
+        "removal of a silent but important interaction"
+      ],
+      "risk_level": "medium",
+      "edit_size": "medium",
+      "example_edits": [
+        {
+          "from": "fused bicyclic appendage bearing one validated target-facing substituent",
+          "to": "single monocyclic ring retaining that substituent and its approximate vector"
+        }
+      ],
+      "enumeration_variants": [
+        "substituent pruning",
+        "ring deletion or opening",
+        "core truncation",
+        "removal of redundant stereochemical complexity"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_020",
+      "strategy_name": "Site-selective hydrogen-to-deuterium substitution",
+      "strategy_tier": "special_case",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "isotopic_substitution",
+      "required_motif": [
+        "A nonexchangeable C-H bond at a site where bond cleavage plausibly contributes to a kinetically important metabolic or chemical step."
+      ],
+      "edit_instruction": "Replace selected hydrogen atoms with deuterium at a mechanistically justified site while preserving molecular constitution, stereochemistry, and pharmacophore.",
+      "property_liability_or_mechanism": [
+        "Useful when a primary kinetic isotope effect could slow a relevant C-H cleavage step that contributes materially to clearance or formation of an undesired product."
+      ],
+      "allowed_modification_scope": [
+        "side_chain",
+        "non_core_substituent",
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "The pathway and likely bond-cleavage step are sufficiently characterized.",
+        "The selected site is nonexchangeable and labeling does not alter an essential proton-transfer role."
+      ],
+      "preserve_constraints": [
+        "constitutional structure",
+        "stereochemistry",
+        "pharmacophoric atom identities",
+        "label placement at the intended site"
+      ],
+      "expected_directional_changes": [
+        "increase_deuterium_content_at_selected_C_H_sites",
+        "alter_C_H_bond_cleavage_kinetics"
+      ],
+      "tradeoff_watchlist": [
+        "metabolic switching",
+        "no effect when C-H cleavage is not rate-limiting",
+        "isotopic exchange",
+        "manufacturing and analytical complexity"
+      ],
+      "risk_level": "low",
+      "edit_size": "small",
+      "example_edits": [
+        {
+          "from": "metabolically oxidized -CH3 group",
+          "to": "corresponding -CD3 group"
+        }
+      ],
+      "enumeration_variants": [
+        "methyl-to-trideuteriomethyl substitution",
+        "site-selective methylene deuteration"
+      ]
+    },
+    {
+      "strategy_id": "GMCT_021",
+      "strategy_name": "Macrocyclization",
+      "strategy_tier": "special_case",
+      "evidence_basis": "medicinal_chemistry_review_precedent",
+      "primary_edit_type": "macrocycle_formation",
+      "required_motif": [
+        "A molecule containing two tetherable sites separated by a path long enough to form a medicinally relevant macrocycle without deleting indispensable pharmacophoric elements."
+      ],
+      "edit_instruction": "Connect the predefined sites to form a macrocycle while preserving pharmacophore ordering and treating closure position, ring size, and tether composition as coupled conformational variables.",
+      "property_liability_or_mechanism": [
+        "Useful when extended binding surfaces or multiple features require preorganized presentation; macrocyclization can reorganize conformational populations and exposed polarity in ways not captured by ordinary local closure."
+      ],
+      "allowed_modification_scope": [
+        "whole_molecule_when_pharmacophore_allows",
+        "linker",
+        "scaffold_core"
+      ],
+      "applicable_when": [
+        "Two synthetically and geometrically plausible closure sites exist.",
+        "The expected bound geometry is compatible with a macrocyclic path and the project can tolerate substantial conformational and permeability uncertainty."
+      ],
+      "preserve_constraints": [
+        "essential target-facing groups",
+        "required stereochemistry",
+        "pharmacophore ordering along the molecular framework"
+      ],
+      "expected_directional_changes": [
+        "increase_cyclicity",
+        "reduce_terminal_freedom",
+        "alter_conformational_ensemble",
+        "alter_molecular_shape",
+        "alter_exposed_polarity"
+      ],
+      "tradeoff_watchlist": [
+        "difficult conformational sampling",
+        "poor permeability or solubility",
+        "macrocyclization difficulty",
+        "incorrect preorganization",
+        "molecular-weight and complexity burden"
+      ],
+      "risk_level": "high",
+      "edit_size": "large",
+      "example_edits": [
+        {
+          "from": "linear bifunctional molecule with two tetherable termini",
+          "to": "12- to 16-membered macrocyclic analogue formed by connecting those termini"
+        }
+      ],
+      "enumeration_variants": [
+        "closure-site scan",
+        "neighboring macrocycle-size scan",
+        "tether-composition scan within the same topology"
+      ]
+    }
+  ]
+}

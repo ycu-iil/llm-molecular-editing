@@ -1,0 +1,15 @@
+schema_version: 1
+property: EGFR
+prompt_conditions:
+  - strategy-guided
+assignments:
+  - evaluation_id: EGFR-004
+    strategy_ids:
+      - MOL_EDIT_001
+  - evaluation_id: EGFR-007
+    strategy_ids:
+      - MOL_EDIT_002
+  - evaluation_id: EGFR-008
+    strategy_ids:
+      - MOL_EDIT_003
+expected_request_count: 3

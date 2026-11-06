@@ -1,0 +1,29 @@
+{
+  "strategy_id": "MOL_EDIT_001",
+  "strategy_name": "Quinazoline N3-to-C3 cyano replacement",
+  "strategy_tier": "special_case",
+  "primary_edit_type": "quinazoline_n3_to_quinoline_3_carbonitrile",
+  "required_motif": [
+    "[*:1]Nc1ncnc2cc([*:2])c([*:3])cc12"
+  ],
+  "edit_instruction": "In the 4-anilinoquinazoline core, replace aromatic ring N3, located between the anilino-bearing C4 and C2-H, with aromatic carbon C3 bearing a directly attached exocyclic -C#N substituent, thereby forming the corresponding 4-anilinoquinoline-3-carbonitrile without changing any other atom or bond.",
+  "allowed_modification_scope": [
+    "Atom replacement at the single N3 ring position: aromatic N3 to aromatic C3, with the existing aromatic connections to C4 and C2 retained in the same topology.",
+    "Addition of only the nitrile carbon and nitrogen atoms, a single bond from C3 to the nitrile carbon, and the nitrile C#N triple bond."
+  ],
+  "applicable_when": [
+    "The parent contains a 4-anilinoquinazoline core matching [*:1]Nc1ncnc2cc([*:2])c([*:3])cc12, with N3 directly between the anilino-bearing C4 and C2-H."
+  ],
+  "preserve_constraints": [
+    "Retain the 4-(3-ethynylphenylamino) substituent, including the secondary NH linkage, meta ethynyl regiochemistry, and terminal alkyne.",
+    "Retain both 2-methoxyethoxy substituents at C6 and C7, including each aryl-O-CH2-CH2-O-CH3 connectivity.",
+    "Retain ring N1, C2-H, the fused bicyclic connectivity, aromaticity, and every other atom, bond, and substituent position.",
+    "Do not introduce, remove, or alter stereochemistry; neither input structure contains a specified stereocenter."
+  ],
+  "example_edits": [
+    {
+      "from": "[*:1]Nc1ncnc2cc(OCCOC)c(OCCOC)cc12",
+      "to": "[*:1]Nc1c(C#N)cnc2cc(OCCOC)c(OCCOC)cc12"
+    }
+  ]
+}

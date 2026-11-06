@@ -1,0 +1,30 @@
+{
+  "strategy_id": "MOL_EDIT_003",
+  "strategy_name": "Propionamide chain extension with terminal dimethylamine installation",
+  "strategy_tier": "special_case",
+  "primary_edit_type": "amide_acyl_chain_extension_with_terminal_dimethylamine",
+  "required_motif": [
+    "quinoline-C6-NH-C(=O)-CH2-CH3"
+  ],
+  "edit_instruction": "At the quinoline C6 propionamide, append a -CH2-N(CH3)2 fragment to the terminal methyl carbon of the -NH-C(=O)-CH2-CH3 chain, converting it to -NH-C(=O)-CH2-CH2-CH2-N(CH3)2 while leaving the remainder of the molecule unchanged.",
+  "allowed_modification_scope": [
+    "terminal methyl carbon of the propionamide acyl chain",
+    "new -CH2-N(CH3)2 fragment and the single C-C bond connecting it to the original terminal carbon"
+  ],
+  "applicable_when": [
+    "The parent contains a saturated quinoline-C6-NH-C(=O)-CH2-CH3 substituent.",
+    "The terminal carbon of the propionyl chain is an unsubstituted methyl available for single-bond extension."
+  ],
+  "preserve_constraints": [
+    "Preserve the quinoline-C6-NH-C(=O) amide linkage and carbonyl.",
+    "Preserve the 4-(3-bromoanilino)quinoline core and its ring-nitrogen position.",
+    "Preserve bromine meta to the anilino nitrogen on the phenyl ring.",
+    "Preserve all aromatic connectivity and substitution positions; introduce no alkene, ring, or stereocenter."
+  ],
+  "example_edits": [
+    {
+      "from": "4-(3-bromoanilino)quinoline-C6-NH-C(=O)-CH2-CH3",
+      "to": "4-(3-bromoanilino)quinoline-C6-NH-C(=O)-CH2-CH2-CH2-N(CH3)2"
+    }
+  ]
+}

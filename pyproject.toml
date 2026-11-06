@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-molecular-editing"
+version = "0.1.0"
+description = "Reproducible evaluation of strategy-guided molecular editing with general-purpose LLMs"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+  "anthropic",
+  "google-genai",
+  "openai>=1.68",
+  "numpy>=1.26",
+  "matplotlib>=3.8",
+  "pandas>=2.1",
+  "PyYAML>=6.0",
+  "rdkit>=2024.3",
+]
+
+[project.scripts]
+llm-molecular-editing-prepare = "llm_molecular_editing.batch.prepare:main"
+llm-molecular-editing-submit = "llm_molecular_editing.batch.submit:main"
+llm-molecular-editing-collect = "llm_molecular_editing.batch.collect:main"
+llm-molecular-editing-experiment = "llm_molecular_editing.experiment:main"
+llm-molecular-editing-analyze = "llm_molecular_editing.analysis.analyze:main"
+llm-molecular-editing-summary = "llm_molecular_editing.analysis.summarize:main"
+
+[tool.uv]
+required-version = ">=0.9.5"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.16.3",
+]

@@ -1,0 +1,33 @@
+{
+  "strategy_id": "MOL_EDIT_002",
+  "strategy_name": "Fuse the 6,7-diamine into a 1H-imidazo[4,5-g] ring",
+  "strategy_tier": "special_case",
+  "primary_edit_type": "vicinal_diamine_to_fused_1h_imidazole_annulation",
+  "required_motif": [
+    "A quinazoline C6-C7 bond bearing adjacent unsubstituted exocyclic NH2 groups, locally represented as c(N)c(N)"
+  ],
+  "edit_instruction": "Annulate the quinazoline C6,C7-diamine by retaining both amino nitrogens on their original ring carbons, adding one aromatic C-H atom bonded to both nitrogens, and changing only local bond orders and N-H placement so the C6-derived nitrogen is [nH] and the C7-derived nitrogen is aromatic n, forming the linear 1H-imidazo[4,5-g]quinazoline ring.",
+  "allowed_modification_scope": [
+    "the two exocyclic amino nitrogens at quinazoline C6 and C7",
+    "one newly added C-H atom connecting those two nitrogens",
+    "only the local bonds and aromaticity of the new five-membered ring fused across C6-C7"
+  ],
+  "applicable_when": [
+    "the parent has the exact 4-[(3-bromophenyl)amino]-6,7-diaminoquinazoline connectivity",
+    "both C6 and C7 substituents are unsubstituted NH2 groups",
+    "the five-membered ring is to be fused linearly across the existing C6-C7 bond"
+  ],
+  "preserve_constraints": [
+    "retain the 4-(3-bromophenyl)amino substituent, including its exocyclic NH linkage and meta bromine position",
+    "retain every atom and connectivity of the quinazoline framework outside the C6,C7-diamino region",
+    "retain the existing C6-C7 bond as the shared fusion edge",
+    "leave the newly introduced imidazole carbon unsubstituted as C-H and retain the specified 1H tautomer",
+    "introduce no other substituent, regiochemical, or stereochemical changes"
+  ],
+  "example_edits": [
+    {
+      "from": "[*:1]Nc1ncnc2cc(N)c(N)cc12",
+      "to": "[*:1]Nc1ncnc2cc3nc[nH]c3cc12"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "target_property": "EGFR_wild_type_inhibitory_activity",
+  "library_name": "evaluation_set_v11_posthoc_molecular_edit_EGFR",
+  "description": "Property-agnostic molecular-edit strategies restricted by the task selection to their matching EGFR evaluation IDs.",
+  "strategies": [
+    {
+      "strategy_id": "MOL_EDIT_001",
+      "strategy_name": "Quinazoline N3-to-C3 cyano replacement",
+      "strategy_tier": "special_case",
+      "primary_edit_type": "quinazoline_n3_to_quinoline_3_carbonitrile",
+      "required_motif": [
+        "[*:1]Nc1ncnc2cc([*:2])c([*:3])cc12"
+      ],
+      "edit_instruction": "In the 4-anilinoquinazoline core, replace aromatic ring N3, located between the anilino-bearing C4 and C2-H, with aromatic carbon C3 bearing a directly attached exocyclic -C#N substituent, thereby forming the corresponding 4-anilinoquinoline-3-carbonitrile without changing any other atom or bond.",
+      "allowed_modification_scope": [
+        "Atom replacement at the single N3 ring position: aromatic N3 to aromatic C3, with the existing aromatic connections to C4 and C2 retained in the same topology.",
+        "Addition of only the nitrile carbon and nitrogen atoms, a single bond from C3 to the nitrile carbon, and the nitrile C#N triple bond."
+      ],
+      "applicable_when": [
+        "The parent contains a 4-anilinoquinazoline core matching [*:1]Nc1ncnc2cc([*:2])c([*:3])cc12, with N3 directly between the anilino-bearing C4 and C2-H."
+      ],
+      "preserve_constraints": [
+        "Retain the 4-(3-ethynylphenylamino) substituent, including the secondary NH linkage, meta ethynyl regiochemistry, and terminal alkyne.",
+        "Retain both 2-methoxyethoxy substituents at C6 and C7, including each aryl-O-CH2-CH2-O-CH3 connectivity.",
+        "Retain ring N1, C2-H, the fused bicyclic connectivity, aromaticity, and every other atom, bond, and substituent position.",
+        "Do not introduce, remove, or alter stereochemistry; neither input structure contains a specified stereocenter."
+      ],
+      "example_edits": [
+        {
+          "from": "[*:1]Nc1ncnc2cc(OCCOC)c(OCCOC)cc12",
+          "to": "[*:1]Nc1c(C#N)cnc2cc(OCCOC)c(OCCOC)cc12"
+        }
+      ]
+    },
+    {
+      "strategy_id": "MOL_EDIT_002",
+      "strategy_name": "Fuse the 6,7-diamine into a 1H-imidazo[4,5-g] ring",
+      "strategy_tier": "special_case",
+      "primary_edit_type": "vicinal_diamine_to_fused_1h_imidazole_annulation",
+      "required_motif": [
+        "A quinazoline C6-C7 bond bearing adjacent unsubstituted exocyclic NH2 groups, locally represented as c(N)c(N)"
+      ],
+      "edit_instruction": "Annulate the quinazoline C6,C7-diamine by retaining both amino nitrogens on their original ring carbons, adding one aromatic C-H atom bonded to both nitrogens, and changing only local bond orders and N-H placement so the C6-derived nitrogen is [nH] and the C7-derived nitrogen is aromatic n, forming the linear 1H-imidazo[4,5-g]quinazoline ring.",
+      "allowed_modification_scope": [
+        "the two exocyclic amino nitrogens at quinazoline C6 and C7",
+        "one newly added C-H atom connecting those two nitrogens",
+        "only the local bonds and aromaticity of the new five-membered ring fused across C6-C7"
+      ],
+      "applicable_when": [
+        "the parent has the exact 4-[(3-bromophenyl)amino]-6,7-diaminoquinazoline connectivity",
+        "both C6 and C7 substituents are unsubstituted NH2 groups",
+        "the five-membered ring is to be fused linearly across the existing C6-C7 bond"
+      ],
+      "preserve_constraints": [
+        "retain the 4-(3-bromophenyl)amino substituent, including its exocyclic NH linkage and meta bromine position",
+        "retain every atom and connectivity of the quinazoline framework outside the C6,C7-diamino region",
+        "retain the existing C6-C7 bond as the shared fusion edge",
+        "leave the newly introduced imidazole carbon unsubstituted as C-H and retain the specified 1H tautomer",
+        "introduce no other substituent, regiochemical, or stereochemical changes"
+      ],
+      "example_edits": [
+        {
+          "from": "[*:1]Nc1ncnc2cc(N)c(N)cc12",
+          "to": "[*:1]Nc1ncnc2cc3nc[nH]c3cc12"
+        }
+      ]
+    },
+    {
+      "strategy_id": "MOL_EDIT_003",
+      "strategy_name": "Propionamide chain extension with terminal dimethylamine installation",
+      "strategy_tier": "special_case",
+      "primary_edit_type": "amide_acyl_chain_extension_with_terminal_dimethylamine",
+      "required_motif": [
+        "quinoline-C6-NH-C(=O)-CH2-CH3"
+      ],
+      "edit_instruction": "At the quinoline C6 propionamide, append a -CH2-N(CH3)2 fragment to the terminal methyl carbon of the -NH-C(=O)-CH2-CH3 chain, converting it to -NH-C(=O)-CH2-CH2-CH2-N(CH3)2 while leaving the remainder of the molecule unchanged.",
+      "allowed_modification_scope": [
+        "terminal methyl carbon of the propionamide acyl chain",
+        "new -CH2-N(CH3)2 fragment and the single C-C bond connecting it to the original terminal carbon"
+      ],
+      "applicable_when": [
+        "The parent contains a saturated quinoline-C6-NH-C(=O)-CH2-CH3 substituent.",
+        "The terminal carbon of the propionyl chain is an unsubstituted methyl available for single-bond extension."
+      ],
+      "preserve_constraints": [
+        "Preserve the quinoline-C6-NH-C(=O) amide linkage and carbonyl.",
+        "Preserve the 4-(3-bromoanilino)quinoline core and its ring-nitrogen position.",
+        "Preserve bromine meta to the anilino nitrogen on the phenyl ring.",
+        "Preserve all aromatic connectivity and substitution positions; introduce no alkene, ring, or stereocenter."
+      ],
+      "example_edits": [
+        {
+          "from": "4-(3-bromoanilino)quinoline-C6-NH-C(=O)-CH2-CH3",
+          "to": "4-(3-bromoanilino)quinoline-C6-NH-C(=O)-CH2-CH2-CH2-N(CH3)2"
+        }
+      ]
+    }
+  ]
+}
