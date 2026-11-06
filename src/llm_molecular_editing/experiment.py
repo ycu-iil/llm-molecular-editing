@@ -11,6 +11,7 @@ import pandas as pd
 
 from llm_molecular_editing.batch.collect import collect_run
 from llm_molecular_editing.batch.common import (
+    canonicalize_smiles_for_match,
     is_exact_match,
     read_json,
     read_jsonl,
@@ -229,6 +230,7 @@ def export_results(root, plan, destination):
         if key not in indexed:
             raise ValueError(f"Collected request missing: {key}")
         base = target["target"]
+        reference = canonicalize_smiles_for_match(base["reference_child_smiles"])
         for original in indexed[key]:
             row = {
                 **original,
@@ -240,7 +242,7 @@ def export_results(root, plan, destination):
             }
             row.pop("reference_child_canonical_smiles", None)
             row["exact_match"] = row["status"] == "ok" and is_exact_match(
-                str(row.get("candidate_smiles") or ""), base["reference_child_smiles"]
+                str(row.get("candidate_smiles") or ""), reference
             )
             if base["prompt_name"] == "research-guided":
                 valid = original.get("candidate_source_valid")

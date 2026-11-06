@@ -7,6 +7,7 @@ from llm_molecular_editing.batch.collect import (
     format_status_line,
 )
 from llm_molecular_editing.batch.providers.base import NormalizedResponse
+from llm_molecular_editing.batch.providers.google import GoogleAdapter
 
 REMOVED_EMPTY_FIELDS = {
     "elapsed_sec",
@@ -20,6 +21,41 @@ REMOVED_EMPTY_FIELDS = {
 
 
 class CollectTest(unittest.TestCase):
+    def test_gemini_thought_parts_do_not_corrupt_candidate_json(self):
+        answer = json.dumps({"candidates": [{"smiles": "CCO"}]})
+        response = GoogleAdapter.normalize_output_row(
+            {
+                "key": "req-1",
+                "response": {
+                    "candidates": [
+                        {
+                            "content": {
+                                "parts": [
+                                    {
+                                        "text": "Reasoning about the edit",
+                                        "thought": True,
+                                    },
+                                    {"text": answer},
+                                ]
+                            }
+                        }
+                    ],
+                    "usageMetadata": {
+                        "promptTokenCount": 10,
+                        "candidatesTokenCount": 20,
+                        "thoughtsTokenCount": 30,
+                    },
+                },
+            }
+        )
+        self.assertEqual(response.output_text, answer)
+        self.assertEqual(response.output_tokens, 50)
+        rows = _parse_successful_response(
+            {"reference_child_canonical_smiles": "CCO"}, response, 10
+        )
+        self.assertEqual(rows[0]["status"], "ok")
+        self.assertTrue(rows[0]["exact_match"])
+
     def test_status_line_reports_openai_request_progress(self) -> None:
         line = format_status_line(
             "PERM",
@@ -77,8 +113,7 @@ class CollectTest(unittest.TestCase):
 
         self.assertEqual(
             line,
-            "EGFR: in_progress (8/11 finished; 7 completed, 1 failed, "
-            "3 remaining)",
+            "EGFR: in_progress (8/11 finished; 7 completed, 1 failed, 3 remaining)",
         )
 
     def test_status_line_falls_back_when_counts_are_unavailable(self) -> None:

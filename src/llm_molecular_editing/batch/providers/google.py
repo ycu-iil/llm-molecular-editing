@@ -170,7 +170,11 @@ class GoogleAdapter(ProviderAdapter):
                 continue
             content = candidate.get("content") or {}
             for part in content.get("parts", []):
-                if isinstance(part, dict) and isinstance(part.get("text"), str):
+                if (
+                    isinstance(part, dict)
+                    and not part.get("thought", False)
+                    and isinstance(part.get("text"), str)
+                ):
                     text_parts.append(part["text"])
         usage = response.get("usageMetadata") or response.get("usage_metadata") or {}
 

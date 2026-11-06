@@ -9,7 +9,12 @@ import pandas as pd
 
 from llm_molecular_editing import experiment
 from llm_molecular_editing.batch.collect import collect_run
-from llm_molecular_editing.batch.common import read_jsonl, write_json, write_jsonl
+from llm_molecular_editing.batch.common import (
+    canonicalize_smiles_for_match,
+    read_jsonl,
+    write_json,
+    write_jsonl,
+)
 from llm_molecular_editing.batch.providers import get_provider
 from llm_molecular_editing.batch.providers.base import BatchStatus, NormalizedResponse
 from llm_molecular_editing.batch.tasks import build_tasks
@@ -17,6 +22,62 @@ from llm_molecular_editing.config import load_experiment_config
 
 
 class ExperimentTest(unittest.TestCase):
+    def test_export_recovers_every_reference_with_equivalent_smiles(self):
+        """Export must compare structures even when a stored child is noncanonical."""
+        evaluation = pd.read_csv(
+            experiment.ROOT / "data/evaluation_sets/evaluation_set.csv",
+            keep_default_na=False,
+        )
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            originals, targets = [], []
+            for record in evaluation.to_dict("records"):
+                base = {
+                    "evaluation_id": record["evaluation_id"],
+                    "prompt_name": "strategy-guided",
+                    "strategy_index": 1,
+                    "property_key": record["evaluation_id"].split("-")[0],
+                    "reference_child_smiles": record["child_smiles"],
+                }
+                originals.append(
+                    {
+                        **base,
+                        "candidate_rank": 1,
+                        "candidate_smiles": canonicalize_smiles_for_match(
+                            record["child_smiles"]
+                        ),
+                        "status": "ok",
+                    }
+                )
+                targets.append(
+                    {
+                        "source_group": "job",
+                        "source_key": list(experiment.source_key(base)),
+                        "custom_id": record["evaluation_id"],
+                        "component": "specific",
+                        "target": base,
+                    }
+                )
+            write_json(
+                root / "job/batch/prepare.json", {"prompt_names": ["strategy-guided"]}
+            )
+            write_jsonl(root / "job/strategy-guided/results.jsonl", originals)
+            plan = {
+                "model": "gpt56",
+                "run_id": "run00",
+                "jobs": [{"group": "job"}],
+                "targets": targets,
+            }
+            destination = root / "out.csv"
+            with patch.object(experiment, "verify_plan"):
+                experiment.export_results(root, plan, destination)
+            result = pd.read_csv(destination)
+            self.assertEqual(len(result), 60)
+            self.assertTrue(
+                result.exact_match.all(),
+                result.loc[~result.exact_match, "evaluation_id"].tolist(),
+            )
+
     def test_all_settings_render_provider_inputs_without_credentials(self):
         """Exercise every config/property with two real strategies and one parent."""
         for model in experiment.MODELS:
