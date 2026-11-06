@@ -50,6 +50,22 @@ llm-molecular-editing-experiment verify --model gpt56 --run-id run00
 python -m unittest discover -s tests -v
 ```
 
+### Dependency versions
+
+The following versions are pinned in `uv.lock` and match the locally verified environment using Python 3.11.0.
+Use `uv sync --locked` to install the locked dependency versions.
+
+| Library | Version |
+| --- | --- |
+| RDKit | 2026.3.5 |
+| NumPy | 2.4.6 |
+| pandas | 3.0.5 |
+| Matplotlib | 3.11.2 |
+| OpenAI SDK (`openai`) | 3.2.0 |
+| Anthropic SDK (`anthropic`) | 1.0.0 |
+| Google Gen AI SDK (`google-genai`) | 2.19.0 |
+| PyYAML | 6.0.3 |
+
 ## Experiment settings
 
 | `--model` | Provider model ID | Conditions |
