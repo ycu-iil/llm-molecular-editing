@@ -10,7 +10,8 @@ The file contains evaluation IDs, source DOIs, parent/reference-child compound I
 Reference-child structures are scoring targets and must not be included in generation prompts.
 
 The set records literature-reported improvements; recovery of a reference edit does not establish experimental improvement for newly generated candidates.
-The reported measurement descriptions, endpoints, and units are retained in `parent_property` and `child_property`.
+`parent_property` and `child_property` retain the measurements of the evaluated property shown in the Supporting Information, including reported bounds, uncertainty, assay conditions, and units.
+Ancillary properties are omitted; PERM-019 retains both PAMPA and Caco-2 permeability measurements, as in the Supporting Information.
 In particular, PERM-010 has unspecified C=N geometry in its input CSV; no geometric configuration has been inferred or added.
 The stored SMILES defines the scoring reference, including unspecified geometry; a configuration is not inferred from its drawn orientation.
 
