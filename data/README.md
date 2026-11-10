@@ -30,7 +30,7 @@ General and property-specific strategies are applied in separate requests, and t
 The corresponding per-case budgets are 109, 199, 174, and 195 requests per run for EGFR, TK, STAB, and PERM.
 These are evaluation-case budgets; sharing identical parent inputs can reduce the number of independent API requests.
 
-See `strategy_libraries/strategy_library_sources.md` for the retained evidence mappings, including the final General strategy–source assignments, and [deep_research](deep_research/README.md) for the construction prompts and saved outputs of all five libraries.
+See [strategy_libraries](strategy_libraries/README.md) for the retained evidence mappings, including the final General strategy–source assignments, and [deep_research](deep_research/README.md) for the construction prompts and saved outputs of all five libraries.
 The source mapping preserves unresolved bibliographic details and model-reported evidence; it is not an independent verification of every cited publication.
 
 ## Molecular-editing prompts
