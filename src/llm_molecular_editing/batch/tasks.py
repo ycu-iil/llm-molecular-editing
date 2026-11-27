@@ -14,7 +14,7 @@ from llm_molecular_editing.batch.common import (
     canonicalize_smiles_for_match,
 )
 from llm_molecular_editing.config import ExperimentConfig
-from llm_molecular_editing.prompt_conditions import PROMPT_NAMES
+from llm_molecular_editing.prompt_conditions import PROMPT_NAMES, canonical_prompt_names
 from llm_molecular_editing.prompting import (
     EditorPromptTemplate,
     load_editor_prompt_templates,
@@ -54,7 +54,7 @@ def _strategy_selection(
     evaluation_id: str,
     explicitly_assigned: bool = False,
 ) -> dict[str, Any]:
-    """Build prompt context for one strategy-guided request."""
+    """Build prompt context for one variety-oriented request."""
     strategies = {
         str(item.get("strategy_id") or "").strip(): item
         for item in library.get("strategies", [])
@@ -169,7 +169,7 @@ def build_tasks(
             f"Unknown property {property_key!r}; available={sorted(config.properties)}"
         )
     property_config = config.properties[property_key]
-    prompt_names = prompt_names or config.prompt_conditions
+    prompt_names = canonical_prompt_names(prompt_names or config.prompt_conditions)
     unknown_conditions = [name for name in prompt_names if name not in PROMPT_NAMES]
     if unknown_conditions:
         raise ValueError(f"Unknown prompt conditions: {unknown_conditions}")
@@ -202,7 +202,7 @@ def build_tasks(
 
     source_registry: dict[str, dict[str, Any]] = {}
     if (
-        "research-guided" in prompt_names
+        "search-assisted" in prompt_names
         and config.research_source_registry is not None
     ):
         source_registry = load_source_identity_registry(config.research_source_registry)
@@ -273,10 +273,10 @@ def build_tasks(
         )
         strategy_total = len(evaluation_strategy_ids)
         excluded_source_doi = str(row.get("source_doi") or "").strip()
-        if "research-guided" in prompt_names and not excluded_source_doi:
+        if "search-assisted" in prompt_names and not excluded_source_doi:
             raise ValueError(
                 f"Evaluation row {evaluation_id} has no source_doi required for "
-                "research-guided source exclusion"
+                "search-assisted source exclusion"
             )
         excluded_source_identity = (
             source_registry.get(normalize_doi(excluded_source_doi))
@@ -286,7 +286,7 @@ def build_tasks(
                 "evaluation_ids": [evaluation_id],
             }
         )
-        if "research-guided" in prompt_names:
+        if "search-assisted" in prompt_names:
             if excluded_source_identity is None:
                 raise ValueError(
                     f"Evaluation row {evaluation_id} has no source identity for "
@@ -317,7 +317,7 @@ def build_tasks(
                 for strategy_index, strategy_id in enumerate(
                     evaluation_strategy_ids, start=1
                 ):
-                    if prompt_name == "strategy-guided":
+                    if prompt_name == "variety-oriented":
                         selection = _strategy_selection(
                             library,
                             strategy_id,
@@ -346,10 +346,8 @@ def build_tasks(
                         strategy=json.dumps(selection, ensure_ascii=False),
                         excluded_source_doi=excluded_source_doi,
                         excluded_source_identifiers=(
-                            format_excluded_source_identifiers(
-                                excluded_source_identity
-                            )
-                            if prompt_name == "research-guided"
+                            format_excluded_source_identifiers(excluded_source_identity)
+                            if prompt_name == "search-assisted"
                             else ""
                         ),
                     )
@@ -374,7 +372,7 @@ def build_tasks(
                             instructions, input_text
                         ).as_legacy_prompt(),
                     }
-                    if prompt_name == "research-guided":
+                    if prompt_name == "search-assisted":
                         task["research_audit_context"] = {
                             "excluded_source_doi": excluded_source_doi,
                             "excluded_source_identity": excluded_source_identity,

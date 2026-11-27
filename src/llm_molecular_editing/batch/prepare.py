@@ -16,6 +16,7 @@ from llm_molecular_editing.batch.providers import get_provider
 from llm_molecular_editing.batch.selection import TaskSelection, load_task_selection
 from llm_molecular_editing.batch.tasks import build_tasks
 from llm_molecular_editing.config import ExperimentConfig, load_experiment_config
+from llm_molecular_editing.prompt_conditions import canonical_prompt_names
 
 MAX_BATCH_REQUESTS = 50_000
 MAX_BATCH_FILE_BYTES = 200 * 1024 * 1024
@@ -94,7 +95,7 @@ def prepare_run(
         )
     if selection and prompt_names is not None:
         raise ValueError("Do not combine --selection with --prompt-names")
-    effective_prompts = (
+    effective_prompts = canonical_prompt_names(
         selection.prompt_conditions
         if selection
         else (prompt_names or config.prompt_conditions)

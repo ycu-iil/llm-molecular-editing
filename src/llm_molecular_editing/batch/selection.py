@@ -8,7 +8,7 @@ from typing import Any
 
 import yaml
 
-from llm_molecular_editing.prompt_conditions import PROMPT_NAMES
+from llm_molecular_editing.prompt_conditions import PROMPT_NAMES, canonical_prompt_names
 
 
 @dataclass(frozen=True)
@@ -102,7 +102,9 @@ def load_task_selection(path: Path) -> TaskSelection:
     property_key = str(raw.get("property") or "").strip()
     if not property_key:
         raise ValueError("property must be a non-empty string")
-    prompt_conditions = _string_list(raw.get("prompt_conditions"), "prompt_conditions")
+    prompt_conditions = canonical_prompt_names(
+        _string_list(raw.get("prompt_conditions"), "prompt_conditions")
+    )
     unknown_prompts = sorted(set(prompt_conditions) - set(PROMPT_NAMES))
     if unknown_prompts:
         raise ValueError(f"Unknown prompt conditions: {unknown_prompts}")
@@ -132,8 +134,7 @@ def load_task_selection(path: Path) -> TaskSelection:
             )
             if unknown_assignment_fields:
                 raise ValueError(
-                    f"Unknown assignments[{index}] fields: "
-                    f"{unknown_assignment_fields}"
+                    f"Unknown assignments[{index}] fields: {unknown_assignment_fields}"
                 )
             evaluation_id = str(item.get("evaluation_id") or "").strip()
             if not evaluation_id:

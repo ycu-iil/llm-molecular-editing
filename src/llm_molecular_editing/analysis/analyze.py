@@ -15,7 +15,6 @@ from llm_molecular_editing.analysis.metrics import bools, build_figure_data
 from llm_molecular_editing.analysis.quality import quality_tables, summarize
 from llm_molecular_editing.prompt_conditions import canonical_prompt_name
 
-COMBINED = "general-plus-property-specific-strategy-guided"
 SLOT = [
     "model",
     "run_id",
@@ -42,8 +41,7 @@ COLUMNS = {
 
 
 def condition(value):
-    name = canonical_prompt_name(value)
-    return "strategy-guided" if name == COMBINED else name
+    return canonical_prompt_name(value)
 
 
 def digest(path):
@@ -121,7 +119,7 @@ def load_candidates(paths, evaluation, scope="main"):
             )
             if not rows[column].map(canonical).eq(expected).all():
                 raise ValueError(f"Molecular pair mismatch: {column}")
-    research = rows.prompt_name.eq("research-guided")
+    research = rows.prompt_name.eq("search-assisted")
     saved_raw = bools(rows["exact_match"])
     if "raw_exact_match" in rows:
         supplied_raw = rows.raw_exact_match.ne("")
@@ -267,22 +265,23 @@ def analyze(
         extra = load_candidates(posthoc_paths, evaluation, "posthoc")
         if set(extra.model) != set(rows.model) or set(extra.run_id) != set(rows.run_id):
             raise ValueError("Posthoc model/runs differ from the base")
-        if set(extra.prompt_name) != {"strategy-guided"}:
+        if set(extra.prompt_name) != {"variety-oriented"}:
             raise ValueError(
                 "Posthoc files must contain only additional strategy requests"
             )
-        base = rows.loc[rows.prompt_name.eq("strategy-guided")].copy()
+        base = rows.loc[rows.prompt_name.eq("variety-oriented")].copy()
         if base.empty:
-            raise ValueError("Posthoc requires the ordinary Strategy-guided pool")
+            raise ValueError("Posthoc requires the ordinary Variety-oriented pool")
         # Extra requests get a disjoint index, while generation identities persist.
         offset = pd.to_numeric(base.strategy_index).max()
         extra["strategy_index"] = pd.to_numeric(extra.strategy_index) + offset
-        extra["prompt_name"] = base["prompt_name"] = "posthoc_strategy_guided"
+        extra["prompt_name"] = base["prompt_name"] = "posthoc_variety_oriented"
         rows = pd.concat([rows, base, extra], ignore_index=True)
     if group_by == "model":
         if rows.prompt_name.nunique() != 1:
             raise ValueError(
-                "Model comparison requires one condition; use --prompts strategy-guided"
+                "Model comparison requires one condition; "
+                "use --prompts variety-oriented"
             )
         rows["prompt_name"] = rows.model
     elif rows.model.nunique() != 1:

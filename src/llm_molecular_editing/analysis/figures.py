@@ -14,11 +14,11 @@ from llm_molecular_editing.analysis.metrics import ordered_properties
 from llm_molecular_editing.analysis.quality import CATEGORIES
 
 LABELS = {
-    "unguided": "Unguided",
-    "objective-guided": "Objective-guided",
-    "research-guided": "Research-guided",
-    "strategy-guided": "Strategy-guided",
-    "posthoc_strategy_guided": "Posthoc strategy-guided",
+    "unguided": "Unguided editing",
+    "property-informed": "Property-informed editing",
+    "search-assisted": "Search-assisted editing",
+    "variety-oriented": "Variety-oriented editing",
+    "posthoc_variety_oriented": "Posthoc variety-oriented",
     "gpt-5.2": "GPT-5.2",
     "gpt-5.4": "GPT-5.4",
     "gpt-5.5": "GPT-5.5",

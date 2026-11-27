@@ -6,8 +6,8 @@ experiment:
   max_candidates: 10
   prompt_conditions:
   - unguided
-  - objective-guided
-  - strategy-guided
+  - property-informed
+  - variety-oriented
 provider:
   name: openai
   model: gpt-5.6-luna

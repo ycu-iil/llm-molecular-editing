@@ -33,6 +33,37 @@
           "to": "O=C(N*)c1ccc(O)nc1"
         }
       ]
+    },
+    {
+      "strategy_id": "MOL_EDIT_006",
+      "strategy_name": "Aminoquinoxaline ring-CH oxidation to a quinoxalinone lactam",
+      "strategy_tier": "special_case",
+      "primary_edit_type": "aminoquinoxaline_ring_ch_oxidation_to_quinoxalinone",
+      "required_motif": [
+        "An O-substituted 2-aminoquinoxaline core matching `Nc1cnc2cccc(O[*])c2n1`, containing the contiguous `c(NH2)-cH-n` ring segment"
+      ],
+      "edit_instruction": "Within the aminoquinoxaline ring, replace the contiguous `c(NH2)-cH-n` segment with `c(NH2)-c(=O)-[nH]`: convert the ring C-H directly adjacent to the amino-bearing carbon into a carbonyl carbon and convert the neighboring ring `n` into `[nH]`, with no other structural changes.",
+      "allowed_modification_scope": [
+        "The quinoxaline ring C-H in the `c(NH2)-cH-n` segment",
+        "The immediately adjacent quinoxaline ring nitrogen, changing from `n` to `[nH]`",
+        "Addition of one carbonyl oxygen and only the local bond-order and aromaticity changes required to form the `c(=O)[nH]` lactam segment"
+      ],
+      "applicable_when": [
+        "The parent contains the same 2-aminoquinoxaline substitution topology, with `Oc3cc(-c4ccc(C(F)(F)F)cc4)ncn3` attached at the corresponding fused-benzene carbon.",
+        "The carbon selected for oxidation is the unsubstituted ring C-H located between the exocyclic-amino-bearing carbon and the neighboring ring nitrogen."
+      ],
+      "preserve_constraints": [
+        "Retain the exocyclic amino group on its original quinoxaline ring carbon.",
+        "Retain the fused benzene ring, the second quinoxaline ring nitrogen, and all ring-fusion connectivity.",
+        "Retain `Oc3cc(-c4ccc(C(F)(F)F)cc4)ncn3` at the same ring position, including the ether linkage, pyrimidine connectivity, para-trifluoromethylphenyl group, and all substituent bond orders.",
+        "Do not alter any other atom, bond, substituent, regiochemistry, or stereochemistry."
+      ],
+      "example_edits": [
+        {
+          "from": "Nc1cnc2cccc(O[*])c2n1",
+          "to": "Nc1c(=O)[nH]c2cccc(O[*])c2n1"
+        }
+      ]
     }
   ]
 }

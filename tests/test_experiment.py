@@ -34,7 +34,7 @@ class ExperimentTest(unittest.TestCase):
             for record in evaluation.to_dict("records"):
                 base = {
                     "evaluation_id": record["evaluation_id"],
-                    "prompt_name": "strategy-guided",
+                    "prompt_name": "variety-oriented",
                     "strategy_index": 1,
                     "property_key": record["evaluation_id"].split("-")[0],
                     "reference_child_smiles": record["child_smiles"],
@@ -59,9 +59,9 @@ class ExperimentTest(unittest.TestCase):
                     }
                 )
             write_json(
-                root / "job/batch/prepare.json", {"prompt_names": ["strategy-guided"]}
+                root / "job/batch/prepare.json", {"prompt_names": ["variety-oriented"]}
             )
-            write_jsonl(root / "job/strategy-guided/results.jsonl", originals)
+            write_jsonl(root / "job/variety-oriented/results.jsonl", originals)
             plan = {
                 "model": "gpt56",
                 "run_id": "run00",
@@ -108,7 +108,7 @@ class ExperimentTest(unittest.TestCase):
                             self.assertNotIn(
                                 "reference_child_smiles", json.dumps(request)
                             )
-                        if "research-guided" in config.prompt_conditions:
+                        if "search-assisted" in config.prompt_conditions:
                             self.assertIn("research_audit_context", tasks[0])
                             self.assertEqual(
                                 config.provider.parameters["web_search"][
@@ -120,7 +120,7 @@ class ExperimentTest(unittest.TestCase):
     def test_sharing_keeps_independent_slots_and_normalizes_only_bookkeeping(self):
         task = {
             "result_base": {
-                "prompt_name": "strategy-guided",
+                "prompt_name": "variety-oriented",
                 "evaluation_id": "EGFR-001",
                 "strategy_index": 1,
             },
@@ -157,8 +157,14 @@ class ExperimentTest(unittest.TestCase):
             for run in ["run00", "run01", "run02"]:
                 plan = experiment.prepare("posthoc", run, Path(temporary))
                 root, _ = experiment.location("posthoc", run, Path(temporary))
-                self.assertEqual(plan["api_requests"], 5)
-                self.assertEqual(plan["scoring_requests"], 8)
+                self.assertEqual(plan["api_requests"], 6)
+                self.assertEqual(plan["scoring_requests"], 9)
+                assignments = {
+                    (t["target"]["evaluation_id"], t["target"]["strategy_id"])
+                    for t in plan["targets"]
+                }
+                self.assertEqual(len(assignments), 6)
+                self.assertIn(("STAB-019", "MOL_EDIT_006"), assignments)
                 for job in plan["jobs"]:
                     config = load_experiment_config(experiment.ROOT / job["config"])
                     batch = root / job["group"] / "batch"
@@ -203,7 +209,7 @@ class ExperimentTest(unittest.TestCase):
                             output_root=root,
                         )
                 destination = Path(temporary) / (run + ".csv.gz")
-                self.assertEqual(experiment.export_results(root, plan, destination), 8)
+                self.assertEqual(experiment.export_results(root, plan, destination), 9)
                 frame = pd.read_csv(destination)
                 self.assertTrue(frame.exact_match.all())
                 self.assertEqual(set(frame.run_id), {run})
@@ -211,7 +217,7 @@ class ExperimentTest(unittest.TestCase):
                 changed = copy.deepcopy(plan)
                 changed["targets"][0]["target"]["reference_child_smiles"] = "C"
                 experiment.export_results(root, changed, destination)
-                self.assertEqual(int(pd.read_csv(destination).exact_match.sum()), 7)
+                self.assertEqual(int(pd.read_csv(destination).exact_match.sum()), 8)
                 with self.assertRaises(FileExistsError):
                     experiment.prepare("posthoc", run, Path(temporary))
                 # Detect tampering before a paid submission can be attempted.
@@ -225,14 +231,14 @@ class ExperimentTest(unittest.TestCase):
             root = Path(temporary)
             base = {
                 "evaluation_id": "EGFR-001",
-                "prompt_name": "research-guided",
+                "prompt_name": "search-assisted",
                 "strategy_index": 1,
                 "property_key": "EGFR",
                 "reference_child_smiles": "CC",
             }
             target = {**base, "evaluation_id": "EGFR-002"}
             write_json(
-                root / "job/batch/prepare.json", {"prompt_names": ["research-guided"]}
+                root / "job/batch/prepare.json", {"prompt_names": ["search-assisted"]}
             )
             row = {
                 **base,
@@ -242,7 +248,7 @@ class ExperimentTest(unittest.TestCase):
                 "candidate_source_valid": False,
                 "status": "ok",
             }
-            write_jsonl(root / "job/research-guided/results.jsonl", [row])
+            write_jsonl(root / "job/search-assisted/results.jsonl", [row])
             plan = {
                 "model": "gpt56",
                 "run_id": "run00",

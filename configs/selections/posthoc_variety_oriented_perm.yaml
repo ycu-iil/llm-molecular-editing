@@ -1,9 +1,9 @@
 schema_version: 1
-property: STAB
+property: PERM
 prompt_conditions:
-  - strategy-guided
+  - variety-oriented
 assignments:
-  - evaluation_id: STAB-004
+  - evaluation_id: PERM-014
     strategy_ids:
-      - MOL_EDIT_004
+      - MOL_EDIT_005
 expected_request_count: 1

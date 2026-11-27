@@ -6,12 +6,12 @@ Older, rejected result pools and intermediate outputs are not included.
 
 ## Files
 
-- `gpt56.csv.gz`: GPT-5.6 Luna, Unguided, Objective-guided, and Strategy-guided.
-- `gpt56-research.csv.gz`: GPT-5.6 Luna, Research-guided.
-- `{gpt52,gpt54,gpt55,gpt6,claude,gemini}.csv.gz`: Strategy-guided model comparisons.
+- `gpt56.csv.gz`: GPT-5.6 Luna, Unguided editing, Property-informed editing, and Variety-oriented editing.
+- `gpt56-research.csv.gz`: GPT-5.6 Luna, Search-assisted editing.
+- `{gpt52,gpt54,gpt55,gpt6,claude,gemini}.csv.gz`: Variety-oriented editing model comparisons.
 - `posthoc-additional.csv.gz`: only the additional Posthoc results, including EGFR-to-TK rescoring.
-  There are 15 generation requests across three runs and 24 scoring requests.
-  Combine these with the ordinary Strategy-guided pool when analyzing the exploratory Posthoc condition.
+  The six evaluation pairs account for 18 generation requests across three runs and 27 scoring requests, with 45 candidate scoring rows.
+  Combine these with the ordinary Variety-oriented editing pool when analyzing the exploratory Posthoc condition.
 
 Candidate tables retain the model, run, property, evaluation case, strategy, candidate rank and SMILES, molecular pair, status, structural Exact Match, source eligibility, and generation-request identity.
 `edit_summary` and `editor_rationale` contain the saved model-generated edit description and rationale, copied verbatim.
@@ -31,9 +31,9 @@ Scoring rows are not deduplicated, so shared pools still contribute observations
 Requests returning no candidates retain an empty candidate row and their status.
 
 For these saved tables, `exact_match` is the raw structural match.
-`eligible_exact_match` applies source exclusion in Research-guided, and `candidate_source_valid` retains the saved eligibility decision.
+`eligible_exact_match` applies source exclusion in Search-assisted editing, and `candidate_source_valid` retains the saved eligibility decision.
 Use the analysis command below: it checks these flags and uses eligible matches for recovery.
-The simpler summary command without an audit input uses raw `exact_match`, so use `llm-molecular-editing-analyze` for these saved Research-guided results.
+The simpler summary command without an audit input uses raw `exact_match`, so use `llm-molecular-editing-analyze` for these saved Search-assisted editing results.
 Request-level audit records, search histories, and full response bodies are not included.
 The stored eligibility decisions can be used for reaggregation but cannot be independently reconstructed from the published files alone.
 
@@ -62,11 +62,11 @@ uv run --locked llm-molecular-editing-analyze \
   --results results/gpt56.csv.gz \
             results/claude.csv.gz \
             results/gemini.csv.gz \
-  --prompts strategy-guided --group-by model \
+  --prompts variety-oriented --group-by model \
   --output-dir runs/paper/model-comparison
 ```
 
-For the GPT comparison, use the `gpt52`, `gpt54`, `gpt55`, `gpt56`, and `gpt6` candidate files with the same `--prompts strategy-guided --group-by model` options.
+For the GPT comparison, use the `gpt52`, `gpt54`, `gpt55`, `gpt56`, and `gpt6` candidate files with the same `--prompts variety-oriented --group-by model` options.
 For Posthoc, add `--posthoc-results results/posthoc-additional.csv.gz` to the single-model prompt-comparison command.
 The analysis keeps Posthoc as a separate exploratory condition with an adaptively assigned additional budget.
 Use `--no-figures` for tables only.

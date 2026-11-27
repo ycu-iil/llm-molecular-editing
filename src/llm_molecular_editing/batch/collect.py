@@ -26,7 +26,11 @@ from llm_molecular_editing.batch.research_audit import (
     summarize_research_audits,
 )
 from llm_molecular_editing.config import load_experiment_config
-from llm_molecular_editing.prompt_conditions import PROMPT_DIR_NAMES
+from llm_molecular_editing.prompt_conditions import (
+    PROMPT_DIR_NAMES,
+    canonical_prompt_name,
+    canonical_prompt_names,
+)
 
 
 def _nonnegative_count(value: Any) -> int | None:
@@ -176,7 +180,7 @@ def _prompt_record(manifest: dict[str, Any]) -> dict[str, Any]:
         "evaluation_id": base["evaluation_id"],
         "repeat_index": base["repeat_index"],
         "repeat_total": base["repeat_total"],
-        "prompt_name": base["prompt_name"],
+        "prompt_name": canonical_prompt_name(base["prompt_name"]),
         "property_key": base["property_key"],
         "strategy_id": base["strategy_id"],
         "strategy_name": base["strategy_name"],
@@ -228,7 +232,11 @@ def collect_run(
     )
 
     prepare = read_json(batch_dir / "prepare.json")
+    prepare["prompt_names"] = canonical_prompt_names(prepare["prompt_names"])
     manifest_rows = read_jsonl(batch_dir / "manifest.jsonl")
+    for manifest in manifest_rows:
+        base = manifest["result_base"]
+        base["prompt_name"] = canonical_prompt_name(base["prompt_name"], strict=True)
     input_rows = read_jsonl(batch_dir / "input.jsonl")
     # The manifest is authoritative: iterating over it preserves requests that
     # are absent from both the normal output file and the API error file.
@@ -274,7 +282,7 @@ def collect_run(
                 failed_requests.append(input_by_id[custom_id])
 
     research_audit_summary: dict[str, Any] | None = None
-    if "research-guided" in prepare["prompt_names"]:
+    if "search-assisted" in prepare["prompt_names"]:
         response_bodies = (
             load_openai_response_bodies(batch_dir)
             if config.provider.name == "openai"
@@ -291,9 +299,9 @@ def collect_run(
                 max_tool_calls=max_tool_calls,
             )
             for manifest in manifest_rows
-            if manifest["result_base"]["prompt_name"] == "research-guided"
+            if manifest["result_base"]["prompt_name"] == "search-assisted"
         ]
-        research_dir = run_group / PROMPT_DIR_NAMES["research-guided"]
+        research_dir = run_group / PROMPT_DIR_NAMES["search-assisted"]
         write_jsonl(research_dir / "research_audit.jsonl", research_audits)
         research_audit_summary = summarize_research_audits(research_audits)
         write_json(batch_dir / "research_audit_summary.json", research_audit_summary)

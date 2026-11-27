@@ -28,7 +28,10 @@ from llm_molecular_editing.batch.selection import load_task_selection
 from llm_molecular_editing.batch.submit import submit_run
 from llm_molecular_editing.batch.tasks import fingerprint_tasks
 from llm_molecular_editing.config import load_experiment_config
-from llm_molecular_editing.prompt_conditions import PROMPT_DIR_NAMES
+from llm_molecular_editing.prompt_conditions import (
+    PROMPT_DIR_NAMES,
+    canonical_prompt_name,
+)
 
 ROOT = Path(__file__).resolve().parents[2]
 MODELS = ("gpt52", "gpt54", "gpt55", "gpt56", "gpt6", "claude", "gemini", "posthoc")
@@ -52,7 +55,7 @@ def sharing_key(component, task):
     """Keep independent slots; share only matching parent inputs within a component."""
     base = task["result_base"]
     prompt = task["rendered_prompt"]
-    if base["prompt_name"] == "strategy-guided":
+    if base["prompt_name"] == "variety-oriented":
         # Only this bookkeeping phrase may differ across equivalent parent tasks.
         prompt = prompt.replace(
             f"All-strategies evaluation for {base['evaluation_id']};",
@@ -62,7 +65,11 @@ def sharing_key(component, task):
 
 
 def source_key(base):
-    return base["evaluation_id"], base["prompt_name"], int(base["strategy_index"])
+    return (
+        base["evaluation_id"],
+        canonical_prompt_name(base["prompt_name"]),
+        int(base["strategy_index"]),
+    )
 
 
 def location(model, run_id, output_root=None):
@@ -88,7 +95,7 @@ def prepare(model, run_id, output_root=None):
                 selection = load_task_selection(
                     ROOT
                     / "configs/selections"
-                    / f"posthoc_strategy_guided_{prop.lower()}.yaml"
+                    / f"posthoc_variety_oriented_{prop.lower()}.yaml"
                 )
             requests, tasks, metadata = build_requests(
                 config, prop, selection=selection
@@ -226,10 +233,17 @@ def export_results(root, plan, destination):
                 indexed.setdefault(key, []).append(row)
     rows = []
     for target in plan["targets"]:
-        key = target["source_group"], tuple(target["source_key"])
+        evaluation_id, prompt, index = target["source_key"]
+        key = (
+            target["source_group"],
+            (evaluation_id, canonical_prompt_name(prompt), int(index)),
+        )
         if key not in indexed:
             raise ValueError(f"Collected request missing: {key}")
-        base = target["target"]
+        base = {
+            **target["target"],
+            "prompt_name": canonical_prompt_name(target["target"]["prompt_name"]),
+        }
         reference = canonicalize_smiles_for_match(base["reference_child_smiles"])
         for original in indexed[key]:
             row = {
@@ -244,7 +258,7 @@ def export_results(root, plan, destination):
             row["exact_match"] = row["status"] == "ok" and is_exact_match(
                 str(row.get("candidate_smiles") or ""), reference
             )
-            if base["prompt_name"] == "research-guided":
+            if base["prompt_name"] == "search-assisted":
                 valid = original.get("candidate_source_valid")
                 row["raw_exact_match"] = row["exact_match"]
                 row["eligible_exact_match"] = row["exact_match"] and valid is True
@@ -254,10 +268,6 @@ def export_results(root, plan, destination):
                 if target["component"].endswith("general"):
                     row["strategy_index"] = (
                         int(base["strategy_index"]) + SPECIFIC[base["property_key"]]
-                    )
-                if base["prompt_name"] == "strategy-guided":
-                    row["prompt_name"] = (
-                        "general-plus-property-specific-strategy-guided"
                     )
             rows.append(row)
     destination.parent.mkdir(parents=True, exist_ok=True)

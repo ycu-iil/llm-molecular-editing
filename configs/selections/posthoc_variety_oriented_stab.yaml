@@ -1,0 +1,12 @@
+schema_version: 1
+property: STAB
+prompt_conditions:
+  - variety-oriented
+assignments:
+  - evaluation_id: STAB-004
+    strategy_ids:
+      - MOL_EDIT_004
+  - evaluation_id: STAB-019
+    strategy_ids:
+      - MOL_EDIT_006
+expected_request_count: 2

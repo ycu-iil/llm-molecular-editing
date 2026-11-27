@@ -29,7 +29,7 @@ class AnalysisTest(unittest.TestCase):
                 "run_id": "run00",
                 "repeat_index": 1,
                 "property_key": "EGFR",
-                "prompt_name": "research-guided",
+                "prompt_name": "search-assisted",
                 "evaluation_id": "EGFR-001",
                 "strategy_id": "",
                 "strategy_index": 1,
@@ -74,7 +74,7 @@ class AnalysisTest(unittest.TestCase):
                                 run_id=run,
                                 property_key=prop,
                                 evaluation_id=eid,
-                                prompt_name="strategy-guided",
+                                prompt_name="variety-oriented",
                                 strategy_index=1,
                                 candidate_rank=rank,
                                 candidate_smiles=smiles,
@@ -160,11 +160,14 @@ class AnalysisTest(unittest.TestCase):
         self.assertEqual(union.success_rate, 1)
 
     def test_research_exclusion_affects_exact_only_for_legacy_and_fresh(self):
-        self.rows["prompt_name"] = "research-guided"
+        self.rows["prompt_name"] = "search-assisted"
         self.rows["candidate_source_valid"] = False
         self.rows["eligible_exact_match"] = False
         for fresh in (False, True):
             with self.subTest(fresh=fresh):
+                self.rows["prompt_name"] = (
+                    "search-assisted" if fresh else "research-guided"
+                )
                 if fresh:
                     self.rows["raw_exact_match"] = self.rows.exact_match
                     self.rows["exact_match"] = False
@@ -252,6 +255,14 @@ class AnalysisTest(unittest.TestCase):
             set(tables["exact_summary"].prompt_name), {"model-a", "model-b"}
         )
 
+    def test_legacy_condition_names_and_cli_filters_keep_identical_metrics(self):
+        current = self.run_analysis(prompts=["variety-oriented"])
+        self.rows["prompt_name"] = "general-plus-property-specific-strategy-guided"
+        self.rows.to_csv(self.results, index=False)
+        legacy = self.run_analysis(prompts=["strategy-guided"])
+        for name in current:
+            pd.testing.assert_frame_equal(current[name], legacy[name])
+
     def test_posthoc_overlay_and_figures(self):
         extra = self.rows.loc[
             self.rows.evaluation_id.eq("EGFR-002") & self.rows.strategy_index.eq(1)
@@ -263,7 +274,7 @@ class AnalysisTest(unittest.TestCase):
         )
         self.assertEqual(
             set(tables["exact_summary"].prompt_name),
-            {"strategy-guided", "posthoc_strategy_guided"},
+            {"variety-oriented", "posthoc_variety_oriented"},
         )
         counts = tables["request_candidate_counts_by_run"].query(
             "property_key == 'ALL'"

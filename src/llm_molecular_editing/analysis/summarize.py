@@ -17,10 +17,10 @@ from llm_molecular_editing.prompt_conditions import (
 
 COMPARISON_PROMPT_ORDER = (
     "unguided",
-    "objective-guided",
-    "general-strategy-guided",
-    "property-specific-strategy-guided",
-    "general-plus-property-specific-strategy-guided",
+    "property-informed",
+    "general-variety-oriented",
+    "property-specific-variety-oriented",
+    "variety-oriented",
     *PROMPT_NAMES,
 )
 
@@ -165,7 +165,7 @@ def apply_research_audits(rows: pd.DataFrame, audit_paths: list[Path]) -> pd.Dat
     audited["candidate_source_valid"] = pd.NA
     audit_by_key = load_research_audits(audit_paths)
     research_candidates = audited[
-        audited["prompt_name"].map(canonical_prompt_name).eq("research-guided")
+        audited["prompt_name"].map(canonical_prompt_name).eq("search-assisted")
         & audited["candidate_rank"].notna()
         & audited["candidate_rank"].astype(str).str.strip().ne("")
     ]

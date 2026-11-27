@@ -7,6 +7,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from llm_molecular_editing.prompt_conditions import canonical_prompt_name
+
 LEGACY_INPUT_SEPARATOR = "\n\nInput:\n"
 
 
@@ -61,6 +63,12 @@ def load_editor_prompt_templates(path: Path) -> dict[str, EditorPromptTemplate]:
         data = json.load(handle)
     if not isinstance(data, dict) or not data:
         raise ValueError(f"Prompt config must be a non-empty JSON object: {path}")
-    return {
-        str(name): _parse_template(str(name), value) for name, value in data.items()
-    }
+    templates = {}
+    for name, value in data.items():
+        canonical = canonical_prompt_name(name, strict=True)
+        if canonical in templates:
+            raise ValueError(
+                f"Duplicate prompt template after normalizing names: {name}"
+            )
+        templates[canonical] = _parse_template(str(name), value)
+    return templates

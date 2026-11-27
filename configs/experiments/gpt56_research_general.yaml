@@ -1,11 +1,11 @@
 schema_version: 2
 experiment:
   id: research_general
-  description: Fresh source-excluded research-guided general component.
+  description: Fresh source-excluded search-assisted general component.
   repeats: 1
   max_candidates: 10
   prompt_conditions:
-  - research-guided
+  - search-assisted
 provider:
   name: openai
   model: gpt-5.6-luna

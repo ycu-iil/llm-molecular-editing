@@ -6,7 +6,7 @@
 EGFR pairs are evaluated in both the EGFR and TK strategy categories, giving 80 evaluation cases.
 The file contains evaluation IDs, source DOIs, parent/reference-child compound IDs, reported measurements, and SMILES.
 
-`evaluation_sets/evaluation_source_identities.json` links all 60 pairs to 26 source records and supplies the source-exclusion identifiers used for Research-guided prompting.
+`evaluation_sets/evaluation_source_identities.json` links all 60 pairs to 26 source records and supplies the source-exclusion identifiers used for Search-assisted editing.
 Reference-child structures are scoring targets and must not be included in generation prompts.
 
 The set records literature-reported improvements; recovery of a reference edit does not establish experimental improvement for newly generated candidates.
@@ -25,7 +25,7 @@ The stored SMILES defines the scoring reference, including unspecified geometry;
 | `strategy_libraries/STAB.json` | 153 | Metabolic stability |
 | `strategy_libraries/PERM.json` | 174 | Permeability |
 
-Each Strategy-guided request receives one strategy entry.
+Each Variety-oriented editing request receives one strategy entry.
 General and property-specific strategies are applied in separate requests, and their candidates are subsequently pooled.
 The corresponding per-case budgets are 109, 199, 174, and 195 requests per run for EGFR, TK, STAB, and PERM.
 These are evaluation-case budgets; sharing identical parent inputs can reduce the number of independent API requests.
@@ -36,13 +36,13 @@ The source mapping preserves unresolved bibliographic details and model-reported
 ## Molecular-editing prompts
 
 The structured templates are stored in [`configs/prompts/editor_prompt.json`](../configs/prompts/editor_prompt.json).
-This single file contains all four conditions, including the source-excluded Research-guided template.
+This single file contains all four conditions, including the source-excluded Search-assisted editing template.
 See the [prompt guide](../configs/prompts/README.md) for the input fields.
 
 ## Posthoc inputs
 
 `strategy_libraries_additional/posthoc/libraries/` contains the additional strategy libraries.
-`strategy_libraries_additional/strategies/` contains the five individual extraction outputs, and `strategy_libraries_additional/prompts/` contains the extraction instructions and pair-specific prompt materials.
+`strategy_libraries_additional/strategies/` contains the six individual molecular-edit strategies, and `strategy_libraries_additional/prompts/` contains the available extraction instructions and pair-specific prompt materials.
 
 The selection files in `configs/selections/posthoc_*.yaml` assign:
 
@@ -53,6 +53,7 @@ The selection files in `configs/selections/posthoc_*.yaml` assign:
 | EGFR-008 | MOL_EDIT_003 |
 | STAB-004 | MOL_EDIT_004 |
 | PERM-014 | MOL_EDIT_005 |
+| STAB-019 | MOL_EDIT_006 |
 
 These strategies were extracted after examining the unrecovered reference edits.
 Posthoc results must be distinguished from the main experiment and from performance on previously unseen edits.

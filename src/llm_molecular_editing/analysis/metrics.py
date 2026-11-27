@@ -15,10 +15,10 @@ def bools(series: pd.Series) -> pd.Series:
 PROPERTY_ORDER = ["EGFR", "TK", "STAB", "PERM"]
 PROMPT_ORDER = [
     "unguided",
-    "objective-guided",
-    "research-guided",
-    "strategy-guided",
-    "posthoc_strategy_guided",
+    "property-informed",
+    "search-assisted",
+    "variety-oriented",
+    "posthoc_variety_oriented",
 ]
 
 

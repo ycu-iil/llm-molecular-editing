@@ -8,7 +8,11 @@ from typing import Any
 
 import yaml
 
-from llm_molecular_editing.prompt_conditions import PROMPT_NAMES
+from llm_molecular_editing.prompt_conditions import (
+    PROMPT_NAMES,
+    canonical_prompt_name,
+    canonical_prompt_names,
+)
 
 REASONING_EFFORTS = {"none", "low", "medium", "high", "xhigh", "max"}
 SEARCH_CONTEXT_SIZES = {"low", "medium", "high"}
@@ -27,7 +31,7 @@ class ProviderConfig:
 
 @dataclass(frozen=True)
 class _OpenAIWebSearchParameters:
-    """Validated hosted web-search parameters for research-guided requests."""
+    """Validated hosted web-search parameters for search-assisted requests."""
 
     max_tool_calls: int
     search_context_size: str
@@ -136,7 +140,10 @@ class _OpenAIParameters:
             parameters["temperature"] = self.temperature
         if self.top_p is not None:
             parameters["top_p"] = self.top_p
-        if self.web_search is not None and prompt_name == "research-guided":
+        if (
+            self.web_search is not None
+            and canonical_prompt_name(prompt_name) == "search-assisted"
+        ):
             parameters.update(self.web_search.response_api_parameters())
         return parameters
 
@@ -317,7 +324,9 @@ def load_experiment_config(path: str | Path) -> ExperimentConfig:
     if not isinstance(experiment, dict):
         raise ValueError("experiment must be an object")
 
-    prompt_conditions = tuple(experiment.get("prompt_conditions") or ())
+    prompt_conditions = canonical_prompt_names(
+        experiment.get("prompt_conditions") or ()
+    )
     if not prompt_conditions or any(
         name not in PROMPT_NAMES for name in prompt_conditions
     ):
@@ -359,10 +368,10 @@ def load_experiment_config(path: str | Path) -> ExperimentConfig:
     provider = _load_provider(raw, experiment, schema_version)
     if provider.name == "openai":
         openai_parameters = _load_openai_parameters(provider.parameters)
-        has_research_guided = "research-guided" in prompt_conditions
+        has_research_guided = "search-assisted" in prompt_conditions
         if has_research_guided != (openai_parameters.web_search is not None):
             raise ValueError(
-                "OpenAI research-guided experiments must configure "
+                "OpenAI search-assisted experiments must configure "
                 "provider.parameters.web_search, and other experiments must not"
             )
     return ExperimentConfig(

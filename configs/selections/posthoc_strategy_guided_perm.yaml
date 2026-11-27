@@ -1,9 +1,0 @@
-schema_version: 1
-property: PERM
-prompt_conditions:
-  - strategy-guided
-assignments:
-  - evaluation_id: PERM-014
-    strategy_ids:
-      - MOL_EDIT_005
-expected_request_count: 1

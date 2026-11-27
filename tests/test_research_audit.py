@@ -16,7 +16,7 @@ def _manifest() -> dict:
             "evaluation_id": "TEST-001",
             "repeat_index": 1,
             "property_key": "EGFR",
-            "prompt_name": "research-guided",
+            "prompt_name": "search-assisted",
             "strategy_id": "",
             "strategy_index": 1,
         },
@@ -61,7 +61,7 @@ class ResearchAuditTest(unittest.TestCase):
             "EGFR",
             "TEST-002",
             1,
-            "research-guided",
+            "search-assisted",
             "",
         )
         merged = replace_research_audit_records(

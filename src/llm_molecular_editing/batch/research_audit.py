@@ -1,4 +1,4 @@
-"""Audit research-guided Batch responses for evaluation-source exposure."""
+"""Audit search-assisted Batch responses for evaluation-source exposure."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any
 
 from llm_molecular_editing.batch.common import read_jsonl
+from llm_molecular_editing.prompt_conditions import canonical_prompt_name
 from llm_molecular_editing.source_identity import (
     contains_doi,
     normalize_doi,
@@ -113,7 +114,7 @@ def build_research_audit_record(
 ) -> dict[str, Any]:
     """Build one request-level record with strict source eligibility."""
     base = manifest["result_base"]
-    if base.get("prompt_name") != "research-guided":
+    if canonical_prompt_name(base.get("prompt_name")) != "search-assisted":
         raise ValueError("Research audit received a non-research manifest")
     context = manifest.get("research_audit_context")
     if not isinstance(context, dict):
@@ -192,7 +193,7 @@ def build_research_audit_record(
         "evaluation_id": base["evaluation_id"],
         "repeat_index": base["repeat_index"],
         "property_key": base["property_key"],
-        "prompt_name": base["prompt_name"],
+        "prompt_name": canonical_prompt_name(base["prompt_name"]),
         "strategy_id": base["strategy_id"],
         "strategy_index": base["strategy_index"],
         "excluded_source_doi": excluded_doi,
@@ -263,7 +264,7 @@ def research_audit_request_key(
         str(row.get("property_key") or ""),
         str(row.get("evaluation_id") or ""),
         int(row.get("repeat_index") or 0),
-        str(row.get("prompt_name") or ""),
+        canonical_prompt_name(row.get("prompt_name")),
         str(row.get("strategy_id") or ""),
     )
 

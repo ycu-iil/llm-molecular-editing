@@ -2,11 +2,8 @@
 
 Code, evaluation data, strategy libraries, and prompts for molecular-editing experiments with general-purpose LLMs.
 
-<!-- Provisional paper title:
-What Does It Take for Large Language Models to Edit Molecules Like Medicinal Chemists?
--->
 
-The workflow compares Unguided, Objective-guided, Research-guided, and Strategy-guided molecular editing.
+The workflow compares four conditions: Unguided editing, Property-informed editing, Search-assisted editing, and Variety-oriented editing.
 It uses 60 literature-derived molecular pairs, evaluated as 80 cases across EGFR, TK, metabolic stability, and permeability.
 See [data/README.md](data/README.md) for input definitions and caveats.
 
@@ -71,13 +68,13 @@ Use `uv sync --locked` to install the locked dependency versions.
 | `--model` | Provider model ID | Conditions |
 | --- | --- | --- |
 | `gpt56` | `gpt-5.6-luna` | All four conditions |
-| `gpt52` | `gpt-5.2` | Strategy-guided |
-| `gpt54` | `gpt-5.4` | Strategy-guided |
-| `gpt55` | `gpt-5.5` | Strategy-guided |
-| `gpt6` | `gpt-6-luna` | Strategy-guided |
-| `claude` | `claude-sonnet-5` | Strategy-guided |
-| `gemini` | `gemini-3.5-flash-lite` | Strategy-guided |
-| `posthoc` | `gpt-5.6-luna` | Five assigned additional strategies |
+| `gpt52` | `gpt-5.2` | Variety-oriented editing |
+| `gpt54` | `gpt-5.4` | Variety-oriented editing |
+| `gpt55` | `gpt-5.5` | Variety-oriented editing |
+| `gpt6` | `gpt-6-luna` | Variety-oriented editing |
+| `claude` | `claude-sonnet-5` | Variety-oriented editing |
+| `gemini` | `gemini-3.5-flash-lite` | Variety-oriented editing |
+| `posthoc` | `gpt-5.6-luna` | Six assigned additional strategies |
 
 These are the recorded model identifiers.
 Availability for a new run depends on the provider and your account; a model ID is not a guarantee of an immutable backend.
@@ -89,7 +86,7 @@ Three independent run IDs are used: `run00`, `run01`, `run02`.
 General and property-specific strategies are supplied in separate calls.
 Identical parent inputs are shared within a component and run, including matching EGFR/TK calls.
 Independent strategy/call slots remain distinct.
-Research-guided sharing also requires the same source-exclusion prompt.
+Search-assisted editing sharing also requires the same source-exclusion prompt.
 
 New stochastic responses will differ from the paper's saved candidate pools.
 
@@ -129,7 +126,7 @@ A repeated `submit` skips batches with a saved submission record.
 If the provider accepted a batch but saving its local submission record failed, check the provider's batch list before resubmitting.
 
 Collection keeps candidate-free responses and errors instead of silently removing their generation opportunities.
-Research-guided responses are audited for exposure to the excluded evaluation source.
+Search-assisted editing responses are audited for exposure to the excluded evaluation source.
 
 ## Export and summarize (offline)
 
@@ -142,8 +139,8 @@ uv run --locked llm-molecular-editing-experiment export --model gpt56 --run-id r
 This writes `runs/gpt56/results/run00.csv.gz`.
 Each shared response is expanded to its target evaluation cases, and exact matching is recalculated against each reference child.
 Source batch/request identifiers remain in the table.
-General and property-specific candidates are pooled into the main Strategy-guided condition; their request indices are kept distinct.
-For Research-guided, `raw_exact_match` preserves structural matching and `exact_match` / `eligible_exact_match` apply the source-exclusion audit.
+General and property-specific candidates are pooled into the main Variety-oriented editing condition; their request indices are kept distinct.
+For Search-assisted editing, `raw_exact_match` preserves structural matching and `exact_match` / `eligible_exact_match` apply the source-exclusion audit.
 
 After exporting all three runs:
 
@@ -188,13 +185,13 @@ uv run --locked llm-molecular-editing-analyze \
   --results runs/gpt56/results/run*.csv.gz \
             runs/claude/results/run*.csv.gz \
             runs/gemini/results/run*.csv.gz \
-  --prompts strategy-guided --group-by model \
+  --prompts variety-oriented --group-by model \
   --output-dir runs/model_comparison
 ```
 
 To analyze the exploratory Posthoc condition, add `--posthoc-results runs/posthoc/results/run00.csv.gz runs/posthoc/results/run01.csv.gz runs/posthoc/results/run02.csv.gz` to the single-model analysis command.
 These files must contain only the additional exported requests, including EGFR-to-TK rescoring.
-Analysis creates a separate `posthoc_strategy_guided` condition by combining them with the ordinary Strategy-guided pool.
+Analysis creates a separate `posthoc_variety_oriented` condition by combining them with the ordinary Variety-oriented editing pool.
 It retains the original main conditions.
 Posthoc uses adaptively assigned extra strategies and a different budget.
 
