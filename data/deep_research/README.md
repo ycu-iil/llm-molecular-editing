@@ -1,6 +1,6 @@
-# Strategy-library construction records
+# Editing idea library construction records
 
-This directory contains the retained construction inputs and outputs for the five strategy libraries in [`../strategy_libraries`](../strategy_libraries/).
+This directory contains the retained construction inputs and outputs for the five editing idea libraries in [`../strategy_libraries`](../strategy_libraries/).
 
 Each of `General/`, `EGFR/`, `TK/`, `STAB/`, and `PERM/` contains `prompt.md` and three saved research outputs, `runs/run_00.md` through `run_02.md`.
 
@@ -11,7 +11,7 @@ Two merge prompts were used:
 
 Retained merge responses are provided in `TK/merge_response.md` and `STAB/merge_response.md`.
 Saved merge-response files are not present for the other three libraries; their final library JSON files are provided separately.
-The General final source assignments were checked against the supplied merge output and are listed in the [strategy-library README](../strategy_libraries/README.md).
+The General final source assignments were checked against the supplied merge output and are listed in the [editing idea library README](../strategy_libraries/README.md).
 The research prompts, outputs, merge prompts, and retained merge responses are copied without changing their contents.
 Rerunning a research prompt can produce different search results and library contents.
 

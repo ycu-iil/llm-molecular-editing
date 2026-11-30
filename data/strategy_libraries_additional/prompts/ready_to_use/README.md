@@ -1,11 +1,11 @@
-# Ready-to-use strategy prompts
+# Ready-to-use editing idea prompts
 
 Each file is a complete, property-agnostic prompt.
 The five prompt bodies are identical except for the values in the `INPUT` block.
 Copy one whole file into the LLM conversation and attach the PDF containing the corresponding compound pair.
 Evaluation IDs below are only an index for choosing a file; they do not appear in the prompts.
 
-| Strategy ID / file | Evaluation cell | Parent → child compound IDs | Source paper |
+| Editing idea ID / file | Evaluation cell | Parent → child compound IDs | Source paper |
 |---|---|---|---|
 | `MOL_EDIT_001.md` | EGFR / EGFR-004 | 2 → 6 | Wissner et al., [“Syntheses and EGFR and HER-2 Kinase Inhibitory Activities of 4-Anilinoquinoline-3-Carbonitriles: Analogues of Three Important 4-Anilinoquinazolines Currently Undergoing Clinical Evaluation as Therapeutic Antitumor Agents”](https://doi.org/10.1016/S0960-894X(02)00598-X), *Bioorg. Med. Chem. Lett.* 2002, 12, 2893–2897. |
 | `MOL_EDIT_002.md` | EGFR / EGFR-007 | 2 → 8 | Rewcastle et al., [“Tyrosine Kinase Inhibitors. 9. Synthesis and Evaluation of Fused Tricyclic Quinazoline Analogues as ATP Site Inhibitors of the Tyrosine Kinase Activity of the Epidermal Growth Factor Receptor”](https://doi.org/10.1021/jm950692f), *J. Med. Chem.* 1996, 39, 918–928. |

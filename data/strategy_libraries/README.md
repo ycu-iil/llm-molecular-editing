@@ -1,12 +1,12 @@
-# Literature Sources for the Final Merged Strategy Libraries
+# Literature sources for the final merged editing idea libraries
 
 ## Overview
 
-This document records provenance for the five molecular editing strategy
+This document records provenance for the five molecular editing idea
 libraries under `data/strategy_libraries/`. General construction records are
-listed first. For the four property-focused libraries, the strategy–source
+listed first. For the four property-focused libraries, the editing idea–source
 mappings retain the `supported_strategy_ids` assignments recorded in their
-merge evidence tables. Strategy names come from the final JSON libraries.
+merge evidence tables. Editing idea names come from the final JSON libraries.
 
 Bibliographic identities are checked against DOI registration metadata,
 publisher records, and PubMed/Europe PMC records. Journal references use
@@ -20,10 +20,10 @@ and is explicitly marked as unresolved in its citation.
 The evidence descriptions, review depths, and scientific limitations below
 come from the retained merge records; bibliographic verification does not
 constitute a new full-text assessment of support for every mapped operation.
-The final strategy in each of the four property-focused libraries was added
+The final editing idea in each of the four property-focused libraries was added
 from model-internal knowledge and has no assigned literature source. Each
-numbered footnote identifies a source. The Strategy ID and Strategy name cells span all source rows for each
-strategy. Literature citations branch into separate rows with source-specific
+numbered footnote identifies a source. The Editing idea ID and Editing idea name cells span all source rows for each
+editing idea. Literature citations branch into separate rows with source-specific
 evidence, review depth, and limitations.
 
 <table>
@@ -31,7 +31,7 @@ evidence, review depth, and limitations.
 <tr>
 <th scope="col">Property key</th>
 <th scope="col">Target property</th>
-<th scope="col">Total strategies</th>
+<th scope="col">Total editing ideas</th>
 <th scope="col">Sources</th>
 <th scope="col">Merge conversation</th>
 </tr>
@@ -80,7 +80,7 @@ evidence, review depth, and limitations.
 
 The General library was constructed from literature searches and the merging
 of three independently generated research outputs. It contains 21
-principle-level strategies in [`General.json`](General.json). Its construction
+principle-level editing ideas in [`General.json`](General.json). Its construction
 materials are available in
 [`../deep_research/General/`](../deep_research/General/):
 
@@ -92,27 +92,27 @@ materials are available in
 - [Recorded merge conversation](https://chatgpt.com/share/6ab9cee3-7ca4-83e8-a228-72256eae493a)
 
 The final merge output assigns **54 distinct literature sources** to the
-21 final strategies. All 54 have verified DOI-linked bibliographic records.
-Only sources assigned to a strategy are listed here. The merge records label
+21 final editing ideas. All 54 have verified DOI-linked bibliographic records.
+Only sources assigned to an editing idea are listed here. The merge records label
 19 of these sources as `full-text examined`; these labels describe the merge
 process rather than a new full-text review during repository preparation.
 
 The source assignments were checked against the supplied final merge output.
-Their strategy-ID union matches all 21 entries in `General.json`, with no
+Their editing idea ID union matches all 21 entries in `General.json`, with no
 unknown or missing IDs. The assignments use the final merge IDs rather than
 the differently numbered IDs in the individual research runs.
 
-### Strategy–Source Mapping
+### Editing idea–source mapping
 
-Each row records one final strategy–source relationship. Evidence, review
-depth, and limitations are taken from the final merge output; the strategy
+Each row records one final editing idea–source relationship. Evidence, review
+depth, and limitations are taken from the final merge output; the editing idea
 names follow `General.json`.
 
 <table>
 <thead>
 <tr>
-<th scope="col">Strategy ID</th>
-<th scope="col">Strategy name</th>
+<th scope="col">Editing idea ID</th>
+<th scope="col">Editing idea name</th>
 <th scope="col">Literature citation</th>
 <th scope="col">Evidence and support</th>
 <th scope="col">Review depth</th>
@@ -781,13 +781,13 @@ names follow `General.json`.
 
 Target property: Wild-type EGFR inhibitory activity
 
-### Strategy–Source Mapping
+### Editing idea–source mapping
 
 <table>
 <thead>
 <tr>
-<th scope="col">Strategy ID</th>
-<th scope="col">Strategy name</th>
+<th scope="col">Editing idea ID</th>
+<th scope="col">Editing idea name</th>
 <th scope="col">Literature citation</th>
 <th scope="col">Evidence and support</th>
 <th scope="col">Review depth</th>
@@ -2124,13 +2124,13 @@ Target property: Wild-type EGFR inhibitory activity
 
 Target property: Tyrosine kinase inhibitory activity
 
-### Strategy–Source Mapping
+### Editing idea–source mapping
 
 <table>
 <thead>
 <tr>
-<th scope="col">Strategy ID</th>
-<th scope="col">Strategy name</th>
+<th scope="col">Editing idea ID</th>
+<th scope="col">Editing idea name</th>
 <th scope="col">Literature citation</th>
 <th scope="col">Evidence and support</th>
 <th scope="col">Review depth</th>
@@ -5033,13 +5033,13 @@ Target property: Tyrosine kinase inhibitory activity
 
 Target property: Human liver microsomal metabolic stability
 
-### Strategy–Source Mapping
+### Editing idea–source mapping
 
 <table>
 <thead>
 <tr>
-<th scope="col">Strategy ID</th>
-<th scope="col">Strategy name</th>
+<th scope="col">Editing idea ID</th>
+<th scope="col">Editing idea name</th>
 <th scope="col">Literature citation</th>
 <th scope="col">Evidence and support</th>
 <th scope="col">Review depth</th>
@@ -7034,13 +7034,13 @@ Target property: Human liver microsomal metabolic stability
 
 Target property: Caco-2 A-to-B apparent permeability
 
-### Strategy–Source Mapping
+### Editing idea–source mapping
 
 <table>
 <thead>
 <tr>
-<th scope="col">Strategy ID</th>
-<th scope="col">Strategy name</th>
+<th scope="col">Editing idea ID</th>
+<th scope="col">Editing idea name</th>
 <th scope="col">Literature citation</th>
 <th scope="col">Evidence and support</th>
 <th scope="col">Review depth</th>
@@ -9105,17 +9105,17 @@ Target property: Caco-2 A-to-B apparent permeability
 
 ## Usage Notes
 
-- Repeated strategy IDs indicate that multiple literature sources were mapped
-  to that strategy; each row records one strategy–source relationship.
+- Repeated editing idea IDs indicate that multiple literature sources were mapped
+  to that editing idea; each row records one editing idea–source relationship.
 - A source's `supported_strategy_ids` entry does not necessarily mean that the
-  publication directly demonstrates every mapped strategy. The mappings also
+  publication directly demonstrates every mapped editing idea. The mappings also
   include indirect mechanistic, physicochemical, structural, matched-pair
   family, and review-level support.
 - Use `review_depth` and "Limitations / notes" to distinguish direct evidence,
   proxy evidence, heuristics, and mechanistic hypotheses.
-- In the strategy–source mappings, `—` indicates model-internal knowledge with
-  no assigned literature source. Source counts include only literature assigned to at least one strategy. Source <a href="#reference-172">[172]</a> is the one unresolved bibliographic identity;
-  its strategy mapping is retained without assigning a guessed publication.
+- In the editing idea–source mappings, `—` indicates model-internal knowledge with
+  no assigned literature source. Source counts include only literature assigned to at least one editing idea. Source <a href="#reference-172">[172]</a> is the one unresolved bibliographic identity;
+  its editing idea mapping is retained without assigning a guessed publication.
 - No source text is reproduced. This document records only bibliographic
   identifiers and concise support information from the merge evidence.
 

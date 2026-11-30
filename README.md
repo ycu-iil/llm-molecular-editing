@@ -1,6 +1,6 @@
 # llm-molecular-editing
 
-Code, evaluation data, strategy libraries, and prompts for molecular-editing experiments with general-purpose LLMs.
+Code, evaluation data, editing idea libraries, and prompts for molecular-editing experiments with general-purpose LLMs.
 
 
 The workflow compares four conditions: Unguided editing, Property-informed editing, Search-assisted editing, and Variety-oriented editing.
@@ -74,7 +74,7 @@ Use `uv sync --locked` to install the locked dependency versions.
 | `gpt6` | `gpt-6-luna` | Variety-oriented editing |
 | `claude` | `claude-sonnet-5` | Variety-oriented editing |
 | `gemini` | `gemini-3.5-flash-lite` | Variety-oriented editing |
-| `posthoc` | `gpt-5.6-luna` | Six assigned additional strategies |
+| `posthoc` | `gpt-5.6-luna` | Six assigned additional editing ideas |
 
 These are the recorded model identifiers.
 Availability for a new run depends on the provider and your account; a model ID is not a guarantee of an immutable backend.
@@ -83,9 +83,9 @@ Initial output-token limits in these fresh-run configs are 16,384 for Claude and
 GPT parameters use provider defaults.
 
 Three independent run IDs are used: `run00`, `run01`, `run02`.
-General and property-specific strategies are supplied in separate calls.
+General and property-specific editing ideas are supplied in separate calls.
 Identical parent inputs are shared within a component and run, including matching EGFR/TK calls.
-Independent strategy/call slots remain distinct.
+Independent editing idea/call slots remain distinct.
 Search-assisted editing sharing also requires the same source-exclusion prompt.
 
 New stochastic responses will differ from the paper's saved candidate pools.
@@ -193,11 +193,11 @@ To analyze the exploratory Posthoc condition, add `--posthoc-results runs/postho
 These files must contain only the additional exported requests, including EGFR-to-TK rescoring.
 Analysis creates a separate `posthoc_variety_oriented` condition by combining them with the ordinary Variety-oriented editing pool.
 It retains the original main conditions.
-Posthoc uses adaptively assigned extra strategies and a different budget.
+Posthoc uses adaptively assigned extra editing ideas and a different budget.
 
 ## Layout and validation
 
-- `data/`: fixed evaluation set, source registry, strategy libraries, and construction records.
+- `data/`: fixed evaluation set, source registry, editing idea libraries, and construction records.
 - `configs/`: molecular-editing prompts, fresh-run model settings, and Posthoc assignments.
 - `src/llm_molecular_editing/`: provider adapters, generation, collection, scoring, analysis, and plotting code.
 - `tests/`: offline tests for the workflow, source audit, and structural matching.

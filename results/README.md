@@ -13,7 +13,7 @@ Older, rejected result pools and intermediate outputs are not included.
   The six evaluation pairs account for 18 generation requests across three runs and 27 scoring requests, with 45 candidate scoring rows.
   Combine these with the ordinary Variety-oriented editing pool when analyzing the exploratory Posthoc condition.
 
-Candidate tables retain the model, run, property, evaluation case, strategy, candidate rank and SMILES, molecular pair, status, structural Exact Match, source eligibility, and generation-request identity.
+Candidate tables retain the model, run, property, evaluation case, editing idea, candidate rank and SMILES, molecular pair, status, structural Exact Match, source eligibility, and generation-request identity.
 `edit_summary` and `editor_rationale` contain the saved model-generated edit description and rationale, copied verbatim.
 Missing text stays empty.
 These text fields do not affect structural scoring.

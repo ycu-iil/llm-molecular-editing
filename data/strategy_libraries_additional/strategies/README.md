@@ -1,10 +1,10 @@
-# Individual molecular-edit strategies
+# Individual molecular-edit ideas
 
-These six property-agnostic strategies describe the observed parent-to-child molecular edits.
-Each JSON file records one molecular-edit strategy.
+These six property-agnostic editing ideas describe the observed parent-to-child molecular edits.
+Each JSON file records one molecular-edit idea.
 The ChatGPT shared-conversation links below are recorded in the same order in which they were supplied.
 
-| Strategy / file | Evaluation cell | Parent → child compound IDs | Extraction conversation |
+| Editing idea / file | Evaluation cell | Parent → child compound IDs | Extraction conversation |
 |---|---|---|---|
 | `MOL_EDIT_001.json` | EGFR / EGFR-004 | 2 → 6 | [ChatGPT conversation](https://chatgpt.com/share/e/6ac32fc0-13b4-83ee-8ecd-47203aa22325) |
 | `MOL_EDIT_002.json` | EGFR / EGFR-007 | 2 → 8 | [ChatGPT conversation](https://chatgpt.com/share/e/6ac32fcf-62c4-83e8-a999-cc5218e519a3) |
