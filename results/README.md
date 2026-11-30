@@ -70,7 +70,6 @@ For the GPT comparison, use the `gpt52`, `gpt54`, `gpt55`, `gpt56`, and `gpt6` c
 For Posthoc, add `--posthoc-results results/posthoc-additional.csv.gz` to the single-model prompt-comparison command.
 The analysis keeps Posthoc as a separate exploratory condition with an adaptively assigned additional budget.
 Use `--no-figures` for tables only.
-Metric definitions are in the root README.
 
 Summary tables are generated from the candidate files by the analysis commands above.
 Reaggregation of all distributed candidate pools, including Posthoc, agrees with the manuscript, SI, and supplementary-data metrics.
