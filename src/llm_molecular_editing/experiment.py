@@ -34,7 +34,19 @@ from llm_molecular_editing.prompt_conditions import (
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-MODELS = ("gpt52", "gpt54", "gpt55", "gpt56", "gpt6", "claude", "gemini", "posthoc")
+MODELS = (
+    "gpt52",
+    "gpt54",
+    "gpt55",
+    "gpt56",
+    "gpt6",
+    "gpt6sol",
+    "gpt61sol",
+    "gpt62sol",
+    "claude",
+    "gemini",
+    "posthoc",
+)
 SPECIFIC = {"EGFR": 88, "TK": 178, "STAB": 153, "PERM": 174}
 
 

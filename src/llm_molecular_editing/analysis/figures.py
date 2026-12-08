@@ -24,10 +24,24 @@ LABELS = {
     "gpt-5.5": "GPT-5.5",
     "gpt-5.6-luna": "GPT-5.6 Luna",
     "gpt-6-luna": "GPT-6 Luna",
+    "gpt-6-sol": "GPT-6 Sol",
+    "gpt-6.1-sol": "GPT-6.1 Sol",
+    "gpt-6.2-sol": "GPT-6.2 Sol",
     "claude-sonnet-5": "Claude Sonnet 5",
     "gemini-3.5-flash-lite": "Gemini 3.5 Flash-Lite",
 }
-COLORS = ["#9CA3AF", "#4C78A8", "#E69F00", "#B279A2", "#59A14F", "#D97757", "#4285F4"]
+COLORS = [
+    "#9CA3AF",
+    "#4C78A8",
+    "#E69F00",
+    "#B279A2",
+    "#59A14F",
+    "#D97757",
+    "#4285F4",
+    "#008C91",
+    "#8C563B",
+    "#7045A0",
+]
 CATEGORY_COLORS = [
     "#332288",
     "#DDCC77",

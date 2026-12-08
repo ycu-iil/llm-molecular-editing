@@ -72,6 +72,9 @@ Use `uv sync --locked` to install the locked dependency versions.
 | `gpt54` | `gpt-5.4` | Variety-oriented editing |
 | `gpt55` | `gpt-5.5` | Variety-oriented editing |
 | `gpt6` | `gpt-6-luna` | Variety-oriented editing |
+| `gpt6sol` | `gpt-6-sol` | Variety-oriented editing |
+| `gpt61sol` | `gpt-6.1-sol` | Variety-oriented editing |
+| `gpt62sol` | `gpt-6.2-sol` | Variety-oriented editing |
 | `claude` | `claude-sonnet-5` | Variety-oriented editing |
 | `gemini` | `gemini-3.5-flash-lite` | Variety-oriented editing |
 | `posthoc` | `gpt-5.6-luna` | Six assigned additional editing ideas |
@@ -80,7 +83,8 @@ These are the recorded model identifiers.
 Availability for a new run depends on the provider and your account; a model ID is not a guarantee of an immutable backend.
 The files in `configs/experiments/` define parameters, target-property text, input data, and prompt selection.
 Initial output-token limits in these fresh-run configs are 16,384 for Claude and 8,192 for Gemini; effort and thinking level are both medium.
-GPT parameters use provider defaults.
+GPT-6 Sol, GPT-6.1 Sol, and GPT-6.2 Sol use medium reasoning effort.
+The other GPT settings use provider defaults.
 
 Three independent run IDs are used: `run00`, `run01`, `run02`.
 General and property-specific editing ideas are supplied in separate calls.
@@ -176,7 +180,7 @@ Three runs are required by default; `--expected-runs N` changes this check.
 Outputs are CSV tables and PDF/PNG plots in `figures/`.
 Use `--no-figures` for tables only.
 The paper's adopted saved candidates are in [`results/`](results/README.md).
-That guide provides commands for reanalyzing the saved prompt/model comparisons and Posthoc condition.
+That guide provides commands for reanalyzing the saved prompt comparison, eight-model GPT comparison, cross-provider model comparison, and Posthoc condition.
 
 For a model comparison, supply the exported tables for all models and select the same condition:
 

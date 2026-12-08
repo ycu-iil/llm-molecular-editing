@@ -8,7 +8,7 @@ Older, rejected result pools and intermediate outputs are not included.
 
 - `gpt56.csv.gz`: GPT-5.6 Luna, Unguided editing, Property-informed editing, and Variety-oriented editing.
 - `gpt56-research.csv.gz`: GPT-5.6 Luna, Search-assisted editing.
-- `{gpt52,gpt54,gpt55,gpt6,claude,gemini}.csv.gz`: Variety-oriented editing model comparisons.
+- `{gpt52,gpt54,gpt55,gpt6luna,gpt6sol,gpt61sol,gpt62sol,claude,gemini}.csv.gz`: Variety-oriented editing model comparisons.
 - `posthoc-additional.csv.gz`: only the additional Posthoc results, including EGFR-to-TK rescoring.
   The six evaluation pairs account for 18 generation requests across three runs and 27 scoring requests, with 45 candidate scoring rows.
   Combine these with the ordinary Variety-oriented editing pool when analyzing the exploratory Posthoc condition.
@@ -46,7 +46,7 @@ Retaining them changes auxiliary supplied-candidate counts; valid-candidate dive
 Run from the repository root after installing the package.
 These commands read saved files and do not call a model API.
 
-Prompt comparison:
+### Prompt comparison
 
 ```bash
 uv run --locked llm-molecular-editing-analyze \
@@ -55,7 +55,7 @@ uv run --locked llm-molecular-editing-analyze \
   --output-dir runs/paper/prompt-comparison
 ```
 
-Model comparison:
+### Cross-provider model comparison
 
 ```bash
 uv run --locked llm-molecular-editing-analyze \
@@ -66,8 +66,25 @@ uv run --locked llm-molecular-editing-analyze \
   --output-dir runs/paper/model-comparison
 ```
 
-For the GPT comparison, use the `gpt52`, `gpt54`, `gpt55`, `gpt56`, and `gpt6` candidate files with the same `--prompts variety-oriented --group-by model` options.
-For Posthoc, add `--posthoc-results results/posthoc-additional.csv.gz` to the single-model prompt-comparison command.
+### GPT version comparison
+
+```bash
+uv run --locked llm-molecular-editing-analyze \
+  --results results/gpt52.csv.gz \
+            results/gpt54.csv.gz \
+            results/gpt55.csv.gz \
+            results/gpt56.csv.gz \
+            results/gpt6luna.csv.gz \
+            results/gpt6sol.csv.gz \
+            results/gpt61sol.csv.gz \
+            results/gpt62sol.csv.gz \
+  --prompts variety-oriented --group-by model \
+  --output-dir runs/paper/gpt-version-comparison
+```
+
+### Posthoc
+
+Add `--posthoc-results results/posthoc-additional.csv.gz` to the single-model prompt-comparison command.
 The analysis keeps Posthoc as a separate exploratory condition with an adaptively assigned additional budget.
 Use `--no-figures` for tables only.
 
